@@ -59,7 +59,11 @@
       padding: 0;
     }
 
-    html { scroll-behavior: auto; }
+    html {
+      scroll-behavior: auto;
+      overflow-x: clip;
+      max-width: 100%;
+    }
 
     body {
       font-family: var(--font-sans);
@@ -69,7 +73,8 @@
       line-height: 1.58;
       font-variant-numeric: tabular-nums;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      overflow-x: clip;
+      max-width: 100%;
     }
 
     img { display: block; max-width: 100%; }
@@ -1295,8 +1300,9 @@
       .founder-grid,
       .journal-grid,
       .footer-top {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
+      .stack-card > *, .philosophy-split > *, .founder-grid > * { min-width: 0; }
       .philosophy-split { min-height: auto; }
       .stack-card { position: static; min-height: auto; padding: 28px; gap: 26px; }
       .stack-left { padding: 0; gap: 22px; }

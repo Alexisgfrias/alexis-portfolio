@@ -718,6 +718,8 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 28px;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .tier-card--featured {
@@ -731,13 +733,18 @@
       font-size: 46px;
       line-height: 1;
       margin: 14px 0 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 6px;
     }
     .tier-price small {
       font-family: var(--font-mono);
       font-size: 11px;
       color: var(--ink-muted);
-      margin-left: 6px;
+      margin-left: 0;
       letter-spacing: 0.05em;
+      line-height: 1.3;
     }
 
     .tier-feats {
@@ -1091,12 +1098,12 @@
         padding-right: 28px;
       }
       .hero-wrap, .stack-grid, .bento-intro, .dark-metrics-grid, .case-grid, .faq-split, .roi-split {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 36px;
       }
       .stack-diagram-box { position: static; }
-      .bento-grid, .pricing-grid { grid-template-columns: 1fr; }
-      .playbooks-grid, .footer-top-grid { grid-template-columns: repeat(2, 1fr); }
+      .bento-grid, .pricing-grid { grid-template-columns: minmax(0, 1fr); }
+      .playbooks-grid, .footer-top-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .tier-card--featured { transform: none; }
       .f-cell { border-bottom: 1px solid var(--rail); }
     }
@@ -1120,7 +1127,21 @@
       .logo-label { padding-right: 14px; font-size: 10px; }
 
       .rail-pad { padding: 64px 18px; }
-      .playbooks-grid, .footer-top-grid, .case-kpis, .roi-output-grid { grid-template-columns: 1fr; }
+      .playbooks-grid, .footer-top-grid, .case-kpis, .roi-output-grid { grid-template-columns: minmax(0, 1fr); }
+      .pricing-grid { padding-right: 6px; }
+      .tier-card { padding: 24px 18px; width: 100%; min-width: 0; max-width: 100%; }
+      .tier-card--featured { box-shadow: 5px 5px 0 0 var(--emerald); }
+      .tier-card > div, .tier-feats, .tier-feats li { min-width: 0; overflow-wrap: break-word; }
+      .iso-btn {
+        white-space: normal;
+        text-align: center;
+        height: auto;
+        min-height: 44px;
+        padding: 10px 14px;
+        line-height: 1.25;
+        max-width: 100%;
+      }
+      .iso-btn svg { flex-shrink: 0; }
       .case-kpi + .case-kpi { border-left: none; border-top: 1px solid var(--rail); padding-left: 0; padding-top: 16px; margin-top: 16px; }
       .f-cell { padding: 32px 18px; border-right: none; }
       .f-news-row { flex-direction: column; gap: 10px; max-width: 100%; }
@@ -1580,7 +1601,7 @@
 
           <article class="tier-card tier-card--featured">
             <div>
-              <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;">
                 <span class="mono" style="color:var(--ink);">Enterprise</span>
                 <span class="mono" style="color:var(--emerald);font-weight:500;">Most teams</span>
               </div>

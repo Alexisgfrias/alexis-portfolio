@@ -58,7 +58,11 @@
       padding: 0;
     }
 
-    html { scroll-behavior: auto; }
+    html {
+      scroll-behavior: auto;
+      overflow-x: clip;
+      max-width: 100%;
+    }
 
     body {
       font-family: var(--font-sans);
@@ -68,7 +72,8 @@
       line-height: 1.58;
       font-variant-numeric: tabular-nums;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      overflow-x: clip;
+      max-width: 100%;
     }
 
     img { display: block; max-width: 100%; }
@@ -1192,8 +1197,19 @@
 
       .sec-pad { padding: 72px 20px; }
       .kora-footer { padding: 72px 20px 24px; }
-      .systems-grid, .phys-grid, .footer-cols { grid-template-columns: 1fr; }
-      .plan-card { min-height: auto; padding: 24px 20px; }
+      .systems-grid, .phys-grid, .footer-cols, .plans-grid, .journal-grid, .footnotes-grid, .report-grid, .faq-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .plan-card, .sys-card, .r-card, .j-card { min-width: 0; max-width: 100%; }
+      .plan-card { min-height: auto; padding: 24px 18px; }
+      .plan-card .pill-cta {
+        white-space: normal;
+        text-align: center;
+        height: auto;
+        min-height: 46px;
+        padding: 10px 14px;
+        line-height: 1.25;
+      }
       .faq-trigger { font-size: 17px; padding: 20px 0; }
       .faq-panel { padding: 0 0 20px; }
       .modal-bg { padding: 10px; align-items: center; }

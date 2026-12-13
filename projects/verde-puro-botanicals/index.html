@@ -311,7 +311,7 @@
     .hero-sensory-frame {
       position: relative;
       width: 100%;
-      height: clamp(380px, 60vh, 620px);
+      height: clamp(320px, 56svh, 620px);
       border-radius: var(--radius-sharp);
       overflow: hidden;
       background: var(--bg-muted);
@@ -911,18 +911,20 @@
     }
 
     @media (max-width: 780px) {
+      .wrap { padding: 0 18px; }
       .metrics-3,
       .bestsellers-grid,
       .reviews-bento,
       .footer-cols-3 {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
+      .botanical-card, .ritual-card, .quote-card { min-width: 0; max-width: 100%; }
       .metric-cell {
         border-right: none;
         border-bottom: 1px solid var(--hairline);
       }
       .hero-callout-float { display: none; }
-      .ritual-panel, .water-glass-card { padding: 28px 22px; }
+      .ritual-panel, .water-glass-card { padding: 26px 18px; }
     }
   </style>
 </head>

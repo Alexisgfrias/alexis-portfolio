@@ -319,6 +319,7 @@
     .hero {
       position: relative;
       min-height: 100vh;
+      min-height: 100svh;
       width: 100%;
       display: flex;
       align-items: flex-end;
@@ -1546,16 +1547,17 @@
       .journal-grid,
       .form-grid-2,
       .footer-cols {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
       .flip-card {
-        height: 534px;
+        height: 550px;
+        min-width: 0;
       }
       .flip-front {
         padding: 16px;
       }
       .flip-photo {
-        height: 242px;
+        height: 232px;
       }
       .flip-front-body {
         padding: 22px 10px 12px;
