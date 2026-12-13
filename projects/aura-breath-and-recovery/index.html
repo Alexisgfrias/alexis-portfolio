@@ -820,7 +820,7 @@
       .aura-nav-inner { width: fit-content; max-width: calc(100vw - 24px); gap: 16px; padding: 5px 5px 5px 16px; }
       .aura-links { display: none; }
 
-      /* Mobile Hero: natural height & clean clearance below floating pill header */
+      /* Mobile Hero: compact above-the-fold first impression (100% fits in 100svh) */
       .hero-act { height: auto !important; }
       .hero-stage.sc-stage,
       .hero-stage {
@@ -828,27 +828,65 @@
         top: auto !important;
         height: auto !important;
         min-height: 100svh;
-        align-items: flex-start;
-        padding: 90px 0 36px;
+        display: flex;
+        align-items: center;
+        padding: 72px 0 18px;
       }
       .hero-left-scrim {
         background: linear-gradient(180deg, rgba(20, 17, 15, 0.72) 0%, rgba(20, 17, 15, 0.64) 48%, rgba(20, 17, 15, 0.9) 100%);
       }
-      .hero-content-row { padding: 0 18px; gap: 22px; }
+      .hero-content-row { padding: 0 18px; gap: 16px; }
       .hero-content-row > div[data-sc-cue] {
         opacity: 1 !important;
         transform: none !important;
         pointer-events: auto !important;
+        width: 100%;
         max-width: 100% !important;
       }
-      .live-dot-label { font-size: 10px; letter-spacing: 0.09em; margin-bottom: 14px; flex-wrap: wrap; }
-      .aura-h1 { font-size: clamp(2.35rem, 9.6vw, 3.1rem); line-height: 1.05; margin-bottom: 14px; }
-      .hero-content-row p { font-size: 15.5px !important; margin-bottom: 20px !important; }
+      .live-dot-label { font-size: 9.5px; letter-spacing: 0.08em; padding-bottom: 5px; margin-bottom: 10px; flex-wrap: wrap; }
+      .aura-h1 { font-size: clamp(2rem, 8.6vw, 2.65rem); line-height: 1.03; margin-bottom: 10px; }
+      .hero-content-row > div[data-sc-cue] > p { font-size: 14px !important; line-height: 1.44; margin-bottom: 14px !important; }
+      .hero-cta-row {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px !important;
+        width: 100%;
+      }
+      .hero-cta-row .btn-emerald,
+      .hero-cta-row .btn-ghost-light {
+        width: 100%;
+        height: 40px;
+        padding: 0 8px;
+        font-size: 12px;
+        gap: 4px;
+      }
       .hero-next-card {
         width: 100%;
         max-width: 100%;
-        padding: 20px 18px;
+        padding: 15px 16px;
         transform: none !important;
+      }
+      .hero-next-card > div:first-child { font-size: 10px !important; margin-bottom: 6px !important; }
+      .hero-next-card h2 { font-size: 20px !important; line-height: 1.15; margin-bottom: 5px !important; }
+      .hero-next-card p { font-size: 11px !important; margin-bottom: 12px !important; }
+      .hero-next-card .btn-emerald { height: 38px !important; font-size: 13px !important; }
+
+      /* Mobile Membership Tabs: single compact row */
+      .mem-tablist {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        width: 100%;
+        gap: 4px;
+        padding: 4px;
+      }
+      .mem-tab {
+        height: 36px;
+        padding: 0 6px;
+        font-size: 12px;
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
       }
 
       /* Mobile Timetable: uniform button width & zero right overflow */
@@ -869,15 +907,16 @@
       .rooms-grid-3, .tiers-grid-3 { grid-template-columns: 1fr; }
       .breath-stage { padding: 26px 18px; }
 
-      /* Mobile Guest Pass Card: strict containment & symmetric padding */
-      .pass-card { padding: 26px 18px; gap: 24px; overflow: hidden; }
+      /* Mobile Guest Pass Card: symmetric padding + visible dropdown menus */
+      .pass-card { padding: 26px 18px; gap: 24px; overflow: visible; }
       .pass-card > div,
       #aura-pass-form { width: 100%; min-width: 0; max-width: 100%; }
       .a-grid-2 { grid-template-columns: 1fr; gap: 0; }
       .a-grid-2 > * { min-width: 0; }
       .a-input { font-size: 16px; max-width: 100%; }
-      .ts-wrapper.a-ts,
+      .ts-wrapper.a-ts { max-width: 100%; overflow: visible !important; }
       .ts-wrapper.a-ts .ts-control { max-width: 100%; overflow: hidden; }
+      .ts-wrapper.a-ts .ts-dropdown { z-index: 80 !important; max-height: 220px; overflow-y: auto; }
       .pass-card .btn-emerald { width: 100%; padding: 0 14px; font-size: 14px; white-space: normal; line-height: 1.2; text-align: center; }
       .flatpickr-calendar.static { left: 50% !important; right: auto !important; transform: translateX(-50%) !important; width: 308px !important; max-width: calc(100vw - 24px) !important; }
     }
@@ -928,7 +967,7 @@
             <p style="color:rgba(250,245,255,0.84);font-size:17.5px;max-width:460px;margin-bottom:28px;">
               A neighborhood thermal sanctuary for 88&deg;C infrared cedar sauna, 4&deg;C glacial plunge, and guided vagal breathwork.
             </p>
-            <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <div class="hero-cta-row" style="display:flex;flex-wrap:wrap;gap:12px;">
               <a href="#guest-pass" class="btn-emerald" data-sc-magnet="0.22">Book First Session &rarr;</a>
               <a href="#timetable" class="btn-ghost-light">See the Timetable &rarr;</a>
             </div>

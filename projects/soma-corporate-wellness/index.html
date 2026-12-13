@@ -435,12 +435,12 @@
     .layer-item:hover,
     .layer-item.is-active { opacity: 1; }
 
-    .layer-item .mono {
+    .layer-item > .mono {
       color: var(--ink-muted);
       margin-bottom: 10px;
       display: block;
     }
-    .layer-item.is-active .mono { color: var(--emerald); }
+    .layer-item.is-active > .mono { color: var(--emerald); }
 
     .layer-item h3 {
       font-family: var(--font-serif);
@@ -456,16 +456,22 @@
       margin-bottom: 16px;
     }
 
+    .layer-item .rect-tags,
     .rect-tags {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      margin-bottom: 0;
     }
     .rect-tag {
-      padding: 5px 10px;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      padding: 6px 10px;
       border: 1px solid var(--rail);
       background: var(--white);
       color: var(--ink-body);
+      line-height: 1.2;
     }
     .layer-item.is-active .rect-tag {
       border-color: rgba(13, 110, 82, 0.34);
