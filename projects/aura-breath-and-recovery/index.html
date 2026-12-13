@@ -984,7 +984,106 @@
       .hero-next-card p { font-size: 11px !important; margin-bottom: 12px !important; }
       .hero-next-card .btn-emerald { height: 38px !important; font-size: 13px !important; }
 
-      /* Mobile Membership Tabs: single compact row */
+      /* Mobile Iris Contrast Reveal: crisp inside 100svh */
+      .iris-stage { height: 100svh; }
+      .iris-copy-warm { left: 18px; right: 18px; bottom: 34px; max-width: none; }
+      .iris-copy-cold { bottom: 34px; width: calc(100% - 36px); }
+      .iris-copy-warm h2,
+      .iris-copy-cold h2 { font-size: clamp(1.7rem, 7.6vw, 2.35rem) !important; line-height: 1.1 !important; }
+
+      /* Mobile Act 3: Three Rooms — full section fits in 100svh with horizontal swipe cards */
+      .circuit-section {
+        min-height: 100svh;
+        padding: 72px 0 26px;
+        display: flex;
+        align-items: center;
+      }
+      .circuit-section h2 { font-size: clamp(1.85rem, 8vw, 2.35rem) !important; }
+      .loop-pills { margin-top: 10px; gap: 6px 8px; font-size: 11px; }
+      .rooms-grid-3 {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 12px;
+        margin-top: 18px;
+        padding-bottom: 4px;
+      }
+      .rooms-grid-3::-webkit-scrollbar { display: none; }
+      .room-card {
+        flex: 0 0 86%;
+        scroll-snap-align: start;
+        padding: 18px 16px;
+        gap: 12px;
+      }
+      .temp-giant { font-size: 42px; }
+      .room-photo { height: 156px; }
+      .room-card h3 { font-size: 20px !important; margin-bottom: 4px !important; }
+      .room-card p { font-size: 13.5px !important; line-height: 1.44; }
+
+      /* Mobile Act 4A: Breath Pacer — fits 100% in one screen */
+      .breath-section {
+        min-height: 100svh;
+        padding: 72px 0 26px;
+        display: flex;
+        align-items: center;
+      }
+      .breath-stage { padding: 18px 16px; gap: 16px; }
+      .breath-stage .sc-label { margin-bottom: 6px !important; }
+      .breath-stage h2 { font-size: clamp(1.65rem, 7.2vw, 2.15rem) !important; line-height: 1.1 !important; margin-bottom: 8px !important; }
+      .breath-stage > div:first-child p { font-size: 13.5px; line-height: 1.44; margin-bottom: 14px !important; }
+      .breath-stage #pacer-toggle-btn { width: 100%; height: 42px; font-size: 13.5px; }
+      .pacer-orb-shell { min-height: 170px; padding: 16px; }
+      .pacer-ring { width: 110px; height: 110px; }
+      #pacer-phase { font-size: 18px !important; }
+      #pacer-timer { font-size: 11.5px !important; }
+      #pacer-hint { font-size: 12px !important; margin-top: 12px !important; text-align: center; }
+
+      /* Mobile Act 4B: Timetable — 5 days in 1 row + all 4 classes fit in 100svh */
+      .timetable-section {
+        min-height: 100svh;
+        padding: 72px 0 26px;
+        display: flex;
+        align-items: center;
+      }
+      .timetable-section .wrap > div:first-child { gap: 6px !important; }
+      .timetable-section h2 { font-size: clamp(1.75rem, 7.6vw, 2.25rem) !important; margin-top: 4px !important; line-height: 1.08; }
+      .day-tabs {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 5px;
+        margin: 14px 0 16px;
+      }
+      .day-btn {
+        padding: 7px 2px;
+        font-size: 10px;
+        text-align: center;
+        white-space: nowrap;
+      }
+      .tt-row { grid-template-columns: 50px minmax(0, 1fr) 92px; gap: 8px; padding: 11px 0; }
+      .tt-time { font-size: 13px; }
+      .tt-title { font-size: 16.5px; line-height: 1.18; min-width: 0; overflow-wrap: break-word; }
+      .tt-book-btn {
+        width: 100%;
+        height: 34px;
+        padding: 0 8px;
+        font-size: 12px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
+      }
+
+      /* Mobile Act 5: Memberships — heading + 1-row tabs + horizontal swipe tiers fit in 100svh */
+      .membership-section {
+        min-height: 100svh;
+        padding: 72px 0 26px;
+        display: flex;
+        align-items: center;
+      }
+      .membership-section .wrap > div:first-child { gap: 12px !important; }
+      .membership-section h2 { font-size: clamp(1.75rem, 7.6vw, 2.25rem) !important; }
       .mem-tablist {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -993,9 +1092,9 @@
         padding: 4px;
       }
       .mem-tab {
-        min-height: 36px;
+        min-height: 34px;
         height: auto;
-        padding: 6px 5px;
+        padding: 5px 5px;
         font-size: 11.5px;
         line-height: 1.15;
         white-space: normal;
@@ -1004,37 +1103,53 @@
         align-items: center;
         justify-content: center;
       }
-
-      /* Mobile Timetable: uniform button width & zero right overflow */
-      .tt-row { grid-template-columns: 54px minmax(0, 1fr) 98px; gap: 10px; padding: 16px 0; }
-      .tt-time { font-size: 14px; }
-      .tt-title { font-size: 18px; line-height: 1.2; min-width: 0; overflow-wrap: break-word; }
-      .tt-book-btn {
-        width: 100%;
-        height: 38px;
-        padding: 0 10px;
-        font-size: 12.5px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        white-space: nowrap;
+      .tiers-grid-3 {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 12px;
+        margin-top: 16px;
+        padding-bottom: 6px;
       }
+      .tiers-grid-3::-webkit-scrollbar { display: none; }
+      .tier-card {
+        flex: 0 0 86%;
+        scroll-snap-align: start;
+        padding: 20px 18px;
+        gap: 14px;
+      }
+      .tier-price { font-size: 36px; margin: 6px 0 4px; }
+      .tier-card .btn-emerald { height: 42px; font-size: 13.5px; }
 
-      .rooms-grid-3, .tiers-grid-3 { grid-template-columns: 1fr; }
-      .breath-stage { padding: 26px 18px; }
-
-      /* Mobile Guest Pass Card: symmetric padding + visible dropdown menus */
-      .pass-card { padding: 26px 18px; gap: 24px; overflow: visible; }
+      /* Mobile Act 6: Guest Pass Form — entire card fits in 100svh with visible dropdowns */
+      .pass-section {
+        min-height: 100svh;
+        padding: 72px 0 28px;
+        display: flex;
+        align-items: center;
+      }
+      .pass-card { padding: 18px 16px; gap: 12px; overflow: visible; }
+      .pass-card > div:first-child .sc-label { margin-bottom: 4px !important; }
+      .pass-card > div:first-child h2 { font-size: 24px !important; line-height: 1.1 !important; margin-bottom: 6px !important; }
+      .pass-card > div:first-child p:first-of-type { font-size: 13px; line-height: 1.38; margin-bottom: 6px !important; }
+      .pass-card > div:first-child p:last-of-type { font-size: 11px !important; }
       .pass-card > div,
       #aura-pass-form { width: 100%; min-width: 0; max-width: 100%; }
-      .a-grid-2 { grid-template-columns: 1fr; gap: 0; }
+      .a-field { gap: 3px; margin-bottom: 7px; }
+      .a-field label { font-size: 12px; }
+      .a-err { min-height: 0; font-size: 11px; }
+      .a-grid-2 { grid-template-columns: 1fr 1fr; gap: 8px; }
       .a-grid-2 > * { min-width: 0; }
-      .a-input { font-size: 16px; max-width: 100%; }
+      .a-input { height: 40px; font-size: 16px; max-width: 100%; padding: 0 11px; }
       .ts-wrapper.a-ts { max-width: 100%; overflow: visible !important; }
-      .ts-wrapper.a-ts .ts-control { max-width: 100%; overflow: hidden; }
-      .ts-wrapper.a-ts .ts-dropdown { z-index: 80 !important; max-height: 220px; overflow-y: auto; }
-      .pass-card .btn-emerald { width: 100%; padding: 0 14px; font-size: 14px; white-space: normal; line-height: 1.2; text-align: center; }
-      .flatpickr-calendar.static { left: 50% !important; right: auto !important; transform: translateX(-50%) !important; width: 308px !important; max-width: calc(100vw - 24px) !important; }
+      .ts-wrapper.a-ts .ts-control { min-height: 40px; height: 40px; padding: 0 34px 0 11px !important; font-size: 14px; max-width: 100%; overflow: hidden; }
+      .ts-wrapper.a-ts .ts-dropdown { z-index: 80 !important; max-height: 210px; overflow-y: auto; }
+      .pass-card .btn-emerald { width: 100%; height: 42px; padding: 0 14px; margin-top: 4px; font-size: 13.5px; white-space: normal; line-height: 1.2; text-align: center; }
+      .flatpickr-calendar.static { left: 0 !important; right: auto !important; transform: none !important; width: 300px !important; max-width: calc(100vw - 36px) !important; }
+
+      .aura-footer { padding: 42px 18px 22px; }
     }
   </style>
 </head>
