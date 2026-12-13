@@ -66,7 +66,11 @@
       padding: 0;
     }
 
-    html { scroll-behavior: auto; }
+    html {
+      scroll-behavior: auto;
+      overflow-x: clip;
+      max-width: 100%;
+    }
 
     body {
       font-family: var(--font-sans);
@@ -76,7 +80,8 @@
       line-height: 1.45;
       font-variant-numeric: tabular-nums;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      overflow-x: clip;
+      max-width: 100%;
     }
 
     img { display: block; max-width: 100%; }
@@ -292,9 +297,10 @@
       color: var(--ink);
       text-decoration: none;
       line-height: 1;
+      flex-shrink: 0;
     }
 
-    .header-spacer { flex: 1 0 0; }
+    .header-spacer { flex: 1 1 0; min-width: 0; }
 
     .lang-toggle {
       display: inline-flex;
@@ -303,6 +309,7 @@
       border-radius: var(--r-pill);
       padding: 3px;
       gap: 2px;
+      flex-shrink: 0;
     }
 
     .lang-opt {
@@ -1310,15 +1317,18 @@
       .footer-bento-row { min-height: 200px; }
     }
 
-    /* MOBILE POLISH (390x844) */
+    /* MOBILE POLISH (360px - 780px) */
     @media (max-width: 780px) {
       main { gap: 84px; }
-      .header-bar { padding: 14px 14px; height: 64px; gap: 8px; }
-      .brand-mark { font-size: 20px; }
-      .pill-btn--aurora .roll-clip { font-size: 13px; }
-      .pill-btn--aurora { padding: 8px 13px; }
-      .menu-toggle-pill { padding: 8px 13px; font-size: 12.5px; }
-      .lang-opt { padding: 4px 8px; font-size: 11px; }
+      .header-bar { padding: 12px 12px; height: 62px; gap: 6px; }
+      .brand-mark { font-size: 19px; }
+      .header-bar .pill-btn--aurora,
+      .menu-toggle-pill { flex-shrink: 0; }
+      .pill-btn--aurora .roll-clip { font-size: 12.5px; }
+      .pill-btn--aurora { padding: 8px 12px; gap: 5px; font-size: 12.5px; }
+      .menu-toggle-pill { padding: 8px 12px; gap: 6px; font-size: 12px; }
+      .lang-toggle { padding: 2px; gap: 1px; }
+      .lang-opt { padding: 4px 7px; font-size: 11px; }
 
       .hero-section { padding: 72px 10px 10px; }
       .hero-left { padding: 14px 8px 4px; gap: 26px; }
@@ -1352,6 +1362,19 @@
       .footer-bento { flex: none; width: 100%; }
       .footer-cols { grid-template-columns: 1fr 1fr; gap: 20px; }
       .footer-bento-row { flex: none; height: 150px; min-height: 150px; }
+    }
+
+    /* NARROW ANDROID / HUAWEI MATE VIEWPORT (<= 420px / 360px) */
+    @media (max-width: 420px) {
+      .header-bar { padding: 10px 10px; height: 58px; gap: 5px; }
+      .brand-mark { font-size: 18px; }
+      .lang-opt { padding: 4px 6px; font-size: 10.5px; }
+      .pill-btn--aurora { padding: 7px 11px; gap: 4px; font-size: 12px; }
+      .pill-btn--aurora .roll-clip { font-size: 12px; }
+      .menu-toggle-pill { padding: 7px 10px; gap: 5px; font-size: 11.5px; }
+      .menu-plus { width: 9px; height: 9px; }
+      .menu-plus::before { width: 9px; }
+      .menu-plus::after { height: 9px; }
     }
 
     @media (prefers-reduced-motion: reduce) {

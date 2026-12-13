@@ -1100,28 +1100,62 @@
       .mob-menu-btn { display: inline-flex; }
     }
 
-    /* TRUE MOBILE POLISH (390x844) */
+    /* TRUE MOBILE POLISH (360px - 390px) */
     @media (max-width: 640px) {
-      .rail-wrap { border-left: none; border-right: none; }
-      .soma-nav-inner { padding: 0 20px; }
-      .hero-wrap { padding: 40px 20px 36px; min-height: auto; gap: 32px; }
-      .hero-telemetry { padding: 16px 20px; gap: 10px 20px; }
+      html, body { overflow-x: clip; max-width: 100%; }
+      .rail-wrap { border-left: none; border-right: none; overflow-x: clip; }
+      .soma-nav-inner { padding: 0 18px; }
+      .hero-wrap { padding: 36px 18px 32px; min-height: auto; gap: 28px; }
+      .hero-telemetry { padding: 16px 18px; gap: 10px 18px; }
       .hero-btns { width: 100%; }
       .hero-btns .iso-btn { width: 100%; }
 
-      .logo-strip { padding: 0 20px; height: 64px; gap: 20px; }
-      .logo-label { padding-right: 16px; font-size: 10px; }
+      .logo-strip { padding: 0 18px; height: 64px; gap: 18px; }
+      .logo-label { padding-right: 14px; font-size: 10px; }
 
-      .rail-pad { padding: 68px 20px; }
+      .rail-pad { padding: 64px 18px; }
       .playbooks-grid, .footer-top-grid, .case-kpis, .roi-output-grid { grid-template-columns: 1fr; }
       .case-kpi + .case-kpi { border-left: none; border-top: 1px solid var(--rail); padding-left: 0; padding-top: 16px; margin-top: 16px; }
-      .f-cell { padding: 32px 20px; border-right: none; }
-      .f-news-row { flex-direction: column; gap: 10px; }
-      .f-news-input { border-right: 1px solid var(--rail); }
-      .footer-telemetry-strip, .footer-wordmark-row, .footer-legal-bar { padding-left: 20px; padding-right: 20px; }
-      .roi-box, .modal-box { padding: 24px 20px; }
-      .modal-bg { padding: 14px; align-items: flex-start; }
-      .modal-box { margin: auto 0; max-height: calc(100dvh - 28px); }
+      .f-cell { padding: 32px 18px; border-right: none; }
+      .f-news-row { flex-direction: column; gap: 10px; max-width: 100%; }
+      .f-news-input {
+        flex: none;
+        width: 100%;
+        height: 48px;
+        min-height: 48px;
+        font-size: 16px;
+        border-right: 1px solid var(--rail);
+      }
+      .f-news-submit {
+        flex: none;
+        width: 100%;
+        height: 48px;
+        min-height: 48px;
+      }
+      .footer-telemetry-strip, .footer-wordmark-row, .footer-legal-bar { padding-left: 18px; padding-right: 18px; }
+      .roi-box { padding: 22px 18px; box-shadow: 4px 4px 0 0 #E1E2DC; }
+
+      /* Compact mobile modal so all 6 fields + submit fit cleanly inside 100svh */
+      .modal-bg { padding: 10px; align-items: center; }
+      .modal-box {
+        margin: auto 0;
+        width: calc(100% - 6px);
+        min-width: 0;
+        padding: 16px 16px 18px;
+        max-height: calc(100svh - 20px);
+        box-shadow: 5px 5px 0 0 var(--emerald);
+      }
+      .modal-box .s-field { min-width: 0; }
+      .modal-box #soma-modal-title { font-size: 21px !important; line-height: 1.15; }
+      .modal-box > div:first-child { margin-bottom: 10px !important; }
+      .modal-box .s-close-btn { width: 32px; height: 32px; flex-shrink: 0; }
+      .modal-box .s-field { gap: 3px; margin-bottom: 7px; }
+      .modal-box .s-field label { font-size: 11.5px; }
+      .modal-box .s-input { height: 40px; font-size: 16px; padding: 0 11px; }
+      .modal-box .ts-wrapper.s-ts .ts-control { min-height: 40px; height: 40px; font-size: 14px; padding: 0 34px 0 11px !important; }
+      .modal-box .s-err { min-height: 0; font-size: 11px; }
+      .modal-box .s-err:not(:empty) { margin-top: 2px; }
+      .modal-box .iso-btn { height: 44px; font-size: 13.5px; margin-top: 6px !important; }
       .s-field-row { grid-template-columns: 1fr; gap: 0; }
       .flatpickr-calendar.static { left: 0 !important; right: auto !important; top: auto !important; bottom: calc(100% + 6px) !important; transform: none !important; max-width: 100% !important; }
     }

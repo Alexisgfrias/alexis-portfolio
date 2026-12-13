@@ -58,7 +58,11 @@
       padding: 0;
     }
 
-    html { scroll-behavior: auto; }
+    html {
+      scroll-behavior: auto;
+      overflow-x: clip;
+      max-width: 100%;
+    }
 
     body {
       font-family: var(--font-sans);
@@ -68,7 +72,8 @@
       line-height: 1.55;
       font-variant-numeric: tabular-nums;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      overflow-x: clip;
+      max-width: 100%;
     }
 
     img { display: block; max-width: 100%; }
@@ -379,6 +384,7 @@
       padding: 112px 64px 96px;
       background: var(--mist);
       color: var(--spruce);
+      overflow-x: clip;
       transition: background-color 420ms ease, color 420ms ease;
     }
     .day-section.is-night {
@@ -1418,11 +1424,16 @@
 
     /* TRUE MOBILE POLISH (390x844) */
     @media (max-width: 640px) {
-      .header-bar { height: 56px; padding: 0 7px 0 18px; }
-      .brand-wordmark { font-size: 16.5px; letter-spacing: 0.11em; }
-      .bag-pill { height: 40px; padding: 0 5px 0 14px; font-size: 13px; }
-      .bag-count { width: 28px; height: 28px; font-size: 12px; }
-      .mobile-menu-btn { width: 40px; height: 40px; }
+      .site-header { top: 10px; left: 10px; right: 10px; }
+      .header-bar { height: 54px; padding: 0 6px 0 14px; gap: 8px; }
+      .brand-link { gap: 7px; min-width: 0; }
+      .brand-link svg { width: 20px; height: 20px; flex-shrink: 0; }
+      .brand-wordmark { font-size: 15px; letter-spacing: 0.09em; }
+      .header-actions { gap: 6px; flex-shrink: 0; }
+      .bag-pill { height: 38px; padding: 0 5px 0 12px; gap: 7px; font-size: 12.5px; }
+      .bag-count { width: 26px; height: 26px; font-size: 11.5px; }
+      .mobile-menu-btn { width: 38px; height: 38px; flex-shrink: 0; }
+      .mobile-nav-drawer { top: 72px; left: 10px; right: 10px; padding: 20px; }
 
       .hero {
         height: auto;
@@ -1439,7 +1450,7 @@
         background: linear-gradient(180deg, rgba(246, 243, 238, 0.18) 0%, rgba(246, 243, 238, 0.88) 58%, rgba(246, 243, 238, 0.96) 100%);
         pointer-events: none;
       }
-      .hero-content { gap: 16px; }
+      .hero-content { gap: 16px; max-width: 100%; }
       .hero-lead { font-size: 15.5px; }
 
       .day-section, .builder-section, .catalog-section, .ingredients-section,
@@ -1456,20 +1467,38 @@
         margin-bottom: 32px;
       }
 
-      .arch-frame { width: 280px; }
+      .arch-stage { width: 100%; overflow: hidden; }
+      .arch-dial-svg { width: 310px; max-width: 100%; }
+      .arch-frame { width: min(268px, 100%); }
       .day-slots { flex-direction: column; width: 100%; }
       .day-slot-btn { max-width: 100%; }
+      .pdp-arch-tag { white-space: normal; text-align: center; max-width: calc(100% - 24px); line-height: 1.3; }
 
       .hotspot-stage { aspect-ratio: 4 / 3; }
       .hotspot-pin { display: none; }
       .hotspot-mobile-grid { display: grid; }
 
-      .numbers-grid { grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 32px; }
+      .numbers-grid { grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+      .num-val { font-size: clamp(2.6rem, 11vw, 3.6rem); }
       .faq-btn { font-size: 17.5px; padding: 20px 0; }
       .faq-body { padding: 0 0 20px; }
 
-      .news-form { flex-direction: column; }
-      .news-pill-input, .news-pill-btn { width: 100%; }
+      .news-form { flex-direction: column; gap: 10px; max-width: 100%; }
+      .news-pill-input {
+        flex: none;
+        width: 100%;
+        height: 50px;
+        min-height: 50px;
+        font-size: 16px;
+        padding: 0 18px;
+      }
+      .news-pill-btn {
+        flex: none;
+        width: 100%;
+        height: 50px;
+        min-height: 50px;
+      }
+      .footer-wordmark { font-size: clamp(2.35rem, 12.4vw, 13.4rem); }
       .footer-bottom { flex-direction: column; align-items: flex-start; }
     }
   </style>

@@ -1196,8 +1196,16 @@
       .plan-card { min-height: auto; padding: 24px 20px; }
       .faq-trigger { font-size: 17px; padding: 20px 0; }
       .faq-panel { padding: 0 0 20px; }
-      .modal-bg { padding: 12px; align-items: flex-start; padding-top: 20px; }
-      .modal-box { padding: 22px 18px 28px; }
+      .modal-bg { padding: 10px; align-items: center; }
+      .modal-box { padding: 16px 16px 18px; max-height: calc(100svh - 20px); }
+      .modal-box #kora-modal-title { font-size: 21px !important; line-height: 1.15; }
+      .modal-box > div:first-child { margin-bottom: 10px !important; }
+      .modal-box .k-field { gap: 3px; margin-bottom: 7px; }
+      .modal-box .k-field label { font-size: 11.5px; }
+      .modal-box .k-input { height: 40px; font-size: 16px; padding: 0 12px; }
+      .modal-box .ts-wrapper.k-ts .ts-control { min-height: 40px; height: 40px; font-size: 14px; padding: 0 34px 0 12px !important; }
+      .modal-box .k-err { min-height: 0; font-size: 11px; }
+      .modal-box .pill-cta { height: 44px; font-size: 13.5px; margin-top: 6px !important; }
       .k-field-row { grid-template-columns: 1fr; gap: 0; }
       .flatpickr-calendar.static { left: 0 !important; right: auto !important; top: auto !important; bottom: calc(100% + 6px) !important; transform: none !important; max-width: 100% !important; }
     }
