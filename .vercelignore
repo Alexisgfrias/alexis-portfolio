@@ -1,5 +1,10 @@
 design-system
 GUIA_OLA_1_PASO_A_PASO.md
+projects/*/*.md
+projects/clinica-lumina-derma/wordpress-*
+projects/kora-longevity-clinic/engine
+projects/naturalab-suplementos/engine
+projects/soma-corporate-wellness/engine
 README.md
 SECURITY.md
 .git
