@@ -1,0 +1,2626 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumina — Clínica de Dermatología &amp; Cuidado Estético de la Piel</title>
+  <meta name="description" content="Dermatología clínica personalizada y medicina estética consciente. Diagnóstico digital, láser no ablativo y protocolos diseñados alrededor de tu piel." />
+  <meta property="og:title" content="Lumina — Conoce Tu Piel. Siéntete Radiante." />
+  <meta property="og:description" content="Cuidado dermatológico y estético personalizado en torno a las necesidades reales de tu piel." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&amp;family=Schibsted+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "MedicalClinic",
+        "name": "Lumina Dermatology & Skin Clinic",
+        "medicalSpecialty": "Dermatology",
+        "description": "Dermatología personalizada, diagnóstico digital de piel y tratamientos estéticos no invasivos.",
+        "telephone": "+52-55-8421-9030",
+        "openingHours": "Mo-Sa 09:00-20:00",
+        "priceRange": "$$$"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Cómo sé cuál es el tratamiento adecuado para mi piel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Todo protocolo comienza con una consulta de valoración donde analizamos tu biotipo, barrera cutánea, pigmentación y objetivos antes de recomendar cualquier procedimiento."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Necesito una consulta previa antes de agendar un tratamiento?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. Nuestra prioridad es la seguridad médica; evaluamos tu historial dermatológico en la primera sesión y, en la mayoría de los casos, podemos iniciar tu protocolo el mismo día."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Los procedimientos son seguros para piel sensible o reactiva?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Absolutamente. Ajustamos energías láser no ablativas y activos biocompatibles específicamente para pieles con rosácea, sensibilidad o barrera comprometida."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg-white: #FAF8F4;
+      --bg-soft: #F2EFE9;
+      --bg-warm: #F0ECE4;
+      --ink-dark: #171614;
+      --ink-black: #100F0E;
+      --ink-body: #3E3C38;
+      --ink-muted: #706D67;
+      --accent-sky: #1E4D54;
+      --accent-sky-deep: #15383D;
+      --card-back: #FFFFFF;
+      --danger: #B42318;
+      --success: #1E4D54;
+
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-sans: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --radius-pill: 10px;
+      --radius-nav: 999px;
+      --radius-card: 18px;
+      --radius-portrait: 16px;
+      --radius-inner: 12px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-white);
+      color: var(--ink-dark);
+      font-size: 16px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--accent-sky);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* Warm Textured Paper Surface (Cevora Signature) */
+    .paper-surface {
+      position: relative;
+      background-color: var(--bg-warm);
+      background-image:
+        radial-gradient(circle at 18% 22%, rgba(160, 110, 65, 0.055), transparent 45%),
+        radial-gradient(circle at 82% 74%, rgba(139, 90, 43, 0.045), transparent 48%),
+        repeating-linear-gradient(0deg, rgba(26,26,26,0.018) 0px, rgba(26,26,26,0.018) 1px, transparent 1px, transparent 6px),
+        repeating-linear-gradient(90deg, rgba(26,26,26,0.018) 0px, rgba(26,26,26,0.018) 1px, transparent 1px, transparent 6px);
+    }
+
+    /* 1. FLOATING FROSTED-GLASS PILL HEADER (EDITORIAL ATELIER) */
+    .floating-nav-wrap {
+      position: fixed;
+      top: 18px;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      display: flex;
+      justify-content: center;
+      padding: 0 18px;
+      pointer-events: none;
+    }
+
+    .floating-nav {
+      pointer-events: auto;
+      width: fit-content;
+      max-width: min(740px, calc(100vw - 32px));
+      background: rgba(250, 248, 244, 0.78);
+      backdrop-filter: blur(20px) saturate(165%);
+      -webkit-backdrop-filter: blur(20px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.58);
+      box-shadow: 0 12px 32px -10px rgba(23, 22, 20, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+      border-radius: 999px;
+      padding: 6px 6px 6px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 26px;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 22px;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: var(--ink-dark);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-body);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 4px 0;
+      border-bottom: 1px solid transparent;
+      white-space: nowrap;
+      transition: color 200ms ease, border-color 200ms ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink-dark);
+      border-bottom-color: var(--ink-dark);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-book-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 36px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: var(--ink-dark);
+      color: #FAF8F4;
+      font-weight: 500;
+      font-size: 13px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 220ms ease;
+    }
+    .nav-book-btn:hover {
+      background: var(--accent-sky);
+    }
+
+    /* EDITORIAL LABELS & ARCHITECTURAL CTAs */
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 0 7px 0;
+      border-bottom: 1px solid var(--accent-sky);
+      background: transparent;
+      color: var(--accent-sky);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow-pill--glass {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(250, 248, 244, 0.45);
+      color: #FAF8F4;
+    }
+
+    .eyebrow-pill--white {
+      background: transparent;
+      border-bottom: 1px solid var(--ink-dark);
+      color: var(--ink-dark);
+    }
+
+    /* Sharp Architectural CTA */
+    .cta-arrow-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      height: 48px;
+      padding: 0 24px;
+      border-radius: 2px;
+      background: var(--ink-dark);
+      color: #FAF8F4;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid var(--ink-dark);
+      cursor: pointer;
+      transition: background-color 220ms ease, border-color 220ms ease;
+    }
+
+    .cta-arrow-pill__label {
+      position: relative;
+      z-index: 2;
+    }
+
+    .cta-arrow-pill__circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #FAF8F4;
+      transition: transform 220ms ease;
+    }
+
+    .cta-arrow-pill:hover {
+      background: var(--accent-sky);
+      border-color: var(--accent-sky);
+    }
+    .cta-arrow-pill:hover .cta-arrow-pill__circle {
+      transform: translateX(4px);
+    }
+
+    /* Display Headings (Cevora Scale) */
+    .display-h1 {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: clamp(2.65rem, 5.2vw, 4.65rem);
+      line-height: 1.07;
+      letter-spacing: -0.055em;
+      color: #FFFFFF;
+    }
+
+    .display-h2 {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: clamp(2.35rem, 4.6vw, 4.2rem);
+      line-height: 1.08;
+      letter-spacing: -0.055em;
+      color: var(--ink-dark);
+    }
+
+    /* 2. FULL-BLEED 100VH HERO */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      align-items: flex-end;
+      padding: 120px 0 48px;
+      overflow: hidden;
+      background: #1B2C3B;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+      z-index: 0;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(10, 16, 24, 0.72) 0%, rgba(10, 16, 24, 0.38) 52%, rgba(10, 16, 24, 0.08) 100%);
+      z-index: 1;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1340px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 40px;
+      width: 100%;
+    }
+
+    .hero-left {
+      max-width: 580px;
+      display: flex;
+      flex-direction: column;
+      gap: 56px;
+    }
+
+    .hero-copy-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .hero-sub {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 18px;
+      line-height: 1.45;
+      max-width: 410px;
+    }
+
+    /* Frosted 4.9/5 Rating Widget */
+    .rating-glass-card {
+      background: rgba(255, 255, 255, 0.13);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: var(--radius-card);
+      padding: 20px 24px;
+      width: fit-content;
+      min-width: 285px;
+    }
+
+    .rating-top {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 8px;
+    }
+
+    .rating-score {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: 46px;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+    }
+
+    .avatar-stack {
+      display: flex;
+      align-items: center;
+    }
+
+    .avatar-stack img {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--ink-dark);
+      margin-left: -11px;
+    }
+    .avatar-stack img:first-child {
+      margin-left: 0;
+    }
+
+    .rating-caption {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    /* Right Floating Clinical Story Card */
+    .hero-story-card {
+      width: 330px;
+      height: 460px;
+      border-radius: var(--radius-card);
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      position: relative;
+      flex-shrink: 0;
+      overflow: hidden;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.22);
+    }
+
+    .hero-story-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: var(--radius-inner);
+      overflow: hidden;
+    }
+
+    .hero-story-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 400ms ease;
+    }
+
+    .hero-story-quote {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 20px 18px 18px;
+      background: linear-gradient(180deg, rgba(14,14,13,0) 0%, rgba(14,14,13,0.72) 45%, rgba(14,14,13,0.88) 100%);
+      backdrop-filter: blur(4px);
+      color: #FFFFFF;
+    }
+
+    .hero-story-quote p {
+      font-size: 14.5px;
+      line-height: 1.42;
+      margin-bottom: 8px;
+    }
+
+    .hero-story-quote span {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    /* 3. STICKY HEADER + FLOATING SKY CARDS */
+    .sticky-overview {
+      position: relative;
+      padding: 110px 0 120px;
+    }
+
+    .sticky-stage {
+      position: sticky;
+      top: 130px;
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 60px;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .sticky-stage p {
+      color: var(--ink-body);
+      font-size: 18px;
+      max-width: 470px;
+    }
+
+    .floating-tracks {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .track-row {
+      display: flex;
+      width: 100%;
+    }
+    .track-row--left { justify-content: flex-start; }
+    .track-row--right { justify-content: flex-end; }
+
+    .sky-feature-card {
+      width: 310px;
+      background: var(--accent-sky);
+      color: #FAF8F4;
+      border-radius: var(--radius-card);
+      padding: 24px;
+      box-shadow: 0 18px 40px -12px rgba(30, 77, 84, 0.34);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .sky-icon-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: var(--radius-nav);
+      background: #FAF8F4;
+      color: var(--accent-sky);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sky-feature-card h3 {
+      font-size: 23px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: #FAF8F4;
+    }
+
+    .sky-feature-card p {
+      font-size: 15.5px;
+      line-height: 1.45;
+      color: rgba(250, 248, 244, 0.88);
+    }
+
+    /* 4. WHY LUMINA (CENTER PORTRAIT + OVERLAPPING FROSTED STAT CARDS) */
+    .why-section {
+      padding: 110px 0;
+      background: var(--bg-white);
+    }
+
+    .centered-intro {
+      max-width: 560px;
+      margin: 0 auto 72px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .centered-intro p {
+      color: var(--ink-body);
+      font-size: 17px;
+    }
+
+    .portrait-stats-stage {
+      position: relative;
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 480px;
+    }
+
+    .center-editorial-portrait {
+      width: 420px;
+      height: 470px;
+      border-radius: var(--radius-portrait);
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+    }
+
+    .center-editorial-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .frosted-stat-card {
+      position: absolute;
+      width: 305px;
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(26, 26, 26, 0.07);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.06);
+      border-radius: var(--radius-card);
+      padding: 26px;
+    }
+
+    .frosted-stat-card--tl {
+      top: 38px;
+      left: 30px;
+    }
+
+    .frosted-stat-card--br {
+      bottom: 34px;
+      right: 30px;
+    }
+
+    .stat-big {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: 48px;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+    }
+
+    .frosted-stat-card h3 {
+      font-size: 19px;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .frosted-stat-card p {
+      font-size: 14.5px;
+      color: var(--ink-body);
+    }
+
+    /* 5. OUR TREATMENTS — 6 INTERACTIVE 3D FLIP CARDS */
+    .treatments-section {
+      background: var(--bg-soft);
+      padding: 110px 0;
+    }
+
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .flip-card {
+      perspective: 1200px;
+      height: 490px;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.is-flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .flip-front {
+      background: var(--bg-white);
+      padding: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    }
+
+    .flip-photo {
+      width: 100%;
+      height: 265px;
+      border-radius: var(--radius-inner);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .flip-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 380ms ease;
+    }
+
+    .flip-front:hover .flip-photo img {
+      transform: scale(1.05);
+    }
+
+    .flip-front-body {
+      padding: 20px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex: 1;
+    }
+
+    .flip-front-body h3 {
+      font-size: 20px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .flip-front-body p {
+      font-size: 15px;
+      color: var(--ink-body);
+      line-height: 1.45;
+    }
+
+    .sky-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 38px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: var(--accent-sky);
+      color: #FAF8F4;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 200ms ease, color 200ms ease;
+    }
+    .sky-pill-btn:hover {
+      background: var(--ink-dark);
+      color: #FAF8F4;
+    }
+
+    .flip-back {
+      background: var(--card-back);
+      border: 1px solid rgba(26, 26, 26, 0.08);
+      transform: rotateY(180deg);
+      padding: 34px 30px;
+      justify-content: space-between;
+    }
+
+    .flip-back h4 {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: 30px;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+
+    .includes-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .includes-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15.5px;
+      color: var(--ink-body);
+    }
+
+    .includes-list svg {
+      flex-shrink: 0;
+      color: var(--ink-dark);
+    }
+
+    .flip-back-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .ghost-back-btn {
+      background: transparent;
+      border: none;
+      color: var(--ink-muted);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 8px;
+    }
+    .ghost-back-btn:hover {
+      color: var(--ink-dark);
+    }
+
+    /* 6. PERSONALIZED SKIN CARE + INTERACTIVE JS SKIN QUIZ + SPECIALIST PORTRAIT */
+    .personalized-section {
+      padding: 110px 0;
+    }
+
+    .split-specialist {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 56px;
+      align-items: stretch;
+    }
+
+    .specialist-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 24px;
+    }
+
+    .benefit-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .benefit-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 16px;
+      color: var(--ink-dark);
+    }
+
+    .benefit-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-nav);
+      background: var(--accent-sky);
+      color: #FAF8F4;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Interactive Quiz Embedded in Editorial Glass Card */
+    .editorial-quiz-card {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(26, 26, 26, 0.08);
+      border-radius: var(--radius-card);
+      padding: 26px;
+      margin-top: 8px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.05);
+    }
+
+    .quiz-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-sky);
+      margin-bottom: 10px;
+    }
+
+    .quiz-q-title {
+      font-size: 19px;
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    .quiz-pill-options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .quiz-pill-opt {
+      width: 100%;
+      text-align: left;
+      padding: 13px 18px;
+      border-radius: 3px;
+      border: 1px solid rgba(26, 26, 26, 0.11);
+      background: #FFFFFF;
+      color: var(--ink-dark);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: border-color 180ms ease, background-color 180ms ease;
+    }
+
+    .quiz-pill-opt:hover {
+      border-color: var(--accent-sky);
+      background: #F2FAFF;
+    }
+
+    .doctor-portrait-frame {
+      position: relative;
+      border-radius: var(--radius-portrait);
+      overflow: hidden;
+      min-height: 560px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.08);
+    }
+
+    .doctor-portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .doctor-glass-badge {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      background: rgba(18, 18, 18, 0.38);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: var(--radius-inner);
+      padding: 20px 22px;
+      color: #FFFFFF;
+    }
+
+    .doctor-glass-badge h3 {
+      font-size: 23px;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .doctor-glass-badge p {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    /* 7. CLOUD SKY REVIEWS CAROUSEL */
+    .clouds-reviews-section {
+      position: relative;
+      padding: 110px 0 130px;
+      background-size: cover;
+      background-position: center;
+      overflow: hidden;
+    }
+
+    .review-glass-card {
+      max-width: 900px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: var(--radius-card);
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: stretch;
+      box-shadow: 0 24px 56px rgba(13, 38, 59, 0.1);
+    }
+
+    .review-quote-col {
+      padding: 18px 12px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .review-quote-text {
+      font-size: clamp(1.2rem, 2.1vw, 1.48rem);
+      line-height: 1.42;
+      color: var(--ink-dark);
+      font-weight: 400;
+    }
+
+    .review-author strong {
+      display: block;
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    .review-author span {
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .review-portrait {
+      border-radius: var(--radius-inner);
+      overflow: hidden;
+      height: 330px;
+    }
+
+    .review-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .sky-dots-capsule {
+      margin: 26px auto 0;
+      width: fit-content;
+      background: var(--accent-sky);
+      border-radius: 999px;
+      padding: 7px 11px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 12px 28px rgba(30, 77, 84, 0.28);
+    }
+
+    .dot-btn {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+      padding: 0;
+      transition: transform 200ms ease, background-color 200ms ease;
+    }
+
+    .dot-btn[aria-selected="true"] {
+      background: #FFFFFF;
+      transform: scale(1.2);
+    }
+
+    /* 8. ASYMMETRIC FAQ + SPECIALIST MINI-CARD */
+    .faq-section {
+      padding: 110px 0;
+      background: var(--bg-white);
+    }
+
+    .faq-split {
+      display: grid;
+      grid-template-columns: 0.38fr 0.62fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .faq-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 24px;
+    }
+
+    .specialist-talk-card {
+      width: 100%;
+      background: var(--bg-soft);
+      border-radius: var(--radius-card);
+      padding: 24px;
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .specialist-talk-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .specialist-avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .faq-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .faq-row {
+      background: var(--bg-soft);
+      border-radius: var(--radius-inner);
+      padding: 20px 24px;
+    }
+
+    .faq-trigger {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: var(--font-sans);
+      font-size: 19px;
+      font-weight: 400;
+      color: var(--ink-dark);
+      cursor: pointer;
+    }
+
+    .faq-plus-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      color: var(--ink-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .faq-answer {
+      padding-top: 14px;
+      color: var(--ink-body);
+      font-size: 15.5px;
+      line-height: 1.5;
+    }
+
+    /* 9. EDITORIAL JOURNAL (3 CARDS) */
+    .journal-section {
+      padding: 40px 0 110px;
+      background: var(--bg-white);
+    }
+
+    .journal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .journal-card {
+      background: var(--bg-soft);
+      border-radius: var(--radius-card);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .journal-thumb {
+      position: relative;
+      height: 270px;
+      border-radius: var(--radius-inner);
+      overflow: hidden;
+    }
+
+    .journal-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 380ms ease;
+    }
+
+    .journal-card:hover .journal-thumb img {
+      transform: scale(1.07);
+    }
+
+    .journal-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(14, 14, 13, 0.36);
+      backdrop-filter: blur(8px);
+      color: #FFFFFF;
+      padding: 6px 14px;
+      border-radius: var(--radius-nav);
+      font-size: 12.5px;
+    }
+
+    .journal-body {
+      padding: 0 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .journal-meta {
+      font-size: 13px;
+      color: var(--ink-muted);
+      display: flex;
+      gap: 16px;
+    }
+
+    .journal-body h3 {
+      font-size: 19.5px;
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    .journal-body p {
+      font-size: 15px;
+      color: var(--ink-body);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* 10. CLOUD SKY READY TO BEGIN BOOKING + FLOATING #1A1A1A EDITORIAL FOOTER */
+    .footer-sky-stage {
+      position: relative;
+      z-index: 1;
+      isolation: isolate;
+      background-size: cover;
+      background-position: center;
+      padding: 96px 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .ready-glass-banner {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.62);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      border-radius: var(--radius-card);
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .booking-clean-form {
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 3px;
+      padding: 28px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.06);
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .f-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 14px;
+    }
+
+    .f-group label {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-dark);
+    }
+
+    .f-input {
+      width: 100%;
+      height: 46px;
+      padding: 0 14px;
+      line-height: 1.3;
+      border-radius: 10px;
+      border: 1px solid rgba(26, 26, 26, 0.16);
+      background: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      color: var(--ink-dark);
+    }
+    .f-input:focus { outline: none; border-color: var(--accent-sky); box-shadow: 0 0 0 3px rgba(30, 77, 84, 0.14); }
+
+    /* TOM SELECT — LUMINA ALABASTER & DEEP TEAL THEME */
+    .ts-wrapper.l-ts {
+      width: 100%;
+      position: relative;
+      border: none !important;
+      padding: 0 !important;
+      height: auto !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+    }
+    .ts-wrapper.l-ts .ts-control {
+      min-height: 46px;
+      height: 46px;
+      padding: 0 40px 0 14px !important;
+      border: 1px solid rgba(26, 26, 26, 0.16) !important;
+      border-radius: 10px !important;
+      background: #FFFFFF !important;
+      box-shadow: none !important;
+      display: flex;
+      align-items: center;
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      color: var(--ink-dark);
+      cursor: pointer;
+    }
+    @supports (corner-shape: squircle) {
+      .ts-wrapper.l-ts .ts-control { border-radius: 18px !important; corner-shape: squircle; }
+    }
+    .ts-wrapper.l-ts.focus .ts-control {
+      border-color: var(--accent-sky) !important;
+      box-shadow: 0 0 0 3px rgba(30, 77, 84, 0.14) !important;
+    }
+    .ts-wrapper.l-ts .ts-control > .item {
+      margin: 0;
+      padding: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--ink-dark);
+    }
+    .ts-wrapper.l-ts .ts-control::after {
+      content: "";
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      width: 16px;
+      height: 16px;
+      transform: translateY(-50%);
+      pointer-events: none;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231E4D54' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+      transition: transform 180ms ease;
+    }
+    .ts-wrapper.l-ts.dropdown-active .ts-control::after { transform: translateY(-50%) rotate(180deg); }
+    .ts-wrapper.l-ts .ts-dropdown {
+      margin-top: 6px;
+      border: 1px solid rgba(30, 77, 84, 0.18);
+      border-radius: 12px;
+      background: #FFFFFF;
+      box-shadow: 0 18px 36px rgba(15, 29, 32, 0.14);
+      overflow: hidden;
+      z-index: 60 !important;
+    }
+    .ts-wrapper.l-ts.ts-up .ts-dropdown {
+      top: auto !important;
+      bottom: calc(100% + 6px) !important;
+      margin-top: 0 !important;
+    }
+    .ts-wrapper.l-ts .ts-dropdown .option {
+      padding: 11px 14px;
+      font-size: 14px;
+      color: var(--ink-dark);
+      line-height: 1.35;
+      cursor: pointer;
+    }
+    .ts-wrapper.l-ts .ts-dropdown .option.active,
+    .ts-wrapper.l-ts .ts-dropdown .option:hover {
+      background: #F0F5F4;
+      color: var(--ink-dark);
+    }
+    .ts-wrapper.l-ts .ts-dropdown .option.selected {
+      background: var(--accent-sky);
+      color: #FAF8F4;
+      font-weight: 500;
+    }
+
+    .flatpickr-wrapper { width: 100%; display: block; }
+    .flatpickr-calendar.static,
+    .flatpickr-calendar.static.open {
+      top: calc(100% + 6px) !important;
+      bottom: auto !important;
+      left: 0;
+      right: auto;
+      z-index: 60 !important;
+      border-radius: 12px;
+      box-shadow: 0 18px 38px rgba(15, 29, 32, 0.16);
+    }
+    .flatpickr-calendar.static.fp-up {
+      top: auto !important;
+      bottom: calc(100% + 6px) !important;
+    }
+    .flatpickr-calendar.static::before,
+    .flatpickr-calendar.static::after { display: none !important; }
+
+    .flatpickr-day.selected, .flatpickr-day.selected:hover {
+      background: var(--accent-sky) !important;
+      border-color: var(--accent-sky) !important;
+    }
+
+    .f-input[aria-invalid="true"] {
+      border-color: var(--danger);
+    }
+
+    .f-err {
+      font-size: 12.5px;
+      color: var(--danger);
+      min-height: 1em;
+    }
+
+    /* Dark Rounded-24px Editorial Footer */
+    .dark-footer-card {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      background: var(--ink-dark);
+      color: #FFFFFF;
+      border-radius: var(--radius-card);
+      padding: 56px 56px 36px;
+    }
+
+    .footer-top-grid {
+      display: grid;
+      grid-template-columns: 0.36fr 0.64fr;
+      gap: 56px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .footer-brand-name {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+    }
+
+    .footer-brand-sub {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.62);
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .footer-cols {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .footer-cols h4 {
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.56);
+      margin-bottom: 16px;
+    }
+
+    .footer-cols ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .footer-cols a, .footer-cols li {
+      color: rgba(255, 255, 255, 0.88);
+      text-decoration: none;
+      font-size: 15px;
+      transition: color 180ms ease;
+    }
+
+    .footer-cols a:hover {
+      color: var(--accent-sky);
+    }
+
+    .footer-bottom-bar {
+      padding-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.56);
+    }
+
+    @supports (corner-shape: squircle) {
+      .floating-nav { corner-shape: squircle; }
+      .cta-arrow-pill, .f-input, .quiz-pill-opt {
+        border-radius: 18px;
+        corner-shape: squircle;
+      }
+      .hero-story-card, .center-editorial-portrait, .frosted-stat-card, .flip-card-front, .flip-card-back, .review-glass-card, .review-portrait, .journal-card, .journal-thumb, .ready-glass-banner, .dark-footer-card, .specialist-talk-card {
+        border-radius: 28px;
+        corner-shape: squircle;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .hero-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .hero-story-card {
+        width: 100%;
+        max-width: 380px;
+        height: 360px;
+      }
+      .frosted-stat-card--tl { left: 0; }
+      .frosted-stat-card--br { right: 0; }
+      .flip-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .split-specialist,
+      .review-glass-card,
+      .faq-split,
+      .ready-glass-banner,
+      .footer-top-grid {
+        grid-template-columns: 1fr;
+      }
+      .journal-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .floating-nav { max-width: calc(100vw - 28px); gap: 18px; padding-left: 18px; }
+      .nav-links { display: none; }
+      .sticky-stage { position: static; }
+      .portrait-stats-stage {
+        flex-direction: column;
+        gap: 16px;
+      }
+      .center-editorial-portrait {
+        width: 100%;
+        height: 380px;
+      }
+      .frosted-stat-card {
+        position: static;
+        width: 100%;
+      }
+      .flip-grid,
+      .journal-grid,
+      .form-grid-2,
+      .footer-cols {
+        grid-template-columns: 1fr;
+      }
+      .dark-footer-card {
+        padding: 36px 24px 28px;
+      }
+      .footer-sky-stage { padding: 64px 12px 24px; }
+      .ready-glass-banner { padding: 22px 14px; gap: 24px; }
+      .booking-clean-form { padding: 20px 16px; }
+      .flatpickr-calendar.static { left: 50% !important; right: auto !important; transform: translateX(-50%) !important; width: 308px !important; max-width: calc(100vw - 24px) !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. FLOATING FROSTED CAPSULE NAVBAR -->
+  <div class="floating-nav-wrap">
+    <header class="floating-nav">
+      <a href="#" class="brand-logo" aria-label="Lumina Inicio">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M10 2A8 8 0 1 0 10 18A6 6 0 0 1 10 2Z" fill="currentColor"/>
+          <circle cx="14.2" cy="10" r="1.8" fill="currentColor"/>
+        </svg>
+        <span>Lumina</span>
+      </a>
+
+      <nav aria-label="Navegación principal">
+        <ul class="nav-links">
+          <li><a href="#pilares">Clínica</a></li>
+          <li><a href="#tratamientos">Tratamientos</a></li>
+          <li><a href="#diagnostico">Test de Piel</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-right">
+        <a href="#agendar" class="nav-book-btn">Agendar</a>
+      </div>
+    </header>
+  </div>
+
+  <main>
+    <!-- 2. FULL-BLEED 100VH SUNLIT SKIN HERO -->
+    <section class="hero">
+      <img decoding="async" src="../../assets/images/lumina-cevora-hero.jpg" alt="Perfil iluminado por luz natural mostrando piel radiante y saludable" class="hero-bg" onerror="this.src='https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1800&q=85'" />
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="container hero-inner">
+        <div class="hero-left">
+          <div class="hero-copy-stack">
+            <span class="eyebrow-pill eyebrow-pill--glass">
+              
+              Cuidado Dermatológico
+            </span>
+            <h1 class="display-h1">Conoce Tu Piel.<br/>Siéntete Radiante.</h1>
+            <p class="hero-sub">Dermatología clínica y medicina estética diseñada para la biología real de tu piel.</p>
+            <a href="#tratamientos" class="cta-arrow-pill">
+              <span class="cta-arrow-pill__label">Ver Tratamientos</span>
+              <span class="cta-arrow-pill__circle" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </a>
+          </div>
+
+          <div class="rating-glass-card" aria-label="Calificación de pacientes 4.9 de 5">
+            <div class="rating-top">
+              <span class="rating-score">4.9/5</span>
+              <div class="avatar-stack">
+                <img decoding="async" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="Paciente verificada" />
+                <img decoding="async" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80" alt="Paciente verificado" />
+                <img decoding="async" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&q=80" alt="Paciente verificada" />
+                <img decoding="async" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=120&q=80" alt="Paciente verificada" />
+              </div>
+            </div>
+            <p class="rating-caption">Valorado por +2,400 Pacientes</p>
+          </div>
+        </div>
+
+        <aside class="hero-story-card" aria-label="Historia destacada de paciente">
+          <div class="hero-story-inner">
+            <img decoding="async" id="hero-story-img" src="../../assets/images/lumina-cevora-dropper.jpg" alt="Aplicación clínica de suero dermatológico con pipeta" onerror="this.src='https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=800&q=80'" />
+            <div class="hero-story-quote">
+              <p id="hero-story-text">“Mi piel nunca se había sentido tan sana. El acompañamiento médico se siente verdaderamente personal.”</p>
+              <span id="hero-story-author">Valeria R. · Salud Cutánea</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3. STICKY HEADER + FLOATING SKY CARDS (WARM TEXTURED PAPER) -->
+    <section class="sticky-overview paper-surface">
+      <div class="container">
+        <div class="sticky-stage">
+          <span class="eyebrow-pill">
+            
+            Nuestro Enfoque
+          </span>
+          <h2 class="display-h2">Cuidado Diseñado<br/>Para Tu Piel.</h2>
+          <p>Desde diagnóstico dermatoscópico hasta láser suave, cada protocolo protege la armonía natural de tu rostro.</p>
+        </div>
+
+        <div class="floating-tracks">
+          <div class="track-row track-row--left">
+            <article class="sky-feature-card">
+              <span class="sky-icon-circle" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              </span>
+              <h3>Diagnóstico Personal</h3>
+              <p>Mapeo digital de hidratación, poros, vascularidad y pigmento antes de elegir cualquier activo.</p>
+            </article>
+          </div>
+
+          <div class="track-row track-row--right">
+            <article class="sky-feature-card">
+              <span class="sky-icon-circle" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </span>
+              <h3>Guía Médica Experta</h3>
+              <p>Procedimientos ejecutados exclusivamente por dermatólogos certificados en constante actualización.</p>
+            </article>
+          </div>
+
+          <div class="track-row track-row--left">
+            <article class="sky-feature-card">
+              <span class="sky-icon-circle" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+              </span>
+              <h3>Soluciones Biocompatibles</h3>
+              <p>Láser de picosegundos y polinucleótidos que respetan tu barrera cutánea sin incapacidad.</p>
+            </article>
+          </div>
+
+          <div class="track-row track-row--right">
+            <article class="sky-feature-card">
+              <span class="sky-icon-circle" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <h3>Resultados Duraderos</h3>
+              <p>Piel luminosa, calmada y resiliente con seguimiento clínico a largo plazo.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. WHY LUMINA — EDITORIAL PORTRAIT + OVERLAPPING FROSTED GLASS STATS -->
+    <section id="pilares" class="why-section">
+      <div class="container">
+        <div class="centered-intro">
+          <span class="eyebrow-pill">
+            
+            Por Qué Lumina
+          </span>
+          <h2 class="display-h2">Ciencia Hecha<br/>Para Ti.</h2>
+          <p>En Lumina entendemos tu piel, estilo de vida y objetivos para construir rutinas y procedimientos con criterio médico y estético.</p>
+          <a href="#diagnostico" class="cta-arrow-pill">
+            <span class="cta-arrow-pill__label">Hacer Test de Piel</span>
+            <span class="cta-arrow-pill__circle" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </a>
+        </div>
+
+        <div class="portrait-stats-stage">
+          <div class="frosted-stat-card frosted-stat-card--tl">
+            <div class="stat-big">12+</div>
+            <h3>Años de Especialidad</h3>
+            <p>Experiencia clínica dedicada a dermatología personalizada y láser médico avanzado.</p>
+          </div>
+
+          <div class="center-editorial-portrait">
+            <img decoding="async" src="../../assets/images/lumina-cevora-portrait-floral.jpg" alt="Retrato editorial de piel saludable con luz natural" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=80'" />
+          </div>
+
+          <div class="frosted-stat-card frosted-stat-card--br">
+            <div class="stat-big">10K+</div>
+            <h3>Pacientes Atendidos</h3>
+            <p>Confianza respaldada por resultados naturales, seguros y centrados en la salud celular.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. OUR TREATMENTS — 6 INTERACTIVE 3D FLIPPING CARDS -->
+    <section id="tratamientos" class="treatments-section">
+      <div class="container">
+        <div class="centered-intro">
+          <span class="eyebrow-pill">
+            
+            Tratamientos
+          </span>
+          <h2 class="display-h2">Cuidado Para<br/>Cada Piel.</h2>
+          <p>Haz clic en cualquier tarjeta para girar y conocer exactamente qué incluye cada protocolo clínico.</p>
+        </div>
+
+        <div class="flip-grid">
+          <!-- Card 1 -->
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-front">
+                <div class="flip-photo">
+                  <img decoding="async" src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=800&q=80" alt="Tratamiento dermatológico de fotoprotección y reparación solar" loading="lazy" />
+                </div>
+                <div class="flip-front-body">
+                  <div>
+                    <h3>Fotoprotección &amp; Melasma</h3>
+                    <p>Control médico del daño solar acumulado y prevención de hiperpigmentación recurrente.</p>
+                  </div>
+                  <button type="button" class="sky-pill-btn js-flip-toggle">Ver Qué Incluye &rsaquo;</button>
+                </div>
+              </div>
+              <div class="flip-face flip-back">
+                <div>
+                  <h4>Incluye</h4>
+                  <ul class="includes-list">
+                    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> Dermatoscopia UV subdérmica</li>
+                    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> Antioxidantes grado clínico</li>
+                    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> Fórmula despigmentante a medida</li>
+                    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> Escudo mineral personalizado</li>
+                  </ul>
+                </div>
+                <div class="flip-back-actions">
+                  <button type="button" class="sky-pill-btn js-select-protocol" data-protocol="Fotoprotección & Melasma">Reservar &rsaquo;</button>
+                  <button type="button" class="ghost-back-btn js-flip-toggle">&larr; Volver</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-front">
+                <div class="flip-photo">
+                  <img decoding="async" src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80" alt="Protocolo de luminosidad y unificación de tono cutáneo" loading="lazy" />
+                </div>
+                <div class="flip-front-body">
+                  <div>
+                    <h3>Luminosidad Láser Pico</h3>
+                    <p>Enfoque fotoacústico suave para devolver claridad, uniformidad y brillo saludable al rostro.</p>
+                  </div>
+                  <button type="button" class="sky-pill-btn js-flip-toggle">Ver Qué Incluye &rsaquo;</button>
+                </div>
+              </div>
+              <div class="flip-face flip-back">
+                <div>
+                  <h4>Incluye</h4>
+                  <ul class="includes-list">
+                    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> Sesión Láser Picosegundos FDA</li>
+                    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> Velo calmante de centella pura</li>
+                    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> Cero tiempo de incapacidad</li>
+                    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> Seguimiento digital a 14 días</li>
+                  </ul>
+                </div>
+                <div class="flip-back-actions">
+                  <button type="button" class="sky-pill-btn js-select-protocol" data-protocol="Luminosidad Láser Pico">Reservar &rsaquo;</button>
+                  <button type="button" class="ghost-back-btn js-flip-toggle">&larr; Volver</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-front">
+                <div class="flip-photo">
+                  <img decoding="async" src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=800&q=80" alt="Rostro hidratado y luminoso tras terapia de hidratación profunda" loading="lazy" />
+                </div>
+                <div class="flip-front-body">
+                  <div>
+                    <h3>Hidratación Profunda</h3>
+                    <p>Restaura los lípidos esenciales para que tu piel luzca flexible, calmada y fresca desde el primer día.</p>
+                  </div>
+                  <button type="button" class="sky-pill-btn js-flip-toggle">Ver Qué Incluye &rsaquo;</button>
+                </div>
+              </div>
+              <div class="flip-face flip-back">
+                <div>
+                  <h4>Incluye</h4>
+                  <ul class="includes-list">
+                    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> Hidroinfusión estéril médica</li>
+                    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> Ácido hialurónico triple peso</li>
+                    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> Niacinamida &amp; péptidos</li>
+                    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> Terapia LED reparadora</li>
+                  </ul>
+                </div>
+                <div class="flip-back-actions">
+                  <button type="button" class="sky-pill-btn js-select-protocol" data-protocol="Hidratación Profunda">Reservar &rsaquo;</button>
+                  <button type="button" class="ghost-back-btn js-flip-toggle">&larr; Volver</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-front">
+                <div class="flip-photo">
+                  <img decoding="async" src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=800&q=80" alt="Cuidado dermatológico especializado para equilibrio y acné" loading="lazy" />
+                </div>
+                <div class="flip-front-body">
+                  <div>
+                    <h3>Equilibrio &amp; Acné Clínico</h3>
+                    <p>Protocolos médicos antiinflamatorios para calmar brotes activos y suavizar marcas residuales.</p>
+                  </div>
+                  <button type="button" class="sky-pill-btn js-flip-toggle">Ver Qué Incluye &rsaquo;</button>
+                </div>
+              </div>
+              <div class="flip-face flip-back">
+                <div>
+                  <h4>Incluye</h4>
+                  <ul class="includes-list">
+                    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> Evaluación hormonal y sebácea</li>
+                    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> Peeling queratolítico suave</li>
+                    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> Luz azul fotodinámica</li>
+                    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> Rutina tópica minimalista</li>
+                  </ul>
+                </div>
+                <div class="flip-back-actions">
+                  <button type="button" class="sky-pill-btn js-select-protocol" data-protocol="Equilibrio & Acné Clínico">Reservar &rsaquo;</button>
+                  <button type="button" class="ghost-back-btn js-flip-toggle">&larr; Volver</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-front">
+                <div class="flip-photo">
+                  <img decoding="async" src="../../assets/images/lumina-serum-lab.jpg" alt="Fórmulas regenerativas y bioestimulación de colágeno" loading="lazy" />
+                </div>
+                <div class="flip-front-body">
+                  <div>
+                    <h3>Bioestimulación Celular</h3>
+                    <p>Activa tu propio colágeno tipo I y III para recuperar densidad y firmeza sin cambiar tu expresión.</p>
+                  </div>
+                  <button type="button" class="sky-pill-btn js-flip-toggle">Ver Qué Incluye &rsaquo;</button>
+                </div>
+              </div>
+              <div class="flip-face flip-back">
+                <div>
+                  <h4>Incluye</h4>
+                  <ul class="includes-list">
+                    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> Polinucleótidos biocompatibles</li>
+                    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> Anestesia tópica confortable</li>
+                    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> Microcánula atraumática</li>
+                    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> Control ecográfico de densidad</li>
+                  </ul>
+                </div>
+                <div class="flip-back-actions">
+                  <button type="button" class="sky-pill-btn js-select-protocol" data-protocol="Bioestimulación Celular">Reservar &rsaquo;</button>
+                  <button type="button" class="ghost-back-btn js-flip-toggle">&larr; Volver</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 6 -->
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-front">
+                <div class="flip-photo">
+                  <img decoding="async" src="../../assets/images/lumina-hero-clinic.jpg" alt="Recepción minimalista en piedra travertino de Clínica Lumina" loading="lazy" />
+                </div>
+                <div class="flip-front-body">
+                  <div>
+                    <h3>Valoración Dermatológica</h3>
+                    <p>El punto de partida esencial para comprender las necesidades únicas de tu piel con rigor médico.</p>
+                  </div>
+                  <button type="button" class="sky-pill-btn js-flip-toggle">Ver Qué Incluye &rsaquo;</button>
+                </div>
+              </div>
+              <div class="flip-face flip-back">
+                <div>
+                  <h4>Incluye</h4>
+                  <ul class="includes-list">
+                    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> Historia médica de 45 minutos</li>
+                    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> Escaneo digital multiespectral</li>
+                    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> Revisión preventiva de lunares</li>
+                    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> Receta y plan AM/PM escrito</li>
+                  </ul>
+                </div>
+                <div class="flip-back-actions">
+                  <button type="button" class="sky-pill-btn js-select-protocol" data-protocol="Valoración Dermatológica">Reservar &rsaquo;</button>
+                  <button type="button" class="ghost-back-btn js-flip-toggle">&larr; Volver</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PERSONALIZED SKIN CARE SPLIT + INTERACTIVE JS DIAGNOSTIC QUIZ + DR. ELENA PORTRAIT -->
+    <section id="diagnostico" class="personalized-section paper-surface">
+      <div class="container split-specialist">
+        <div class="specialist-left">
+          <span class="eyebrow-pill">
+            
+            Pre-Diagnóstico Digital
+          </span>
+          <h2 class="display-h2">Cuidado Que<br/>Te Entiende.</h2>
+
+          <div class="benefit-rows">
+            <div class="benefit-row">
+              <span class="benefit-circle" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span>Evaluación individualizada de biotipo y sensibilidad solar</span>
+            </div>
+            <div class="benefit-row">
+              <span class="benefit-circle" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span>Activos clínicos limpios sin fragancias ni irritantes</span>
+            </div>
+          </div>
+
+          <!-- Custom Interactive JS Diagnostic Widget -->
+          <div class="editorial-quiz-card" aria-live="polite">
+            <div id="quiz-active">
+              <div class="quiz-meta-bar">
+                <span id="quiz-step-label">PASO 1 DE 3</span>
+                <span>Orientación Interactiva</span>
+              </div>
+              <h3 class="quiz-q-title" id="quiz-question-text">¿Cómo percibes tu piel a mitad del día?</h3>
+              <div class="quiz-pill-options" id="quiz-options-box"></div>
+            </div>
+
+            <div id="quiz-result" hidden>
+              <span class="eyebrow-pill" style="margin-bottom:12px;">Protocolo Sugerido</span>
+              <h3 id="quiz-res-title" style="font-size:22px;font-weight:500;margin-bottom:8px;"></h3>
+              <p id="quiz-res-desc" style="color:var(--ink-body);font-size:15px;margin-bottom:18px;"></p>
+              <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+                <button type="button" class="cta-arrow-pill" id="quiz-book-cta">
+                  <span class="cta-arrow-pill__label">Agendar Este Protocolo</span>
+                  <span class="cta-arrow-pill__circle" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                  </span>
+                </button>
+                <button type="button" class="ghost-back-btn" id="quiz-restart">Repetir test</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="doctor-portrait-frame">
+          <img decoding="async" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=1000&q=85" alt="Dra. Elena Vázquez, Dermatóloga y Especialista Estética" loading="lazy" />
+          <div class="doctor-glass-badge">
+            <h3>Dra. Elena Vázquez</h3>
+            <p>Directora Médica · Dermatóloga &amp; Especialista Láser</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CLOUD SKY REVIEWS CAROUSEL -->
+    <section class="clouds-reviews-section" style="background-image:url('../../assets/images/lumina-cevora-clouds.jpg');">
+      <div class="container">
+        <div class="centered-intro" style="margin-bottom:52px;">
+          <span class="eyebrow-pill">
+            
+            Testimonios
+          </span>
+          <h2 class="display-h2">Historias En<br/>Primera Persona.</h2>
+        </div>
+
+        <div class="review-glass-card" aria-live="polite">
+          <div class="review-quote-col">
+            <p class="review-quote-text" id="review-text">“Después de años probando cremas sin rumbo, en una sola consulta entendí qué necesitaba realmente mi barrera cutánea. A las tres semanas mi piel recuperó una luz natural increíble.”</p>
+            <div class="review-author">
+              <strong id="review-name">Sofía Méndez</strong>
+              <span id="review-treatment">Luminosidad Láser Pico</span>
+            </div>
+          </div>
+          <div class="review-portrait">
+            <img decoding="async" id="review-img" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" alt="Retrato de paciente satisfecha" loading="lazy" />
+          </div>
+        </div>
+
+        <div class="sky-dots-capsule" role="tablist" aria-label="Seleccionar testimonio">
+          <button type="button" id="rev-prev" aria-label="Testimonio anterior" style="width:28px;height:28px;border-radius:999px;border:1px solid rgba(23,22,20,0.18);background:#FFFFFF;color:var(--ink-dark);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;">&lsaquo;</button>
+          <button type="button" class="dot-btn" role="tab" aria-selected="true" aria-label="Testimonio 1" data-slide="0"></button>
+          <button type="button" class="dot-btn" role="tab" aria-selected="false" aria-label="Testimonio 2" data-slide="1"></button>
+          <button type="button" class="dot-btn" role="tab" aria-selected="false" aria-label="Testimonio 3" data-slide="2"></button>
+          <button type="button" id="rev-next" aria-label="Siguiente testimonio" style="width:28px;height:28px;border-radius:999px;border:1px solid rgba(23,22,20,0.18);background:#FFFFFF;color:var(--ink-dark);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;">&rsaquo;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. ASYMMETRIC FAQ + DR. ELENA MINI CARD -->
+    <section id="faq" class="faq-section">
+      <div class="container faq-split">
+        <div class="faq-left">
+          <span class="eyebrow-pill">
+            
+            FAQ
+          </span>
+          <h2 class="display-h2">Preguntas,<br/>Simplificadas.</h2>
+
+          <div class="specialist-talk-card">
+            <div>
+              <h3 style="font-size:20px;font-weight:500;margin-bottom:4px;">Dra. Elena Vázquez</h3>
+              <p style="font-size:14.5px;color:var(--ink-body);">Dermatóloga &amp; Especialista Estética</p>
+            </div>
+            <div class="specialist-talk-bottom">
+              <img decoding="async" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=200&q=80" alt="Dra. Elena Vázquez" class="specialist-avatar" loading="lazy" />
+              <a href="#agendar" class="cta-arrow-pill">
+                <span class="cta-arrow-pill__label">Hablemos</span>
+                <span class="cta-arrow-pill__circle" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-stack">
+          <div class="faq-row">
+            <button type="button" class="faq-trigger" aria-expanded="true">
+              <span>¿Cómo sé cuál es el tratamiento adecuado para mi piel?</span>
+              <span class="faq-plus-circle" aria-hidden="true">&minus;</span>
+            </button>
+            <div class="faq-answer">
+              Tu protocolo comienza con una consulta de valoración donde evaluamos hidratación, sensibilidad, pigmento subdérmico y metas antes de indicar opciones seguras.
+            </div>
+          </div>
+
+          <div class="faq-row">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>¿Necesito una consulta previa antes de un procedimiento láser?</span>
+              <span class="faq-plus-circle" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" hidden>
+              Sí. Revisamos tu fototipo e historial clínico para calibrar parámetros exactos; en la mayoría de los casos podemos realizar tu primera sesión el mismo día.
+            </div>
+          </div>
+
+          <div class="faq-row">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>¿Los tratamientos son aptos para piel sensible o con rosácea?</span>
+              <span class="faq-plus-circle" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" hidden>
+              Por supuesto. Empleamos tecnologías no ablativas y fórmulas libres de fragancias diseñadas específicamente para fortalecer barreras cutáneas reactivas.
+            </div>
+          </div>
+
+          <div class="faq-row">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>¿Cuánto tiempo de recuperación debo considerar?</span>
+              <span class="faq-plus-circle" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" hidden>
+              Nuestros protocolos de hidroinfusión, bioestimulación y láser de picosegundos permiten retomar tu rutina laboral y social inmediatamente con protector solar mineral.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. EDITORIAL JOURNAL -->
+    <section class="journal-section">
+      <div class="container">
+        <div class="centered-intro" style="margin-bottom:52px;">
+          <span class="eyebrow-pill">
+            
+            Nuestro Journal
+          </span>
+          <h2 class="display-h2">Conoce Mejor<br/>Tu Piel.</h2>
+        </div>
+
+        <div class="journal-grid">
+          <a href="#agendar" class="journal-card">
+            <div class="journal-thumb">
+              <img decoding="async" src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80" alt="Aplicación de protector solar mineral en piel luminosa" loading="lazy" />
+              <span class="journal-tag">Fotoprotección</span>
+            </div>
+            <div class="journal-body">
+              <div class="journal-meta"><span>12 Dic 2026</span><span>4 min lectura</span></div>
+              <h3>Por qué los filtros minerales protegen mejor el melasma</h3>
+              <p>Cómo el óxido de zinc micronizado bloquea la luz visible azul además de la radiación UVA/UVB diaria.</p>
+            </div>
+          </a>
+
+          <a href="#agendar" class="journal-card">
+            <div class="journal-thumb">
+              <img decoding="async" src="../../assets/images/lumina-hero-clinic.jpg" alt="Espacio clínico sereno de Lumina Derma" loading="lazy" />
+              <span class="journal-tag">Barrera Cutánea</span>
+            </div>
+            <div class="journal-body">
+              <div class="journal-meta"><span>05 Dic 2026</span><span>3 min lectura</span></div>
+              <h3>Menos activos, mejores resultados: el fin de la sobre-exfoliación</h3>
+              <p>Señales clínicas de una barrera lipídica agotada y cómo restaurarla en 21 días con ceramidas fisiológicas.</p>
+            </div>
+          </a>
+
+          <a href="#agendar" class="journal-card">
+            <div class="journal-thumb">
+              <img decoding="async" src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=800&q=80" alt="Gotero de suero con péptidos sobre piedra natural" loading="lazy" />
+              <span class="journal-tag">Longevidad</span>
+            </div>
+            <div class="journal-body">
+              <div class="journal-meta"><span>28 Nov 2026</span><span>5 min lectura</span></div>
+              <h3>Polinucleótidos vs. rellenos tradicionales: la nueva estética regenerativa</h3>
+              <p>Por qué estimular tus propios fibroblastos ofrece firmeza armónica sin alterar la anatomía natural del rostro.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 10. CLOUD SKY READY TO BEGIN BOOKING + ROUNDED-24PX DARK EDITORIAL FOOTER -->
+  <div id="agendar" class="footer-sky-stage" style="background-image:url('../../assets/images/lumina-cevora-clouds.jpg');">
+    <section class="ready-glass-banner" aria-labelledby="ready-heading">
+      <div style="display:flex;flex-direction:column;align-items:flex-start;gap:20px;">
+        <span class="eyebrow-pill eyebrow-pill--white">Tu Piel, Nuestro Cuidado</span>
+        <h2 id="ready-heading" class="display-h2">¿Lista Para<br/>Empezar?</h2>
+        <p style="font-size:18px;color:var(--ink-body);max-width:420px;">
+          Agenda tu valoración personalizada con nuestro equipo dermatológico en Polanco, CDMX. Confirmación en menos de 30 minutos.
+        </p>
+      </div>
+
+      <div class="booking-clean-form">
+        <form id="cevora-booking-form" novalidate>
+          <div class="form-grid-2">
+            <div class="f-group">
+              <label for="b-name">Nombre completo *</label>
+              <input type="text" id="b-name" class="f-input" autocomplete="name" required aria-describedby="e-name" />
+              <span id="e-name" class="f-err" aria-live="polite"></span>
+            </div>
+            <div class="f-group">
+              <label for="b-phone">WhatsApp / Teléfono *</label>
+              <input type="tel" id="b-phone" class="f-input" autocomplete="tel" required aria-describedby="e-phone" />
+              <span id="e-phone" class="f-err" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="f-group">
+            <label for="b-email">Correo electrónico *</label>
+            <input type="email" id="b-email" class="f-input" autocomplete="email" required aria-describedby="e-email" />
+            <span id="e-email" class="f-err" aria-live="polite"></span>
+          </div>
+
+          <div class="f-group">
+            <label for="b-protocol">Tratamiento de interés</label>
+            <select id="b-protocol" class="f-input">
+              <option value="Valoración Dermatológica">Valoración Dermatológica</option>
+              <option value="Fotoprotección & Melasma">Fotoprotección &amp; Melasma</option>
+              <option value="Luminosidad Láser Pico">Luminosidad Láser Pico</option>
+              <option value="Hidratación Profunda">Hidratación Profunda</option>
+              <option value="Equilibrio & Acné Clínico">Equilibrio &amp; Acné Clínico</option>
+              <option value="Bioestimulación Celular">Bioestimulación Celular</option>
+            </select>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="f-group">
+              <label for="b-date">Fecha preferida *</label>
+              <input type="text" id="b-date" class="f-input" placeholder="Selecciona una fecha" readonly required aria-describedby="e-date" />
+              <span id="e-date" class="f-err" aria-live="polite"></span>
+            </div>
+            <div class="f-group">
+              <label for="b-time">Horario preferido *</label>
+              <select id="b-time" class="f-input">
+                <option value="09:00 hrs">09:00 hrs · Mañana</option>
+                <option value="10:30 hrs">10:30 hrs · Mañana</option>
+                <option value="12:00 hrs">12:00 hrs · Mediodía</option>
+                <option value="16:00 hrs">16:00 hrs · Tarde</option>
+                <option value="17:30 hrs">17:30 hrs · Tarde</option>
+                <option value="19:00 hrs">19:00 hrs · Vespertino</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="cta-arrow-pill" id="b-submit" style="margin-top:6px;">
+            <span class="cta-arrow-pill__label">Reservar Cita Médica</span>
+            <span class="cta-arrow-pill__circle" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </button>
+        </form>
+
+        <div id="b-success" hidden style="padding:18px;background:#ECFDF3;border-radius:14px;color:var(--success);font-weight:500;">
+          <p id="b-success-msg"></p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="dark-footer-card">
+      <div class="footer-top-grid">
+        <div>
+          <div class="footer-brand-name">Lumina</div>
+          <div class="footer-brand-sub">Dermatology &amp; Skin Clinic</div>
+          <p style="font-size:15px;color:rgba(255,255,255,0.78);max-width:300px;">
+            Dermatología consciente y estética médica personalizada alrededor de tu piel.
+          </p>
+        </div>
+
+        <div class="footer-cols">
+          <div>
+            <h4>Navegación</h4>
+            <ul>
+              <li><a href="#pilares">Por Qué Lumina</a></li>
+              <li><a href="#tratamientos">Tratamientos</a></li>
+              <li><a href="#diagnostico">Test de Piel</a></li>
+              <li><a href="#faq">Preguntas Frecuentes</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Especialidades</h4>
+            <ul>
+              <li><a href="#tratamientos">Láser Picosegundos</a></li>
+              <li><a href="#tratamientos">Hidratación Profunda</a></li>
+              <li><a href="#tratamientos">Bioestimulación</a></li>
+              <li><a href="#tratamientos">Control de Melasma</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Contacto</h4>
+            <ul>
+              <li>Emilio Castelar 185, Polanco</li>
+              <li>hola@luminaderma.mx</li>
+              <li>+52 (55) 8421-9030</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <span>&copy; 2026 Lumina Dermatology Clinic · Polanco, CDMX</span>
+        <span>COFEPRIS 243300201A1942 · Aviso de Privacidad</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/es.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js"></script>
+  <script>
+    (function () {
+      // Superellipse (n=4) squircle fallback
+      if (!(window.CSS && CSS.supports && CSS.supports("corner-shape", "squircle")) && typeof ResizeObserver !== "undefined") {
+        const groups = [[".center-editorial-portrait, .review-portrait, .journal-thumb, .dark-footer-card", 18], [".cta-arrow-pill", 12]];
+        const sqPath = (w, h, rad) => {
+          const r = Math.min(rad, w / 2, h / 2);
+          if (r <= 1 || w <= 2 || h <= 2) return "";
+          const st = 10, pts = [`M ${r.toFixed(1)} 0 L ${(w - r).toFixed(1)} 0`];
+          for (let i = 1; i <= st; i++) { const th = (i / st) * (Math.PI / 2), s = Math.pow(Math.sin(th), 0.5), c = Math.pow(Math.cos(th), 0.5); pts.push(`L ${(w - r + r * s).toFixed(2)} ${(r - r * c).toFixed(2)}`); }
+          pts.push(`L ${w.toFixed(1)} ${(h - r).toFixed(1)}`);
+          for (let i = 1; i <= st; i++) { const th = (i / st) * (Math.PI / 2), s = Math.pow(Math.sin(th), 0.5), c = Math.pow(Math.cos(th), 0.5); pts.push(`L ${(w - r + r * c).toFixed(2)} ${(h - r + r * s).toFixed(2)}`); }
+          pts.push(`L ${r.toFixed(1)} ${h.toFixed(1)}`);
+          for (let i = 1; i <= st; i++) { const th = (i / st) * (Math.PI / 2), s = Math.pow(Math.sin(th), 0.5), c = Math.pow(Math.cos(th), 0.5); pts.push(`L ${(r - r * s).toFixed(2)} ${(h - r + r * c).toFixed(2)}`); }
+          pts.push(`L 0 ${r.toFixed(1)}`);
+          for (let i = 1; i <= st; i++) { const th = (i / st) * (Math.PI / 2), s = Math.pow(Math.sin(th), 0.5), c = Math.pow(Math.cos(th), 0.5); pts.push(`L ${(r - r * c).toFixed(2)} ${(r - r * s).toFixed(2)}`); }
+          pts.push("Z");
+          return `path('${pts.join(" ")}')`;
+        };
+        const ro = new ResizeObserver((es) => es.forEach((e) => {
+          const p = sqPath(e.target.offsetWidth, e.target.offsetHeight, Number(e.target.dataset.sqRad) || 14);
+          if (p) { e.target.style.clipPath = p; e.target.style.borderRadius = "0px"; }
+        }));
+        groups.forEach(([sel, rad]) => document.querySelectorAll(sel).forEach((el) => { el.dataset.sqRad = String(rad); ro.observe(el); }));
+      }
+
+      // 1. Hero Floating Story Vignette Rotator (pauses on hover & reduced motion)
+      const heroStories = [
+        {
+          img: "../../assets/images/lumina-cevora-dropper.jpg",
+          quote: "“Mi piel nunca se había sentido tan sana. El acompañamiento médico se siente verdaderamente personal.”",
+          author: "Valeria R. · Salud Cutánea"
+        },
+        {
+          img: "https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=800&q=80",
+          quote: "“Resultados luminosos y súper naturales sin un solo día de incapacidad laboral.”",
+          author: "Camila T. · Luminosidad Láser"
+        }
+      ];
+      let storyIdx = 0;
+      const storyCard = document.querySelector(".hero-story-card");
+      let storyPaused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      storyCard.addEventListener("mouseenter", () => { storyPaused = true; });
+      storyCard.addEventListener("mouseleave", () => {
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) storyPaused = false;
+      });
+
+      setInterval(() => {
+        if (storyPaused) return;
+        storyIdx = (storyIdx + 1) % heroStories.length;
+        const s = heroStories[storyIdx];
+        document.getElementById("hero-story-img").src = s.img;
+        document.getElementById("hero-story-text").textContent = s.quote;
+        document.getElementById("hero-story-author").textContent = s.author;
+      }, 5200);
+
+      // 2. 3D Flip Treatment Cards
+      document.querySelectorAll(".js-flip-toggle").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const card = btn.closest(".flip-card");
+          card.classList.toggle("is-flipped");
+        });
+      });
+
+      document.querySelectorAll(".js-select-protocol").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const prot = btn.getAttribute("data-protocol");
+          setLuminaProtocol(prot);
+          document.getElementById("agendar").scrollIntoView({ behavior: "smooth" });
+          document.getElementById("b-name").focus();
+        });
+      });
+
+      // 3. Interactive 3-Step Skin Diagnostic Quiz
+      const quizSteps = [
+        {
+          q: "¿Cómo percibes tu piel a mitad del día?",
+          opts: [
+            { label: "Tirante, deshidratada o con sensibilidad fácil", key: "hidra" },
+            { label: "Con manchas solares o tono apagado desigual", key: "pico" },
+            { label: "Con pérdida de firmeza o líneas de expresión", key: "bio" }
+          ]
+        },
+        {
+          q: "¿Qué resultado priorizas en las próximas 4 semanas?",
+          opts: [
+            { label: "Calma inmediata, suavidad y barrera fuerte", key: "hidra" },
+            { label: "Piel uniforme, clara y luminosa sin maquillaje", key: "pico" },
+            { label: "Densidad y colágeno natural sin volumen artificial", key: "bio" }
+          ]
+        },
+        {
+          q: "¿Cómo es tu rutina diaria actual?",
+          opts: [
+            { label: "Busco algo simple, gentil y cero irritante", key: "hidra" },
+            { label: "Paso tiempo al aire libre o frente a pantallas", key: "pico" },
+            { label: "Quiero prevención de envejecimiento celular", key: "bio" }
+          ]
+        }
+      ];
+
+      const quizResults = {
+        hidra: {
+          title: "Hidratación Profunda",
+          desc: "Hidroinfusión médica con ácido hialurónico de triple peso molecular, péptidos y terapia LED para restaurar el confort inmediato de tu barrera."
+        },
+        pico: {
+          title: "Luminosidad Láser Pico",
+          desc: "Protocolo fotoacústico no ablativo de picosegundos que unifica el tono y atenúa pigmento respetando al 100% la superficie cutánea."
+        },
+        bio: {
+          title: "Bioestimulación Celular",
+          desc: "Regeneración dérmica mediante polinucleótidos biocompatibles que estimulan colágeno propio con resultados progresivos y armónicos."
+        }
+      };
+
+      let qIdx = 0;
+      const qScore = { hidra: 0, pico: 0, bio: 0 };
+      let chosenProtocol = "Valoración Dermatológica";
+
+      function renderQuiz() {
+        const cur = quizSteps[qIdx];
+        document.getElementById("quiz-step-label").textContent = `PASO ${qIdx + 1} DE 3`;
+        document.getElementById("quiz-question-text").textContent = cur.q;
+        const box = document.getElementById("quiz-options-box");
+        box.innerHTML = "";
+        cur.opts.forEach((o) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "quiz-pill-opt";
+          b.innerHTML = `<span>${o.label}</span><span aria-hidden="true">&rsaquo;</span>`;
+          b.addEventListener("click", () => {
+            qScore[o.key]++;
+            if (qIdx < 2) {
+              qIdx++;
+              renderQuiz();
+            } else {
+              const win = Object.keys(qScore).reduce((a, c) => (qScore[a] >= qScore[c] ? a : c));
+              chosenProtocol = quizResults[win].title;
+              document.getElementById("quiz-res-title").textContent = quizResults[win].title;
+              document.getElementById("quiz-res-desc").textContent = quizResults[win].desc;
+              document.getElementById("quiz-active").hidden = true;
+              document.getElementById("quiz-result").hidden = false;
+            }
+          });
+          box.appendChild(b);
+        });
+      }
+
+      document.getElementById("quiz-book-cta").addEventListener("click", () => {
+        setLuminaProtocol(chosenProtocol);
+        document.getElementById("agendar").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("b-name").focus();
+      });
+
+      document.getElementById("quiz-restart").addEventListener("click", () => {
+        qIdx = 0;
+        qScore.hidra = 0; qScore.pico = 0; qScore.bio = 0;
+        document.getElementById("quiz-result").hidden = true;
+        document.getElementById("quiz-active").hidden = false;
+        renderQuiz();
+      });
+
+      renderQuiz();
+
+      // 4. Reviews Carousel
+      const reviews = [
+        {
+          text: "“Después de años probando cremas sin rumbo, en una sola consulta entendí qué necesitaba realmente mi barrera cutánea. A las tres semanas mi piel recuperó una luz natural increíble.”",
+          name: "Sofía Méndez",
+          treatment: "Luminosidad Láser Pico",
+          img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          text: "“Tenía rosácea reactiva y miedo al láser. La Dra. Elena diseñó un protocolo tan suave y preciso que desapareció el enrojecimiento sin irritarme un solo día.”",
+          name: "Mariana Cárdenas",
+          treatment: "Hidratación Profunda",
+          img: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          text: "“La bioestimulación superó todo lo que esperaba: nadie nota que me hice un procedimiento, solo me dicen que me veo descansada y con piel radiante.”",
+          name: "Lucía Fernández",
+          treatment: "Bioestimulación Celular",
+          img: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80"
+        }
+      ];
+
+      const dotBtns = document.querySelectorAll(".dot-btn");
+      let revIdx = 0;
+      let revPaused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let revTimer = null;
+
+      function showReview(idx) {
+        revIdx = (idx + reviews.length) % reviews.length;
+        dotBtns.forEach((d, k) => d.setAttribute("aria-selected", k === revIdx ? "true" : "false"));
+        document.getElementById("review-text").textContent = reviews[revIdx].text;
+        document.getElementById("review-name").textContent = reviews[revIdx].name;
+        document.getElementById("review-treatment").textContent = reviews[revIdx].treatment;
+        document.getElementById("review-img").src = reviews[revIdx].img;
+      }
+
+      function restartRevAuto() {
+        if (revTimer) clearInterval(revTimer);
+        revTimer = setInterval(() => {
+          if (!revPaused) showReview(revIdx + 1);
+        }, 5200);
+      }
+
+      const reviewWrap = document.querySelector(".clouds-reviews-section");
+      if (reviewWrap) {
+        reviewWrap.addEventListener("mouseenter", () => { revPaused = true; });
+        reviewWrap.addEventListener("mouseleave", () => {
+          if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) revPaused = false;
+        });
+      }
+
+      dotBtns.forEach((btn) => {
+        btn.addEventListener("click", () => { showReview(Number(btn.getAttribute("data-slide"))); restartRevAuto(); });
+      });
+      document.getElementById("rev-prev").addEventListener("click", () => { showReview(revIdx - 1); restartRevAuto(); });
+      document.getElementById("rev-next").addEventListener("click", () => { showReview(revIdx + 1); restartRevAuto(); });
+      restartRevAuto();
+
+      // 5. FAQ Accordion
+      document.querySelectorAll(".faq-trigger").forEach((trigger) => {
+        trigger.addEventListener("click", () => {
+          const expanded = trigger.getAttribute("aria-expanded") === "true";
+          trigger.setAttribute("aria-expanded", expanded ? "false" : "true");
+          trigger.querySelector(".faq-plus-circle").innerHTML = expanded ? "+" : "&minus;";
+          trigger.nextElementSibling.hidden = expanded;
+        });
+      });
+
+      // 6. Accessible Booking Form + Tom Select + Flatpickr Date Picker
+      const bForm = document.getElementById("cevora-booking-form");
+      const bName = document.getElementById("b-name");
+      const bPhone = document.getElementById("b-phone");
+      const bEmail = document.getElementById("b-email");
+      const bProt = document.getElementById("b-protocol");
+      const bDate = document.getElementById("b-date");
+      const bTime = document.getElementById("b-time");
+
+      function placeLuminaPopup(el, anchorEl, neededH, upClass) {
+        const rect = anchorEl.getBoundingClientRect();
+        const spaceBelow = window.innerHeight - rect.bottom - 16;
+        const spaceAbove = rect.top - 100;
+        const openUp = spaceBelow < neededH && spaceAbove >= neededH;
+        el.classList.toggle(upClass, openUp);
+        if (!openUp && spaceBelow < neededH) {
+          window.scrollBy({ top: Math.ceil(neededH - spaceBelow), behavior: "smooth" });
+        }
+      }
+
+      let luminaProtTS = null;
+      let luminaTimeTS = null;
+      if (window.TomSelect) {
+        if (bProt) {
+          luminaProtTS = new window.TomSelect(bProt, {
+            controlInput: null,
+            allowEmptyOption: false,
+            onDropdownOpen: function () { placeLuminaPopup(this.wrapper, this.control, 230, "ts-up"); }
+          });
+          luminaProtTS.wrapper.classList.add("l-ts");
+        }
+        if (bTime) {
+          luminaTimeTS = new window.TomSelect(bTime, {
+            controlInput: null,
+            allowEmptyOption: false,
+            onDropdownOpen: function () { placeLuminaPopup(this.wrapper, this.control, 230, "ts-up"); }
+          });
+          luminaTimeTS.wrapper.classList.add("l-ts");
+        }
+      }
+
+      function setLuminaProtocol(prot) {
+        if (!prot) return;
+        if (luminaProtTS) {
+          if (!luminaProtTS.options[prot]) luminaProtTS.addOption({ value: prot, text: prot });
+          luminaProtTS.setValue(prot, true);
+        } else if (bProt) {
+          bProt.value = prot;
+        }
+      }
+
+      if (window.flatpickr && bDate) {
+        window.flatpickr(bDate, {
+          locale: "es",
+          minDate: "today",
+          dateFormat: "d/m/Y",
+          disable: [(d) => d.getDay() === 0],
+          defaultDate: new Date(Date.now() + 86400000),
+          static: true,
+          disableMobile: true,
+          onOpen: function (_s, _d, fp) { placeLuminaPopup(fp.calendarContainer, fp.input, 315, "fp-up"); }
+        });
+      }
+
+      function checkInput(el) {
+        const v = el.value.trim();
+        let err = "";
+        if (el === bName && v.length < 3) err = "Ingresa tu nombre completo.";
+        if (el === bPhone && !/^\+?[\d\s-]{10,15}$/.test(v)) err = "Ingresa un teléfono de 10 dígitos.";
+        if (el === bEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) err = "Ingresa un correo válido.";
+        if (el === bDate && v.length < 6) err = "Selecciona una fecha.";
+
+        const span = document.getElementById(el.getAttribute("aria-describedby"));
+        if (err) {
+          el.setAttribute("aria-invalid", "true");
+          span.textContent = err;
+        } else {
+          el.removeAttribute("aria-invalid");
+          span.textContent = "";
+        }
+        return err;
+      }
+
+      [bName, bPhone, bEmail, bDate].forEach((el) => el.addEventListener("blur", () => checkInput(el)));
+
+      bForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const errs = [bName, bPhone, bEmail, bDate].map(checkInput).filter(Boolean);
+        if (errs.length > 0) return;
+
+        const chosenProt = luminaProtTS ? luminaProtTS.getValue() : bProt.value;
+        const chosenTime = luminaTimeTS ? luminaTimeTS.getValue() : bTime.value;
+        bForm.hidden = true;
+        const ok = document.getElementById("b-success");
+        document.getElementById("b-success-msg").textContent =
+          `¡Gracias, ${bName.value.trim()}! Reservamos tu "${chosenProt}" para el ${bDate.value} a las ${chosenTime}. Te enviamos la confirmación a ${bEmail.value.trim()}.`;
+        ok.hidden = false;
+      });
+    })();
+  </script>
+</body>
+</html>

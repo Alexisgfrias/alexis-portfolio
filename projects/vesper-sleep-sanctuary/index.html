@@ -1,0 +1,2203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VESPER · Sleep, Sound &amp; Floatation Sanctuary</title>
+  <meta name="description" content="VESPER is a Nordic sleep, acoustic sound healing, and zero-gravity floatation sanctuary in Copenhagen designed to quiet the nervous system." />
+  <meta property="og:title" content="VESPER · A Quiet Sanctuary for Sleep, Sound &amp; Stillness" />
+  <meta property="og:description" content="Zero-gravity floatation pools, smoked-oak acoustic domes, and circadian sleep chambers in Copenhagen." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bellefair&amp;family=Manrope:wght@300;400;500;600&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HealthAndBeautyBusiness",
+    "name": "VESPER Sleep & Sound Sanctuary",
+    "description": "Nordic acoustic sound bath, zero-gravity floatation, circadian light, and sleep restoration sanctuary in Copenhagen.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Bredgade 45",
+      "addressLocality": "Copenhagen",
+      "addressCountry": "DK"
+    },
+    "openingHours": "Mo-Su 07:00-22:00",
+    "priceRange": "$$$"
+  }
+  </script>
+
+  <style>
+    :root {
+      --basalt: #151A1F;
+      --basalt-soft: #1D242B;
+      --pine-faq: #222B2A;
+      --alabaster: #F5F4F0;
+      --white: #FFFFFF;
+      --slate-accent: #5A6773;
+      --mist-word: rgba(235, 233, 227, 0.88);
+      --mist-footer: #7D848B;
+      --ink-dark: #151A1F;
+      --ink-body: #484E54;
+      --ink-muted: #7C8288;
+      --hairline-light: rgba(21, 26, 31, 0.12);
+      --hairline-dark: rgba(245, 244, 240, 0.15);
+      --danger: #C2410C;
+
+      --font-serif: 'Bellefair', Georgia, serif;
+      --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html { scroll-behavior: auto; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--alabaster);
+      color: var(--ink-dark);
+      font-size: 15.5px;
+      line-height: 1.58;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; }
+
+    :focus-visible {
+      outline: 2px solid var(--slate-accent);
+      outline-offset: 3px;
+    }
+
+    /* SQUIRCLE SYSTEM — APPLIED STRICTLY TO INTERACTIVE CONTROLS & FAQ CARDS (MATCHING CALMCO DOM)
+       All editorial photos, stacking ritual cards, collage tiles, quadrants & journal frames remain 0px sharp square */
+    .sq-pill { border-radius: 28px; }
+    .sq-btn { border-radius: 12px; }
+    .sq-faq { border-radius: 20px; }
+    .sq-modal { border-radius: 16px; }
+
+    @supports (corner-shape: squircle) {
+      .sq-btn { border-radius: 16px; corner-shape: squircle; }
+      .sq-faq { border-radius: 26px; corner-shape: squircle; }
+      .sq-modal { border-radius: 22px; corner-shape: squircle; }
+    }
+
+    /* 1. NON-PILL TRANSPARENT FULL-WIDTH EDITORIAL TOP BAR (CALMCO EXACT) */
+    .vesper-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 160;
+      padding: 20px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background-color 280ms ease, backdrop-filter 280ms ease;
+    }
+
+    .vesper-header.is-scrolled {
+      background: rgba(21, 26, 31, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .orbital-mark {
+      display: inline-flex;
+      align-items: center;
+      color: #F5F4F0;
+      text-decoration: none;
+      transition: transform 420ms ease;
+    }
+    .orbital-mark:hover { transform: rotate(45deg); }
+    .orbital-mark-img {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .header-nav a,
+    .header-nav button {
+      background: none;
+      border: none;
+      color: rgba(245, 244, 240, 0.9);
+      text-decoration: none;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 400;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 180ms ease;
+    }
+    .header-nav a:hover,
+    .header-nav button:hover { opacity: 0.65; }
+
+    .nav-sup {
+      font-size: 10.5px;
+      vertical-align: super;
+      opacity: 0.7;
+      margin-left: 2px;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: #F5F4F0;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: var(--basalt);
+      color: var(--alabaster);
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .mobile-drawer[hidden] { display: none !important; }
+
+    /* 2. FULL-BLEED 100VH ATMOSPHERIC HERO + EDGE-TO-EDGE WORDMARK */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 620px;
+      width: 100%;
+      overflow: hidden;
+      background: var(--basalt);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 84px 20px 56px;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 48%;
+      transform: scale(1.04);
+      filter: brightness(0.76);
+    }
+
+    .hero-shade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(21, 26, 31, 0.34) 0%, rgba(21, 26, 31, 0.18) 46%, rgba(21, 26, 31, 0.64) 100%);
+      pointer-events: none;
+    }
+
+    .hero-wordmark {
+      position: relative;
+      z-index: 2;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(4.2rem, 22.5vw, 21.5rem);
+      line-height: 0.82;
+      letter-spacing: 0.02em;
+      color: var(--mist-word);
+      text-align: center;
+      width: 100%;
+      user-select: none;
+      margin-top: 2vh;
+    }
+
+    .hero-bottom-stack {
+      position: relative;
+      z-index: 2;
+      margin-top: clamp(22px, 4vh, 42px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      text-align: center;
+    }
+
+    .hero-tagline {
+      font-size: clamp(14.5px, 1.3vw, 17px);
+      font-style: italic;
+      font-weight: 300;
+      color: rgba(245, 244, 240, 0.92);
+      max-width: 44ch;
+    }
+
+    .btn-outline-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 39px;
+      padding: 8px 18px;
+      border: 1px solid rgba(245, 244, 240, 0.7);
+      background: transparent;
+      color: #F5F4F0;
+      font-size: 14px;
+      font-weight: 400;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+    }
+    .btn-outline-light:hover {
+      background: #F5F4F0;
+      border-color: #F5F4F0;
+      color: var(--basalt);
+    }
+
+    .btn-outline-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 39px;
+      padding: 8px 18px;
+      border: 1px solid rgba(81, 86, 90, 0.72);
+      background: transparent;
+      color: var(--ink-dark);
+      font-size: 14px;
+      font-weight: 400;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+    }
+    .btn-outline-dark:hover {
+      background: var(--basalt);
+      border-color: var(--basalt);
+      color: var(--alabaster);
+    }
+
+    .btn-cream-solid {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 46px;
+      padding: 0 30px;
+      border: none;
+      background: var(--alabaster);
+      color: var(--basalt);
+      font-size: 16px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 200ms ease;
+    }
+    .btn-cream-solid:hover { background: #FFFFFF; }
+
+    /* 3. CONTINUOUS DEEP BASALT MARQUEE TICKER (54px EXACT, STRICT SINGLE LINE) */
+    .marquee-strip {
+      background: var(--basalt);
+      color: rgba(245, 244, 240, 0.9);
+      height: 54px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      border-top: 1px solid rgba(245, 244, 240, 0.08);
+    }
+
+    .marquee-track {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      width: max-content;
+      gap: 36px;
+      padding-right: 36px;
+      font-size: 14.5px;
+      font-weight: 400;
+      letter-spacing: 0.015em;
+      white-space: nowrap;
+      animation: vesperMarquee 36s linear infinite;
+    }
+
+    .marquee-track span {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    @keyframes vesperMarquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
+    }
+
+    /* 4. 50/50 FULL-BLEED PHILOSOPHY SPLIT */
+    .philosophy-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: min(900px, 94vh);
+      background: var(--alabaster);
+    }
+
+    .philosophy-left {
+      padding: clamp(56px, 7vw, 108px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .serif-h2 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2.8rem, 5vw, 4.4rem);
+      line-height: 1.02;
+      color: var(--slate-accent);
+    }
+
+    .serif-h2--light {
+      color: var(--alabaster);
+    }
+
+    .philosophy-copy {
+      color: var(--ink-body);
+      max-width: 44ch;
+      font-size: 15.5px;
+    }
+
+    .philosophy-right {
+      position: relative;
+      overflow: hidden;
+      min-height: 460px;
+    }
+
+    .philosophy-right img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* 5. ORBITAL PILLARS BAND ("EVERYTHING, IN RHYTHM") */
+    .orbital-band {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 96px 24px;
+      overflow: hidden;
+      background: var(--basalt);
+      color: var(--alabaster);
+    }
+
+    .orbital-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.46);
+    }
+
+    .orbital-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .orbital-stage {
+      position: relative;
+      width: 380px;
+      height: 360px;
+      margin: 22px 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .orbital-ring {
+      position: relative;
+      width: 296px;
+      height: 296px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform;
+    }
+    .orbital-ring-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      opacity: 0.92;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .orbital-dot {
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #FFFFFF;
+    }
+    .orbital-dot--n { top: -6px; left: 50%; transform: translateX(-50%); }
+    .orbital-dot--e { right: -6px; top: 50%; transform: translateY(-50%); }
+    .orbital-dot--s { bottom: -6px; left: 50%; transform: translateX(-50%); }
+    .orbital-dot--w { left: -6px; top: 50%; transform: translateY(-50%); }
+
+    .orbital-center-word {
+      position: absolute;
+      font-family: var(--font-serif);
+      font-size: 32px;
+      letter-spacing: 0.04em;
+      color: #F5F4F0;
+    }
+
+    .orbital-lbl {
+      position: absolute;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(245, 244, 240, 0.85);
+    }
+    .orbital-lbl--n { top: 4px; left: 50%; transform: translateX(-50%); }
+    .orbital-lbl--s { bottom: 4px; left: 50%; transform: translateX(-50%); }
+    .orbital-lbl--w { left: -12px; top: 50%; transform: translateY(-50%); }
+    .orbital-lbl--e { right: -8px; top: 50%; transform: translateY(-50%); }
+
+    /* 6. RITUALS HEADER + 4 STICKY STACKING CARDS (DEEP BASALT GROUND) */
+    .rituals-section {
+      background: var(--basalt);
+      color: var(--alabaster);
+      padding: 112px 30px 124px;
+    }
+
+    .rituals-head {
+      max-width: 720px;
+      margin: 0 auto 48px;
+      text-align: center;
+    }
+
+    .rituals-giant {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(4.2rem, 10vw, 8.8rem);
+      line-height: 0.94;
+      color: var(--alabaster);
+      margin-bottom: 18px;
+    }
+
+    .rituals-rule {
+      max-width: 1360px;
+      margin: 0 auto 56px;
+      height: 1px;
+      background: var(--hairline-dark);
+    }
+
+    .stack-list {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 64px;
+    }
+
+    .stack-card {
+      position: sticky;
+      top: 64px;
+      background: var(--white);
+      color: var(--ink-dark);
+      border: 1px solid rgba(5, 5, 5, 0.1);
+      border-radius: 0;
+      padding: 42px;
+      display: grid;
+      grid-template-columns: 1fr 0.96fr;
+      gap: 28px;
+      min-height: 580px;
+      box-shadow: 0 -14px 36px rgba(0, 0, 0, 0.22);
+    }
+    .stack-card:nth-child(2) { top: 76px; }
+    .stack-card:nth-child(3) { top: 88px; }
+    .stack-card:nth-child(4) { top: 100px; }
+
+    .stack-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 4px 12px 4px 0;
+    }
+
+    .stack-num {
+      font-size: 18px;
+      font-weight: 300;
+      color: var(--ink-muted);
+    }
+
+    .stack-title {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2.4rem, 3.6vw, 3.2rem);
+      line-height: 1.04;
+      color: var(--ink-dark);
+      margin-bottom: 14px;
+    }
+
+    .stack-desc {
+      color: var(--slate-accent);
+      font-size: 16.5px;
+      max-width: 38ch;
+    }
+
+    .stack-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .stack-tag {
+      display: inline-flex;
+      align-items: center;
+      height: 34px;
+      padding: 8px 14px;
+      border-radius: 35px;
+      background: var(--slate-accent);
+      border: 1px solid rgba(5, 5, 5, 0.2);
+      color: var(--white);
+      font-size: 12.5px;
+      font-weight: 400;
+    }
+
+    .stack-photo {
+      height: 100%;
+      min-height: 490px;
+      border-radius: 0;
+      overflow: hidden;
+      background: #DDE0E2;
+    }
+
+    .stack-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 0;
+    }
+
+    /* 7. FOUNDER STORY — GSAP SCROLL-LINKED WORD-BY-WORD REVEAL (0px SQUARE PORTRAIT) */
+    .founder-section {
+      background: var(--alabaster);
+      padding: 96px 30px;
+    }
+
+    .founder-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .founder-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 48px;
+      align-items: center;
+      margin-top: 50px;
+    }
+
+    .founder-photo {
+      aspect-ratio: 4 / 5;
+      border-radius: 0;
+      overflow: hidden;
+      background: #D5D8DB;
+    }
+    .founder-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      border-radius: 0;
+    }
+
+    .reveal-quote {
+      font-size: clamp(1.25rem, 1.85vw, 1.6rem);
+      line-height: 1.56;
+      font-weight: 400;
+      color: var(--slate-accent);
+      margin: 22px 0 30px;
+    }
+
+    .reveal-word {
+      display: inline-block;
+      opacity: 0.22;
+      transition: opacity 140ms linear;
+    }
+
+    /* 8. "MOMENTS OF STILLNESS" SCATTERED COLLAGE (0px SHARP 4:5 VERTICAL FRAMES — CALMCO EXACT) */
+    .moments-section {
+      background: var(--alabaster);
+      padding: 96px 32px 136px;
+      overflow: hidden;
+    }
+
+    .moments-canvas {
+      position: relative;
+      max-width: 1360px;
+      margin: 0 auto;
+      min-height: 860px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .moments-title {
+      position: relative;
+      z-index: 4;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(3.8rem, 9.2vw, 8.2rem);
+      line-height: 0.94;
+      text-align: center;
+      color: var(--slate-accent);
+      pointer-events: none;
+    }
+
+    .moment-tile {
+      position: absolute;
+      overflow: hidden;
+      background: #D6D9DC;
+      border-radius: 0;
+      aspect-ratio: 4 / 5;
+      z-index: 2;
+    }
+    .moment-tile img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+
+    .moment-tile--1 { top: 0; left: 1%; width: min(320px, 26vw); }
+    .moment-tile--2 { top: 6%; right: 2%; width: min(300px, 24vw); }
+    .moment-tile--3 { bottom: 2%; left: 8%; width: min(275px, 22vw); }
+    .moment-tile--4 { bottom: 0; right: 1%; width: min(335px, 27vw); }
+
+    /* 9. FULL-BLEED 2x2 QUADRANT GRID + CENTERED 400PX ORBITAL RING */
+    .quadrant-section {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 0;
+      background: var(--basalt);
+    }
+
+    .quad-cell {
+      position: relative;
+      height: clamp(340px, 54vh, 520px);
+      overflow: hidden;
+      border-radius: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: var(--alabaster);
+    }
+
+    .quad-cell img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 0;
+      filter: brightness(0.68);
+      transition: transform 600ms ease, filter 400ms ease;
+    }
+
+    .quad-cell:hover img {
+      transform: scale(1.04);
+      filter: brightness(0.54);
+    }
+
+    .quad-label {
+      position: relative;
+      z-index: 3;
+      font-family: var(--font-serif);
+      font-size: clamp(2.6rem, 4.4vw, 4.2rem);
+      font-weight: 400;
+      letter-spacing: 0.01em;
+    }
+
+    .quad-ring-overlay {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(420px, 54vw);
+      height: min(420px, 54vw);
+      pointer-events: none;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 10. INTERACTIVE FAQ ACCORDION (DEEP PINE-CHARCOAL) */
+    .faq-section {
+      background: var(--pine-faq);
+      color: var(--alabaster);
+      padding: 112px 24px;
+    }
+
+    .faq-head {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .faq-stack {
+      max-width: 950px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .faq-item {
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: transparent;
+      color: var(--alabaster);
+      transition: background-color 260ms ease, color 260ms ease, border-color 260ms ease;
+    }
+
+    .faq-item.is-open {
+      background: #E4E1DA;
+      color: var(--ink-dark);
+      border-color: rgba(180, 174, 166, 0.8);
+    }
+
+    .faq-trigger {
+      width: 100%;
+      background: none;
+      border: none;
+      color: inherit;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      font-size: 16px;
+      font-weight: 400;
+      cursor: pointer;
+    }
+
+    .faq-icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(245, 244, 240, 0.14);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 220ms ease, color 220ms ease;
+    }
+
+    .faq-item.is-open .faq-icon-btn {
+      background: var(--pine-faq);
+      color: var(--alabaster);
+    }
+
+    .faq-panel {
+      padding: 0 26px 24px;
+      font-size: 15px;
+      color: var(--ink-body);
+      max-width: 72ch;
+    }
+
+    /* 11. FULL-BLEED TESTIMONIALS SLIDESHOW (SWIPER) */
+    .testimonials-section {
+      position: relative;
+      min-height: 82vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 112px 24px;
+      background: var(--basalt);
+      color: var(--alabaster);
+      overflow: hidden;
+    }
+
+    .testimonials-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.42);
+    }
+
+    .testimonials-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 760px;
+      text-align: center;
+    }
+
+    .vesper-swiper {
+      margin-top: 32px;
+      overflow: hidden;
+    }
+
+    .t-quote {
+      font-size: clamp(1.18rem, 2vw, 1.48rem);
+      line-height: 1.54;
+      font-weight: 300;
+      color: #F5F4F0;
+      margin-bottom: 24px;
+    }
+
+    .t-role {
+      font-size: 12.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(245, 244, 240, 0.6);
+      margin-bottom: 4px;
+    }
+
+    .t-author {
+      font-size: 14px;
+      color: rgba(245, 244, 240, 0.9);
+    }
+
+    .swiper-controls {
+      margin-top: 34px;
+      display: inline-flex;
+      gap: 16px;
+    }
+
+    .swiper-nav-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.12);
+      color: #F5F4F0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+    .swiper-nav-btn:hover {
+      background: #F5F4F0;
+      color: var(--basalt);
+    }
+
+    /* 12. FROM THE JOURNAL 3-COLUMN EDITORIAL GRID (0px SHARP SQUARE THUMBNAILS — CALMCO EXACT) */
+    .journal-section {
+      background: var(--alabaster);
+      padding: 88px 24px 96px;
+    }
+
+    .journal-grid {
+      max-width: 1392px;
+      margin: 56px auto 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .journal-card {
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-radius: 0;
+    }
+
+    .journal-thumb {
+      aspect-ratio: 1.176 / 1;
+      border-radius: 0;
+      overflow: hidden;
+      background: #E2E4E6;
+    }
+
+    .journal-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 0;
+      transition: transform 500ms ease;
+    }
+    .journal-card:hover .journal-thumb img { transform: scale(1.03); }
+
+    .journal-card h3 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 26px;
+      line-height: 1.15;
+      color: var(--slate-accent);
+    }
+
+    .journal-date {
+      font-size: 11.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    /* 13. PRE-FOOTER NORDIC HORIZON CTA */
+    .prefooter-cta {
+      position: relative;
+      min-height: 76vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 96px 24px;
+      overflow: hidden;
+      background: var(--basalt);
+      color: var(--alabaster);
+    }
+
+    .prefooter-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.64);
+    }
+
+    .prefooter-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* 14. DEEP BASALT FOOTER + GIANT BOTTOM WORDMARK */
+    .vesper-footer {
+      background: var(--basalt);
+      color: var(--alabaster);
+      padding: 84px 32px 0;
+      overflow: hidden;
+    }
+
+    .footer-top {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.35fr 0.8fr 0.9fr 1.25fr;
+      gap: 44px;
+      padding-bottom: 56px;
+    }
+
+    .social-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .social-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid rgba(217, 217, 217, 0.55);
+      color: var(--alabaster);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+    .social-btn--sm {
+      width: 35px;
+      height: 35px;
+    }
+    .social-btn:hover { background: var(--alabaster); color: var(--basalt); }
+
+    .footer-col h4 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 24px;
+      color: var(--alabaster);
+      margin-bottom: 16px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+      color: rgba(245, 244, 240, 0.72);
+    }
+
+    .footer-col a {
+      text-decoration: none;
+      color: inherit;
+      transition: color 160ms ease;
+    }
+    .footer-col a:hover { color: #FFFFFF; }
+
+    .news-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(245, 244, 240, 0.28);
+      padding: 12px 0;
+      color: var(--alabaster);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      margin-top: 12px;
+    }
+    .news-input::placeholder { color: rgba(245, 244, 240, 0.5); }
+    .news-input:focus { outline: none; border-bottom-color: var(--alabaster); }
+
+    .news-submit-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+    }
+
+    .news-submit-btn {
+      width: 58px;
+      height: 36px;
+      border-radius: 30px;
+      border: 1px solid rgba(230, 230, 220, 0.72);
+      background: transparent;
+      color: var(--alabaster);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+    .news-submit-btn:hover { background: var(--alabaster); color: var(--basalt); }
+
+    .footer-utility {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 24px 0 30px;
+      border-top: 1px solid var(--hairline-dark);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 13px;
+      color: rgba(245, 244, 240, 0.62);
+    }
+
+    .back-top-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--alabaster);
+      text-decoration: none;
+      font-size: 13.5px;
+    }
+
+    .footer-wordmark {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(4.2rem, 23vw, 22rem);
+      line-height: 0.78;
+      letter-spacing: 0.02em;
+      text-align: center;
+      color: var(--mist-footer);
+      opacity: 0.62;
+      user-select: none;
+      margin-top: 8px;
+      padding-bottom: 12px;
+    }
+
+    /* RESERVATION MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(21, 26, 31, 0.68);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop[hidden] { display: none !important; }
+
+    .modal-panel {
+      width: min(500px, 100%);
+      max-height: calc(100dvh - 32px);
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+      background: var(--alabaster);
+      color: var(--ink-dark);
+      padding: 34px;
+      box-shadow: 0 32px 72px rgba(0, 0, 0, 0.4);
+    }
+
+    .v-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .v-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .v-field label { font-size: 12.5px; font-weight: 500; color: var(--ink-body); }
+    .v-input {
+      width: 100%;
+      height: 46px;
+      padding: 0 14px;
+      line-height: 1.3;
+      border: 1px solid var(--hairline-light);
+      background: #FFFFFF;
+      color: var(--ink-dark);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+    }
+    .v-input:focus { outline: none; border-color: var(--basalt); box-shadow: 0 0 0 3px rgba(21, 26, 31, 0.12); }
+
+    /* TOM SELECT — VESPER BASALT / ALABASTER SQUIRCLE THEME */
+    .ts-wrapper.v-ts {
+      width: 100%;
+      position: relative;
+      border: none !important;
+      padding: 0 !important;
+      height: auto !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+    }
+    .ts-wrapper.v-ts .ts-control {
+      min-height: 46px;
+      height: 46px;
+      padding: 0 40px 0 14px !important;
+      border: 1px solid var(--hairline-light) !important;
+      border-radius: 12px !important;
+      background: #FFFFFF !important;
+      box-shadow: none !important;
+      display: flex;
+      align-items: center;
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      color: var(--ink-dark);
+      cursor: pointer;
+    }
+    @supports (corner-shape: squircle) {
+      .ts-wrapper.v-ts .ts-control { border-radius: 16px !important; corner-shape: squircle; }
+    }
+    .ts-wrapper.v-ts.focus .ts-control {
+      border-color: var(--basalt) !important;
+      box-shadow: 0 0 0 3px rgba(21, 26, 31, 0.12) !important;
+    }
+    .ts-wrapper.v-ts .ts-control > .item {
+      margin: 0;
+      padding: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--ink-dark);
+    }
+    .ts-wrapper.v-ts .ts-control::after {
+      content: "";
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      width: 16px;
+      height: 16px;
+      transform: translateY(-50%);
+      pointer-events: none;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23151A1F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+      transition: transform 180ms ease;
+    }
+    .ts-wrapper.v-ts.dropdown-active .ts-control::after { transform: translateY(-50%) rotate(180deg); }
+    .ts-wrapper.v-ts .ts-dropdown {
+      margin-top: 6px;
+      border: 1px solid rgba(21, 26, 31, 0.16);
+      border-radius: 12px;
+      background: #FFFFFF;
+      box-shadow: 0 18px 36px rgba(21, 26, 31, 0.16);
+      overflow: hidden;
+      z-index: 600;
+    }
+    .ts-wrapper.v-ts.ts-up .ts-dropdown {
+      top: auto !important;
+      bottom: calc(100% + 6px) !important;
+      margin-top: 0 !important;
+    }
+    .ts-wrapper.v-ts .ts-dropdown .option {
+      padding: 11px 14px;
+      font-size: 14px;
+      color: var(--ink-dark);
+      line-height: 1.35;
+      cursor: pointer;
+    }
+    .ts-wrapper.v-ts .ts-dropdown .option.active,
+    .ts-wrapper.v-ts .ts-dropdown .option:hover {
+      background: #ECEAE4;
+      color: var(--ink-dark);
+    }
+    .ts-wrapper.v-ts .ts-dropdown .option.selected {
+      background: var(--basalt);
+      color: var(--alabaster);
+      font-weight: 500;
+    }
+
+    .flatpickr-wrapper { width: 100%; display: block; }
+    .flatpickr-calendar.static {
+      top: auto !important;
+      bottom: calc(100% + 6px) !important;
+      left: 0;
+      right: auto;
+      z-index: 600;
+      border-radius: 12px;
+      box-shadow: 0 20px 42px rgba(21, 26, 31, 0.22);
+    }
+    .flatpickr-calendar.static::before,
+    .flatpickr-calendar.static::after { display: none !important; }
+    #close-reserve:hover {
+      background: #DC2626 !important;
+      border-color: #DC2626 !important;
+      color: #FFFFFF !important;
+    }
+    .flatpickr-day.selected, .flatpickr-day.selected:hover {
+      background: var(--basalt) !important;
+      border-color: var(--basalt) !important;
+    }
+    .v-input[aria-invalid="true"] { border-color: var(--danger); }
+    .v-err { font-size: 12px; color: var(--danger); min-height: 1em; }
+
+    @media (max-width: 1024px) {
+      .philosophy-split,
+      .stack-card,
+      .founder-grid,
+      .journal-grid,
+      .footer-top {
+        grid-template-columns: 1fr;
+      }
+      .philosophy-split { min-height: auto; }
+      .stack-card { position: static; min-height: auto; padding: 28px; gap: 26px; }
+      .stack-left { padding: 0; gap: 22px; }
+      .stack-photo { min-height: 320px; }
+      .moments-canvas { min-height: 620px; }
+    }
+
+    @media (max-width: 780px) {
+      .vesper-header { padding: 16px 20px; }
+      .header-nav { display: none; }
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+      }
+      .mobile-drawer { padding: 20px; }
+
+      .hero {
+        height: 100svh;
+        min-height: 580px;
+        padding: 96px 20px 48px;
+      }
+      .hero-bottom-stack { gap: 18px; }
+
+      .marquee-strip { height: 48px; }
+      .marquee-track { gap: 28px; padding-right: 28px; font-size: 13.5px; }
+
+      .philosophy-left { padding: 64px 20px 52px; gap: 18px; }
+      .philosophy-right { min-height: 0; aspect-ratio: 4 / 3; }
+
+      .orbital-band { min-height: auto; padding: 80px 20px; }
+      .orbital-stage { width: 310px; height: 310px; margin: 18px 0 12px; }
+      .orbital-ring { width: 214px; height: 214px; }
+      .orbital-dot { width: 9px; height: 9px; }
+      .orbital-dot--n { top: -5px; }
+      .orbital-dot--s { bottom: -5px; }
+      .orbital-dot--e { right: -5px; }
+      .orbital-dot--w { left: -5px; }
+      .orbital-center-word { font-size: 26px; }
+      .orbital-lbl { font-size: 10.5px; letter-spacing: 0.12em; }
+      .orbital-lbl--n { top: 6px; }
+      .orbital-lbl--s { bottom: 6px; }
+      .orbital-lbl--w { left: 0; }
+      .orbital-lbl--e { right: 0; }
+
+      .rituals-section { padding: 72px 20px 80px; }
+      .rituals-head { margin-bottom: 32px; }
+      .rituals-rule { margin-bottom: 36px; }
+      .stack-list { gap: 24px; }
+      .stack-card { padding: 24px 20px; gap: 22px; }
+      .stack-left { gap: 20px; }
+      .stack-photo { min-height: 0; aspect-ratio: 4 / 3; }
+
+      .founder-section { padding: 72px 20px; }
+      .founder-wrap { padding: 0; }
+      .founder-grid { margin-top: 32px; gap: 28px; }
+      .reveal-quote { font-size: 1.15rem; line-height: 1.56; margin: 16px 0 22px; }
+
+      .moments-section { padding: 72px 20px 80px; }
+      .moments-canvas {
+        min-height: auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        align-items: start;
+      }
+      .moments-title {
+        grid-column: 1 / -1;
+        margin-bottom: 18px;
+        font-size: clamp(3rem, 13vw, 4.4rem);
+      }
+      .moment-tile {
+        position: static;
+        width: 100%;
+        transform: none !important;
+      }
+
+      .quadrant-section { grid-template-columns: 1fr; }
+      .quad-cell { height: 240px; }
+      .quad-ring-overlay { display: none; }
+
+      .faq-section { padding: 72px 20px; }
+      .faq-head { margin-bottom: 32px; }
+      .faq-stack { gap: 12px; }
+      .faq-trigger { padding: 18px; font-size: 15px; }
+      .faq-panel { padding: 0 18px 20px; font-size: 14.5px; }
+
+      .testimonials-section { min-height: auto; padding: 80px 20px; }
+      .vesper-swiper { margin-top: 24px; }
+      .t-quote { font-size: 1.12rem; margin-bottom: 18px; }
+      .swiper-controls { margin-top: 24px; }
+
+      .journal-section { padding: 72px 20px; }
+      .journal-grid { margin-top: 32px; gap: 36px; }
+      .journal-card h3 { font-size: 24px; }
+
+      .prefooter-cta { min-height: 62vh; padding: 72px 20px; }
+
+      .vesper-footer { padding: 64px 20px 0; }
+      .footer-top { gap: 36px; padding-bottom: 40px; }
+      .footer-utility {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 20px 0 24px;
+      }
+
+      .modal-backdrop { padding: 14px; align-items: flex-start; }
+      .modal-panel { padding: 24px 20px; margin: auto 0; max-height: calc(100dvh - 28px); }
+      .v-field-row { grid-template-columns: 1fr; gap: 0; }
+      .flatpickr-calendar.static { left: 0 !important; right: auto !important; top: auto !important; bottom: calc(100% + 6px) !important; transform: none !important; max-width: 100% !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 1. NON-PILL TRANSPARENT FULL-WIDTH EDITORIAL TOP BAR -->
+  <header class="vesper-header" id="vesper-header">
+    <a href="#" class="orbital-mark" aria-label="VESPER Home">
+      <img src="../../assets/images/vesper-emblem-nav.png" width="38" height="38" alt="" aria-hidden="true" class="orbital-mark-img" />
+    </a>
+
+    <nav aria-label="Primary navigation">
+      <ul class="header-nav">
+        <li><a href="#">Home</a></li>
+        <li><a href="#rituals">Rituals<span class="nav-sup">(04)</span></a></li>
+        <li><a href="#journal">Journal</a></li>
+        <li><button type="button" class="js-open-reserve">Reserve</button></li>
+      </ul>
+    </nav>
+
+    <button type="button" class="menu-toggle" id="open-menu-btn" aria-label="Open menu">
+      <i data-lucide="menu" width="24" height="24"></i>
+    </button>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <span style="font-family:var(--font-serif);font-size:26px;letter-spacing:0.06em;">VESPER</span>
+      <button type="button" id="close-menu-btn" style="background:none;border:none;color:inherit;cursor:pointer;" aria-label="Close menu">
+        <i data-lucide="x" width="24" height="24"></i>
+      </button>
+    </div>
+    <ul style="list-style:none;display:flex;flex-direction:column;gap:22px;font-family:var(--font-serif);font-size:40px;">
+      <li><a href="#" class="js-drawer-link" style="color:inherit;text-decoration:none;">Home</a></li>
+      <li><a href="#rituals" class="js-drawer-link" style="color:inherit;text-decoration:none;">Rituals (04)</a></li>
+      <li><a href="#journal" class="js-drawer-link" style="color:inherit;text-decoration:none;">Journal</a></li>
+      <li><button type="button" class="js-open-reserve js-drawer-link" style="background:none;border:none;color:inherit;font:inherit;cursor:pointer;">Reserve</button></li>
+    </ul>
+    <span style="font-size:13px;opacity:0.55;">Bredgade 45 · Copenhagen</span>
+  </div>
+
+  <main>
+    <!-- 2. FULL-BLEED 100VH HERO -->
+    <section class="hero">
+      <img class="hero-bg" src="../../assets/images/vesper-hero-water.jpg" alt="Dark volcanic basalt stillness pool lit by warm twilight candles at VESPER" fetchpriority="high" decoding="async" />
+      <div class="hero-shade" aria-hidden="true"></div>
+
+      <h1 class="hero-wordmark">VESPER</h1>
+
+      <div class="hero-bottom-stack">
+        <p class="hero-tagline">A quiet sanctuary for sleep, sound, floatation, and stillness.</p>
+        <a href="#rituals" class="btn-outline-light sq-pill">Explore rituals</a>
+      </div>
+    </section>
+
+    <!-- 3. CONTINUOUS DEEP BASALT MARQUEE STRIP (SINGLE-LINE SEAMLESS LOOP) -->
+    <div class="marquee-strip" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Rest on purpose</span><span>&middot;</span>
+        <span>Sleep deeper</span><span>&middot;</span>
+        <span>Quiet the mind</span><span>&middot;</span>
+        <span>Float without weight</span><span>&middot;</span>
+        <span>Sound that restores</span><span>&middot;</span>
+        <span>Reset your rhythm</span><span>&middot;</span>
+        <span>Rest on purpose</span><span>&middot;</span>
+        <span>Sleep deeper</span><span>&middot;</span>
+        <span>Quiet the mind</span><span>&middot;</span>
+        <span>Float without weight</span><span>&middot;</span>
+        <span>Sound that restores</span><span>&middot;</span>
+        <span>Reset your rhythm</span><span>&middot;</span>
+      </div>
+    </div>
+
+    <!-- 4. 50/50 FULL-BLEED PHILOSOPHY SPLIT -->
+    <section id="philosophy" class="philosophy-split">
+      <div class="philosophy-left">
+        <h2 class="serif-h2">Rest, made simple.</h2>
+        <p class="philosophy-copy">
+          Modern fatigue is rarely solved by trying harder. Vesper brings acoustic sound, zero-gravity floatation, and dusk light therapy under one quiet roof in central Copenhagen.
+        </p>
+        <a href="#pillars" class="btn-outline-dark sq-pill">Discover our approach</a>
+      </div>
+
+      <div class="philosophy-right">
+        <img src="../../assets/images/vesper-light-sanctuary.jpg" alt="Curved honed limestone bench and warm amber circadian cove lighting inside Vesper Copenhagen" loading="lazy" decoding="async" />
+      </div>
+    </section>
+
+    <!-- 5. ORBITAL PILLARS BAND -->
+    <section id="pillars" class="orbital-band">
+      <img class="orbital-bg" src="../../assets/images/vesper-acoustic-dome.jpg" alt="Smoked-oak acoustic dome at VESPER" loading="lazy" decoding="async" />
+
+      <div class="orbital-inner">
+        <h2 class="serif-h2 serif-h2--light">Everything, in rhythm.</h2>
+        <p style="color:rgba(245,244,240,0.82);max-width:44ch;font-size:15px;">
+          Four sensory modalities designed to quiet your system together.
+        </p>
+
+        <div class="orbital-stage">
+          <span class="orbital-lbl orbital-lbl--n">Float</span>
+          <span class="orbital-lbl orbital-lbl--e">Sound</span>
+          <span class="orbital-lbl orbital-lbl--s">Sleep</span>
+          <span class="orbital-lbl orbital-lbl--w">Light</span>
+
+          <div class="orbital-ring" id="orbital-ring" aria-hidden="true">
+            <img src="../../assets/images/vesper-emblem.png" alt="" class="orbital-ring-img" loading="lazy" decoding="async" />
+          </div>
+          <span class="orbital-center-word">vesper</span>
+        </div>
+
+        <p style="font-style:italic;font-size:14.5px;color:rgba(245,244,240,0.82);">
+          Better together, never in isolation.
+        </p>
+      </div>
+    </section>
+
+    <!-- 6. RITUALS HEADER + 4 STICKY STACKING CARDS (0px ARCHITECTURAL SQUARE CORNERS) -->
+    <section id="rituals" class="rituals-section">
+      <div class="rituals-head">
+        <h2 class="rituals-giant">Rituals</h2>
+        <p style="color:rgba(245,244,240,0.74);font-size:15.5px;">
+          Four restorative sessions, each calm on its own and deeper as a weekly rhythm.
+        </p>
+      </div>
+
+      <div class="rituals-rule" aria-hidden="true"></div>
+
+      <div class="stack-list">
+        <article id="ritual-float" class="stack-card">
+          <div class="stack-left">
+            <span class="stack-num">1</span>
+            <div>
+              <h3 class="stack-title">Zero-Gravity Float</h3>
+              <p class="stack-desc">Warm mineral-saturated basalt pools that remove gravity, visual noise, and muscular tension in sixty quiet minutes.</p>
+            </div>
+            <div class="stack-tags">
+              <span class="stack-tag">Magnesium</span>
+              <span class="stack-tag">Weightless</span>
+              <span class="stack-tag">Stillness</span>
+              <span class="stack-tag">60 min</span>
+            </div>
+          </div>
+          <div class="stack-photo">
+            <img src="../../assets/images/vesper-float-chamber.jpg" alt="Backlit alabaster wall reflected across dark volcanic basalt zero-gravity floatation pool" loading="lazy" decoding="async" />
+          </div>
+        </article>
+
+        <article id="ritual-sound" class="stack-card">
+          <div class="stack-left">
+            <span class="stack-num">2</span>
+            <div>
+              <h3 class="stack-title">Acoustic Sound Dome</h3>
+              <p class="stack-desc">Hand-hammered bronze resonance inside a curved smoked-oak chamber tuned to slow brainwave activity toward theta.</p>
+            </div>
+            <div class="stack-tags">
+              <span class="stack-tag">Acoustics</span>
+              <span class="stack-tag">Theta</span>
+              <span class="stack-tag">Bronze</span>
+              <span class="stack-tag">50 min</span>
+            </div>
+          </div>
+          <div class="stack-photo">
+            <img src="../../assets/images/vesper-sound-bowl.jpg" alt="Hand-hammered dark bronze singing bowl and oak mallet on smoked-oak floorboards" loading="lazy" decoding="async" />
+          </div>
+        </article>
+
+        <article id="ritual-sleep" class="stack-card">
+          <div class="stack-left">
+            <span class="stack-num">3</span>
+            <div>
+              <h3 class="stack-title">Deep Sleep Chamber</h3>
+              <p class="stack-desc">Private Belgian-linen rest rooms with acoustic isolation, weighted warmth, and guided vagal down-regulation.</p>
+            </div>
+            <div class="stack-tags">
+              <span class="stack-tag">Nervous System</span>
+              <span class="stack-tag">Linen</span>
+              <span class="stack-tag">Rest</span>
+              <span class="stack-tag">75 min</span>
+            </div>
+          </div>
+          <div class="stack-photo">
+            <img src="../../assets/images/vesper-sleep-suite.jpg" alt="Private circadian sleep suite in raw plaster and Belgian linen" loading="lazy" decoding="async" />
+          </div>
+        </article>
+
+        <article id="ritual-light" class="stack-card">
+          <div class="stack-left">
+            <span class="stack-num">4</span>
+            <div>
+              <h3 class="stack-title">Circadian Dusk Lab</h3>
+              <p class="stack-desc">Amber-spectrum light immersion and slow nasal breathwork calibrated to reset melatonin onset after travel or late weeks.</p>
+            </div>
+            <div class="stack-tags">
+              <span class="stack-tag">Amber Light</span>
+              <span class="stack-tag">Melatonin</span>
+              <span class="stack-tag">Jet Lag</span>
+              <span class="stack-tag">45 min</span>
+            </div>
+          </div>
+          <div class="stack-photo">
+            <img src="../../assets/images/vesper-light-sanctuary.jpg" alt="Nordic circadian dusk room with low-kelvin amber recessed lighting and limestone bench" loading="lazy" decoding="async" />
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 7. FOUNDER STORY — GSAP WORD-BY-WORD SCROLL REVEAL (0px SQUARE 4:5 PORTRAIT) -->
+    <section class="founder-section">
+      <div class="founder-wrap">
+        <h2 class="serif-h2" style="text-align:center;">Where it began</h2>
+
+        <div class="founder-grid">
+          <div class="founder-photo">
+            <img src="../../assets/images/vesper-woman-stillness.jpg" alt="Astrid Lind seated quietly beside a timber window overlooking Nordic pines and still water" loading="lazy" decoding="async" />
+          </div>
+
+          <div>
+            <p style="font-style:italic;color:var(--ink-muted);font-size:14.5px;max-width:44ch;">
+              Acoustic architect and sleep researcher with twelve years studying how space shapes nervous-system recovery.
+            </p>
+
+            <p class="reveal-quote" id="founder-reveal">
+              It started with a simple observation: most people do not lack discipline, they lack genuine quiet. Vesper was built as a place where dark stone, warm water, and resonant sound do the work for you, so you leave deeply rested and unmistakably yourself again.
+            </p>
+
+            <div>
+              <strong style="display:block;font-weight:500;font-size:14.5px;">Astrid Lind</strong>
+              <span style="font-size:13px;color:var(--ink-muted);">Founder, Vesper Copenhagen</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. "MOMENTS OF STILLNESS" SCATTERED PARALLAX COLLAGE (0px SHARP 4:5 FRAMES) -->
+    <section class="moments-section" aria-label="Sanctuary atmosphere">
+      <div class="moments-canvas">
+        <h2 class="moments-title">Moments of<br/>stillness</h2>
+
+        <div class="moment-tile moment-tile--1" data-parallax="-32">
+          <img src="../../assets/images/vesper-hero-water.jpg" alt="Candlelit basalt pool surface" loading="lazy" decoding="async" />
+        </div>
+        <div class="moment-tile moment-tile--2" data-parallax="26">
+          <img src="../../assets/images/vesper-nordic-horizon.jpg" alt="Misty dusk water horizon" loading="lazy" decoding="async" />
+        </div>
+        <div class="moment-tile moment-tile--3" data-parallax="-22">
+          <img src="../../assets/images/vesper-sound-bowl.jpg" alt="Hand-hammered bronze singing bowl on oak planks" loading="lazy" decoding="async" />
+        </div>
+        <div class="moment-tile moment-tile--4" data-parallax="34">
+          <img src="../../assets/images/vesper-float-chamber.jpg" alt="Warm backlit alabaster wall reflected over mineral water" loading="lazy" decoding="async" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. FULL-BLEED 2x2 QUADRANT GRID + CENTERED 400PX ORBITAL RING -->
+    <section class="quadrant-section" aria-label="Explore pillars">
+      <a href="#ritual-float" class="quad-cell">
+        <img src="../../assets/images/vesper-float-chamber.jpg" alt="Floatation" loading="lazy" decoding="async" />
+        <span class="quad-label">Float</span>
+      </a>
+      <a href="#ritual-sound" class="quad-cell">
+        <img src="../../assets/images/vesper-acoustic-dome.jpg" alt="Sound" loading="lazy" decoding="async" />
+        <span class="quad-label">Sound</span>
+      </a>
+      <a href="#ritual-sleep" class="quad-cell">
+        <img src="../../assets/images/vesper-sleep-suite.jpg" alt="Sleep" loading="lazy" decoding="async" />
+        <span class="quad-label">Sleep</span>
+      </a>
+      <a href="#ritual-light" class="quad-cell">
+        <img src="../../assets/images/vesper-light-sanctuary.jpg" alt="Light" loading="lazy" decoding="async" />
+        <span class="quad-label">Light</span>
+      </a>
+
+      <div class="quad-ring-overlay" aria-hidden="true">
+        <img src="../../assets/images/vesper-emblem.png" alt="" style="width:100%;height:100%;object-fit:contain;opacity:0.56;" loading="lazy" decoding="async" />
+      </div>
+    </section>
+
+    <!-- 10. INTERACTIVE FAQ ACCORDION (DEEP PINE-CHARCOAL + 20PX SQUIRCLE ITEMS) -->
+    <section class="faq-section">
+      <div class="faq-head">
+        <h2 class="serif-h2 serif-h2--light">Frequently Asked Questions</h2>
+        <p style="color:rgba(245,244,240,0.72);margin-top:8px;font-size:15px;">Everything to know before your first evening visit.</p>
+      </div>
+
+      <div class="faq-stack" id="faq-stack">
+        <div class="faq-item sq-faq is-open" data-sq="20">
+          <button type="button" class="faq-trigger" aria-expanded="true">
+            <span>How do I book a session?</span>
+            <span class="faq-icon-btn" aria-hidden="true"><i data-lucide="minus" width="16" height="16"></i></span>
+          </button>
+          <div class="faq-panel">
+            Reserve online in a few clicks. Choose a single ritual or pair Float and Sound for a two-hour evening reset.
+          </div>
+        </div>
+
+        <div class="faq-item sq-faq" data-sq="20">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Do I need to bring anything?</span>
+            <span class="faq-icon-btn" aria-hidden="true"><i data-lucide="plus" width="16" height="16"></i></span>
+          </button>
+          <div class="faq-panel" hidden>
+            Nothing at all. Organic linen robes, botanical shower care, earplugs, and warm herbal tea are waiting in your private suite.
+          </div>
+        </div>
+
+        <div class="faq-item sq-faq" data-sq="20">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Is floatation comfortable if I dislike closed spaces?</span>
+            <span class="faq-icon-btn" aria-hidden="true"><i data-lucide="plus" width="16" height="16"></i></span>
+          </button>
+          <div class="faq-panel" hidden>
+            Yes. Unlike enclosed pods, Vesper uses open high-ceiling stone pools with dimmable twilight lighting you control from the water.
+          </div>
+        </div>
+
+        <div class="faq-item sq-faq" data-sq="20">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>What time of day works best?</span>
+            <span class="faq-icon-btn" aria-hidden="true"><i data-lucide="plus" width="16" height="16"></i></span>
+          </button>
+          <div class="faq-panel" hidden>
+            Late afternoon and evening sessions pair naturally with circadian wind-down, though midday floats offer an effortless mental reset.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. FULL-BLEED TESTIMONIALS SLIDESHOW (SWIPER + CIRCULAR ARROWS) -->
+    <section class="testimonials-section">
+      <img class="testimonials-bg" src="../../assets/images/vesper-hero-water.jpg" alt="Calm dark water reflections" loading="lazy" decoding="async" />
+
+      <div class="testimonials-inner">
+        <h2 class="serif-h2 serif-h2--light">How It Feels After.</h2>
+
+        <div class="swiper vesper-swiper" id="vesper-swiper">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <p class="t-quote">&ldquo;Sixty minutes in the basalt pool did more for my sleep than a week away from my laptop.&rdquo;</p>
+              <div class="t-role">Float guest</div>
+              <div class="t-author">Freja Holm · Architect</div>
+            </div>
+            <div class="swiper-slide">
+              <p class="t-quote">&ldquo;The acoustic dome feels weightless. I walked back into Copenhagen feeling completely unhurried.&rdquo;</p>
+              <div class="t-role">Sound guest</div>
+              <div class="t-author">Henrik Dalgaard · Film Composer</div>
+            </div>
+            <div class="swiper-slide">
+              <p class="t-quote">&ldquo;After a long-haul flight from Tokyo, one dusk-light session reset my sleep schedule the very same night.&rdquo;</p>
+              <div class="t-role">Circadian guest</div>
+              <div class="t-author">Clara Nystrom · Creative Director</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="swiper-controls" aria-label="Testimonial controls">
+          <button type="button" class="swiper-nav-btn" id="t-prev" aria-label="Previous testimonial">
+            <i data-lucide="chevron-left" width="16" height="16"></i>
+          </button>
+          <button type="button" class="swiper-nav-btn" id="t-next" aria-label="Next testimonial">
+            <i data-lucide="chevron-right" width="16" height="16"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. FROM THE JOURNAL 3-COLUMN GRID (0px SHARP SQUARE THUMBNAILS) -->
+    <section id="journal" class="journal-section">
+      <h2 class="serif-h2" style="text-align:center;">From The Journal</h2>
+
+      <div class="journal-grid">
+        <a href="#rituals" class="journal-card">
+          <div class="journal-thumb">
+            <img src="../../assets/images/vesper-woman-stillness.jpg" style="object-position:center 22%;" alt="Why stillness counts" loading="lazy" decoding="async" />
+          </div>
+          <h3>Why stillness counts</h3>
+          <span class="journal-date">Nov 18, 2026</span>
+        </a>
+
+        <a href="#rituals" class="journal-card">
+          <div class="journal-thumb">
+            <img src="../../assets/images/vesper-sound-bowl.jpg" alt="Resonance and slow-wave sleep" loading="lazy" decoding="async" />
+          </div>
+          <h3>Sound and the vagus nerve</h3>
+          <span class="journal-date">Oct 29, 2026</span>
+        </a>
+
+        <a href="#rituals" class="journal-card">
+          <div class="journal-thumb">
+            <img src="../../assets/images/vesper-sleep-suite.jpg" alt="Evening light and circadian rhythm" loading="lazy" decoding="async" />
+          </div>
+          <h3>A simpler evening reset</h3>
+          <span class="journal-date">Oct 11, 2026</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 13. PRE-FOOTER NORDIC HORIZON CTA -->
+    <section class="prefooter-cta">
+      <img class="prefooter-bg" src="../../assets/images/vesper-nordic-horizon.jpg" alt="Misty Nordic fjord and warm timber sanctuary at dusk" loading="lazy" decoding="async" />
+      <div class="prefooter-inner">
+        <h2 class="serif-h2 serif-h2--light">Ready when you are.</h2>
+        <p style="color:rgba(245,244,240,0.88);font-size:15.5px;max-width:44ch;">
+          Book your first session and feel how quiet an evening can become.
+        </p>
+        <button type="button" class="btn-cream-solid sq-btn js-open-reserve" data-sq="12" style="margin-top:8px;">Book A Session</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- 14. DEEP BASALT FOOTER + EDGE-TO-EDGE WORDMARK -->
+  <footer class="vesper-footer">
+    <div class="footer-top">
+      <div>
+        <p style="color:rgba(245,244,240,0.74);font-size:14.5px;max-width:30ch;">
+          A quiet sanctuary for sleep, sound, floatation, and circadian rest in Copenhagen.
+        </p>
+        <div class="social-row">
+          <a href="#rituals" class="social-btn" aria-label="Instagram"><i data-lucide="instagram" width="15" height="15"></i></a>
+          <a href="#rituals" class="social-btn" aria-label="YouTube"><i data-lucide="youtube" width="15" height="15"></i></a>
+          <a href="#rituals" class="social-btn" aria-label="LinkedIn"><i data-lucide="linkedin" width="15" height="15"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Sanctuary</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#philosophy">Philosophy</a></li>
+          <li><a href="#journal">Journal</a></li>
+          <li><a href="#rituals" class="js-open-reserve">Book a session</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Rituals</h4>
+        <ul>
+          <li><a href="#ritual-float">Zero-Gravity Float</a></li>
+          <li><a href="#ritual-sound">Acoustic Sound Dome</a></li>
+          <li><a href="#ritual-sleep">Deep Sleep Chamber</a></li>
+          <li><a href="#ritual-light">Circadian Dusk Lab</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Stay in touch</h4>
+        <p style="color:rgba(245,244,240,0.68);font-size:14px;">Quiet notes and seasonal evening openings, once a month.</p>
+        <form id="vesper-news-form" novalidate>
+          <label for="vn-email" style="position:absolute;width:1px;height:1px;overflow:hidden;">Email</label>
+          <input id="vn-email" class="news-input" type="email" placeholder="Your email*" required />
+          <div class="news-submit-row">
+            <span style="font-size:11.5px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(245,244,240,0.76);">Subscribe</span>
+            <button type="submit" class="news-submit-btn" aria-label="Subscribe">
+              <i data-lucide="arrow-right" width="15" height="15"></i>
+            </button>
+          </div>
+          <p id="vn-msg" style="font-size:12.5px;color:#B9C7C5;margin-top:8px;min-height:1em;" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer-utility">
+      <span>&copy; 2026 Vesper Sanctuary · Bredgade 45, Copenhagen</span>
+      <a href="#" class="back-top-link">
+        <span>Back to top</span>
+        <span class="social-btn social-btn--sm" aria-hidden="true"><i data-lucide="arrow-up" width="15" height="15"></i></span>
+      </a>
+    </div>
+
+    <div class="footer-wordmark" aria-hidden="true">VESPER</div>
+  </footer>
+
+  <!-- PRIVATE RESERVATION MODAL -->
+  <div class="modal-backdrop" id="reserve-modal" hidden role="dialog" aria-modal="true" aria-labelledby="res-title">
+    <div class="modal-panel sq-modal" data-sq="16" data-lenis-prevent>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+        <h3 id="res-title" style="font-family:var(--font-serif);font-size:34px;font-weight:400;">Book a session</h3>
+        <button type="button" id="close-reserve" class="btn-outline-dark sq-btn" style="width:36px;height:36px;padding:0;" aria-label="Close">
+          <i data-lucide="x" width="16" height="16"></i>
+        </button>
+      </div>
+
+      <form id="reserve-form" novalidate>
+        <div class="v-field">
+          <label for="r-name">Full name</label>
+          <input id="r-name" class="v-input sq-btn" type="text" placeholder="Astrid Holm" required />
+          <span class="v-err" id="err-rname"></span>
+        </div>
+        <div class="v-field">
+          <label for="r-email">Email address</label>
+          <input id="r-email" class="v-input sq-btn" type="email" placeholder="astrid@domain.dk" required />
+          <span class="v-err" id="err-remail"></span>
+        </div>
+        <div class="v-field">
+          <label for="r-ritual">Ritual</label>
+          <select id="r-ritual" class="v-input sq-btn">
+            <option value="Zero-Gravity Float (60 min)">Zero-Gravity Float · 60 min · DKK 690</option>
+            <option value="Acoustic Sound Dome (50 min)">Acoustic Sound Dome · 50 min · DKK 480</option>
+            <option value="Deep Sleep Chamber (75 min)">Deep Sleep Chamber · 75 min · DKK 750</option>
+            <option value="Circadian Dusk Lab (45 min)">Circadian Dusk Lab · 45 min · DKK 450</option>
+          </select>
+        </div>
+        <div class="v-field-row">
+          <div class="v-field">
+            <label for="r-date">Preferred date</label>
+            <input id="r-date" class="v-input sq-btn" type="text" placeholder="Select a date" readonly required />
+            <span class="v-err" id="err-rdate"></span>
+          </div>
+          <div class="v-field">
+            <label for="r-time">Session time</label>
+            <select id="r-time" class="v-input sq-btn">
+              <option value="08:00">08:00 · Morning</option>
+              <option value="11:00">11:00 · Midday</option>
+              <option value="15:00">15:00 · Afternoon</option>
+              <option value="18:00" selected>18:00 · Dusk</option>
+              <option value="20:00">20:00 · Evening</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn-outline-dark sq-btn" style="width:100%;height:46px;background:var(--basalt);color:var(--alabaster);border-color:var(--basalt);margin-top:6px;">
+          Confirm booking
+        </button>
+        <p id="reserve-ok" style="font-size:13.5px;color:#2E594A;margin-top:12px;min-height:1.2em;" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- EXTERNAL CDN LIBRARIES: GSAP + ScrollTrigger, Lenis, Swiper, Lucide -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* 1. LUCIDE CRISP ICONS */
+      if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons();
+      }
+
+      /* 2. LAME SUPERELLIPSE (n=4) SQUIRCLE FALLBACK */
+      if (!(window.CSS && CSS.supports && CSS.supports("corner-shape", "squircle")) && typeof ResizeObserver !== "undefined") {
+        var sqPath = function (w, h, rad) {
+          var r = Math.min(rad, w / 2, h / 2);
+          if (r <= 1 || w <= 2 || h <= 2) return "";
+          var st = 10, pts = ["M " + r.toFixed(1) + " 0 L " + (w - r).toFixed(1) + " 0"], i, th, s, c;
+          for (i = 1; i <= st; i++) { th = (i / st) * (Math.PI / 2); s = Math.pow(Math.sin(th), 0.5); c = Math.pow(Math.cos(th), 0.5); pts.push("L " + (w - r + r * s).toFixed(2) + " " + (r - r * c).toFixed(2)); }
+          pts.push("L " + w.toFixed(1) + " " + (h - r).toFixed(1));
+          for (i = 1; i <= st; i++) { th = (i / st) * (Math.PI / 2); s = Math.pow(Math.sin(th), 0.5); c = Math.pow(Math.cos(th), 0.5); pts.push("L " + (w - r + r * c).toFixed(2) + " " + (h - r + r * s).toFixed(2)); }
+          pts.push("L " + r.toFixed(1) + " " + h.toFixed(1));
+          for (i = 1; i <= st; i++) { th = (i / st) * (Math.PI / 2); s = Math.pow(Math.sin(th), 0.5); c = Math.pow(Math.cos(th), 0.5); pts.push("L " + (r - r * s).toFixed(2) + " " + (h - r + r * c).toFixed(2)); }
+          pts.push("L 0 " + r.toFixed(1));
+          for (i = 1; i <= st; i++) { th = (i / st) * (Math.PI / 2); s = Math.pow(Math.sin(th), 0.5); c = Math.pow(Math.cos(th), 0.5); pts.push("L " + (r - r * c).toFixed(2) + " " + (r - r * s).toFixed(2)); }
+          pts.push("Z");
+          return "path('" + pts.join(" ") + "')";
+        };
+        var ro = new ResizeObserver(function (entries) {
+          entries.forEach(function (e) {
+            var p = sqPath(e.target.offsetWidth, e.target.offsetHeight, parseFloat(e.target.getAttribute("data-sq")) || 14);
+            if (p) { e.target.style.clipPath = p; e.target.style.borderRadius = "0px"; }
+          });
+        });
+        document.querySelectorAll("[data-sq]").forEach(function (el) { ro.observe(el); });
+      }
+
+      /* 3. LENIS SMOOTH SCROLL + HEADER SCROLL STATE */
+      var header = document.getElementById("vesper-header");
+      window.addEventListener("scroll", function () {
+        header.classList.toggle("is-scrolled", window.scrollY > 80);
+      }, { passive: true });
+
+      var lenis = null;
+      if (!reducedMotion && window.Lenis) {
+        lenis = new window.Lenis({ duration: 1.1, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); } });
+        if (window.ScrollTrigger) lenis.on("scroll", window.ScrollTrigger.update);
+        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+        requestAnimationFrame(raf);
+      }
+
+      /* 4. GSAP + SCROLLTRIGGER CHOREOGRAPHY */
+      if (window.gsap && window.ScrollTrigger) {
+        window.gsap.registerPlugin(window.ScrollTrigger);
+
+        // Split founder quote into spans for scroll-linked word reveal
+        var quoteEl = document.getElementById("founder-reveal");
+        if (quoteEl) {
+          var words = quoteEl.textContent.trim().split(/\s+/);
+          quoteEl.innerHTML = words.map(function (w) {
+            return '<span class="reveal-word">' + w + '</span>';
+          }).join(" ");
+
+          if (reducedMotion) {
+            quoteEl.querySelectorAll(".reveal-word").forEach(function (sp) { sp.style.opacity = "1"; });
+          } else {
+            window.gsap.to(quoteEl.querySelectorAll(".reveal-word"), {
+              opacity: 1,
+              stagger: 0.05,
+              ease: "none",
+              scrollTrigger: {
+                trigger: quoteEl,
+                start: "top 82%",
+                end: "bottom 42%",
+                scrub: 0.6
+              }
+            });
+          }
+        }
+
+        if (!reducedMotion) {
+          // Gentle continuous rotation of the 4-pillar orbital ring
+          window.gsap.to("#orbital-ring", {
+            rotation: 360,
+            duration: 38,
+            repeat: -1,
+            ease: "none"
+          });
+
+          // Subtle vertical parallax on the 4 scattered "Moments of stillness" photos
+          document.querySelectorAll("[data-parallax]").forEach(function (tile) {
+            var yShift = parseFloat(tile.getAttribute("data-parallax")) || 0;
+            window.gsap.to(tile, {
+              y: yShift,
+              ease: "none",
+              scrollTrigger: {
+                trigger: ".moments-section",
+                start: "top bottom",
+                end: "bottom top",
+                scrub: true
+              }
+            });
+          });
+        }
+      }
+
+      /* 5. SWIPER TESTIMONIALS SLIDESHOW */
+      if (window.Swiper) {
+        new window.Swiper("#vesper-swiper", {
+          loop: true,
+          speed: 550,
+          grabCursor: true,
+          keyboard: { enabled: true },
+          navigation: {
+            prevEl: "#t-prev",
+            nextEl: "#t-next"
+          }
+        });
+      }
+
+      /* 6. INTERACTIVE FAQ ACCORDION */
+      var faqItems = document.querySelectorAll(".faq-item");
+      faqItems.forEach(function (item) {
+        var btn = item.querySelector(".faq-trigger");
+        var panel = item.querySelector(".faq-panel");
+        btn.addEventListener("click", function () {
+          var isOpen = item.classList.contains("is-open");
+          faqItems.forEach(function (other) {
+            other.classList.remove("is-open");
+            other.querySelector(".faq-trigger").setAttribute("aria-expanded", "false");
+            other.querySelector(".faq-panel").hidden = true;
+            other.querySelector(".faq-icon-btn").innerHTML = '<i data-lucide="plus" width="16" height="16"></i>';
+          });
+          if (!isOpen) {
+            item.classList.add("is-open");
+            btn.setAttribute("aria-expanded", "true");
+            panel.hidden = false;
+            item.querySelector(".faq-icon-btn").innerHTML = '<i data-lucide="minus" width="16" height="16"></i>';
+          }
+          if (window.lucide) window.lucide.createIcons();
+        });
+      });
+
+      /* 7. MOBILE DRAWER & RESERVATION MODAL */
+      function lockScroll(locked) {
+        document.body.style.overflow = locked ? "hidden" : "";
+        if (lenis) { locked ? lenis.stop() : lenis.start(); }
+      }
+
+      var drawer = document.getElementById("mobile-drawer");
+      document.getElementById("open-menu-btn").addEventListener("click", function () { drawer.hidden = false; lockScroll(true); });
+      document.getElementById("close-menu-btn").addEventListener("click", function () { drawer.hidden = true; lockScroll(false); });
+      document.querySelectorAll(".js-drawer-link").forEach(function (l) {
+        l.addEventListener("click", function () { drawer.hidden = true; lockScroll(false); });
+      });
+
+      var modal = document.getElementById("reserve-modal");
+      var ritualSel = document.getElementById("r-ritual");
+      var timeSel = document.getElementById("r-time");
+      var ritualTS = null;
+      var timeTS = null;
+
+      if (window.TomSelect) {
+        if (ritualSel) {
+          ritualTS = new window.TomSelect(ritualSel, { controlInput: null, allowEmptyOption: false });
+          ritualTS.wrapper.classList.add("v-ts");
+        }
+        if (timeSel) {
+          timeTS = new window.TomSelect(timeSel, { controlInput: null, allowEmptyOption: false });
+          timeTS.wrapper.classList.add("v-ts", "ts-up");
+        }
+      }
+
+      var vesperDatePicker = null;
+      if (window.flatpickr && document.getElementById("r-date")) {
+        vesperDatePicker = window.flatpickr("#r-date", {
+          minDate: "today",
+          dateFormat: "M j, Y",
+          defaultDate: new Date(Date.now() + 86400000),
+          static: true,
+          disableMobile: true
+        });
+      }
+
+      function openReserveModal() {
+        modal.hidden = false;
+        lockScroll(true);
+      }
+
+      function closeReserveModal() {
+        modal.hidden = true;
+        if (vesperDatePicker) vesperDatePicker.close();
+        if (ritualTS) ritualTS.close();
+        if (timeTS) timeTS.close();
+        lockScroll(false);
+      }
+
+      document.querySelectorAll(".js-open-reserve").forEach(function (b) {
+        b.addEventListener("click", function (e) {
+          e.preventDefault();
+          openReserveModal();
+        });
+      });
+      document.getElementById("close-reserve").addEventListener("click", closeReserveModal);
+      modal.addEventListener("click", function (e) { if (e.target === modal) closeReserveModal(); });
+      window.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          if (!modal.hidden) closeReserveModal();
+          if (!drawer.hidden) { drawer.hidden = true; lockScroll(false); }
+        }
+      });
+
+      /* 8. VALIDATED FORMS */
+      document.getElementById("reserve-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var n = document.getElementById("r-name");
+        var em = document.getElementById("r-email");
+        var dt = document.getElementById("r-date");
+        var en = document.getElementById("err-rname");
+        var eem = document.getElementById("err-remail");
+        var edt = document.getElementById("err-rdate");
+        en.textContent = ""; eem.textContent = ""; edt.textContent = "";
+        n.setAttribute("aria-invalid", "false");
+        em.setAttribute("aria-invalid", "false");
+        dt.setAttribute("aria-invalid", "false");
+
+        var valid = true;
+        if (n.value.trim().length < 2) { en.textContent = "Please enter your name."; n.setAttribute("aria-invalid", "true"); valid = false; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())) { eem.textContent = "Please enter a valid email."; em.setAttribute("aria-invalid", "true"); valid = false; }
+        if (dt.value.trim().length < 4) { edt.textContent = "Please choose a date."; dt.setAttribute("aria-invalid", "true"); valid = false; }
+        if (!valid) return;
+
+        var chosenRitual = ritualTS ? ritualTS.getValue() : ritualSel.value;
+        var chosenTime = timeTS ? timeTS.getValue() : timeSel.value;
+        document.getElementById("reserve-ok").textContent =
+          "Confirmed: " + chosenRitual + " on " + dt.value + " at " + chosenTime + ". Confirmation sent to " + em.value.trim() + ".";
+        e.target.reset();
+        if (ritualTS) ritualTS.setValue("Zero-Gravity Float (60 min)", true);
+        if (timeTS) timeTS.setValue("18:00", true);
+        if (vesperDatePicker) vesperDatePicker.setDate(new Date(Date.now() + 86400000), true);
+      });
+
+      document.getElementById("vesper-news-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var inp = document.getElementById("vn-email");
+        var msg = document.getElementById("vn-msg");
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inp.value.trim())) {
+          msg.textContent = "Please enter a valid email address.";
+          return;
+        }
+        msg.textContent = "You are on the list. Expect our next seasonal note soon.";
+        inp.value = "";
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2671 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NaturaLab · Botica Clínica de Adaptógenos Diarios</title>
+  <meta name="description" content="Fórmulas clínicas de adaptógenos estandarizados en polvo y cápsulas vegetales para foco matutino, calma vespertina y sueño profundo. Envío en México." />
+  <meta property="og:title" content="NaturaLab · Tu día, en tres dosis." />
+  <meta property="og:description" content="Foco en la mañana, Calma por la tarde y Sueño en la noche. Extractos botánicos trazables en vidrio reutilizable." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.min.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "NaturaLab Botica Clínica",
+    "description": "Botica clínica D2C de adaptógenos estandarizados para foco, calma y sueño reparador.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Colima 218, Roma Norte",
+      "addressLocality": "Ciudad de México",
+      "addressCountry": "MX"
+    },
+    "priceRange": "$$"
+  }
+  </script>
+
+  <style>
+    :root {
+      --alabaster: #F6F3EE;
+      --travertine: #ECE6DC;
+      --mist: #DCE5DF;
+      --sand: #EFE5D8;
+      --spruce: #162521;
+      --spruce-mid: #284239;
+      --spruce-soft: #B5C7BC;
+      --clay: #B6623F;
+      --night: #232B3E;
+      --night-soft: #313B54;
+      --ink: #162521;
+      --ink-body: #495752;
+      --ink-muted: #6C7873;
+      --hairline: rgba(22, 37, 33, 0.14);
+      --hairline-light: rgba(246, 243, 238, 0.18);
+      --danger: #B93815;
+
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Baskervville', Georgia, serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html { scroll-behavior: auto; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--alabaster);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.55;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; }
+
+    :focus-visible {
+      outline: 2px solid var(--spruce-mid);
+      outline-offset: 3px;
+    }
+
+    /* EXACT GROVE GEOMETRY:
+       - Full-bleed hero, section bands, step rows, stat rules & FAQ rows = 0px sharp
+       - Cards, editorial photos, summary box, callouts, delivery rows = Squircle (upgraded from 14px-28px rounded)
+       - Header capsule, badges, primary CTAs, newsletter input = 999px pill
+       - Arch frames = 999px top + 24px/26px bottom */
+    .sq-24 { border-radius: 24px; }
+    .sq-28 { border-radius: 28px; }
+    .sq-16 { border-radius: 16px; }
+    .sq-14 { border-radius: 14px; }
+
+    @supports (corner-shape: squircle) {
+      .sq-24 { border-radius: 30px; corner-shape: squircle; }
+      .sq-28 { border-radius: 34px; corner-shape: squircle; }
+      .sq-16 { border-radius: 20px; corner-shape: squircle; }
+      .sq-14 { border-radius: 18px; corner-shape: squircle; }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    /* 1. FLOATING FULL-WIDTH TRANSLUCENT PILL HEADER (GROVE EXACT: 62px HEIGHT, 12px INSET) */
+    .site-header {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 160;
+      pointer-events: none;
+    }
+
+    .header-bar {
+      pointer-events: auto;
+      height: 62px;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 9px 0 26px;
+      border-radius: 999px;
+      background: rgba(246, 243, 238, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(22, 37, 33, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: 0 6px 24px rgba(22, 37, 33, 0.05);
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--spruce);
+      flex-shrink: 0;
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      letter-spacing: 0.14em;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--spruce);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: opacity 180ms ease;
+    }
+    .nav-links a:hover { opacity: 0.62; }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      height: 44px;
+      padding: 0 7px 0 18px;
+      border: none;
+      border-radius: 999px;
+      background: var(--spruce);
+      color: var(--alabaster);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 180ms ease;
+    }
+    .bag-pill:hover { background: var(--spruce-mid); }
+
+    .bag-count {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--spruce-soft);
+      color: var(--spruce);
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--hairline);
+      background: transparent;
+      color: var(--spruce);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .mobile-nav-drawer {
+      position: fixed;
+      top: 84px;
+      left: 12px;
+      right: 12px;
+      z-index: 155;
+      background: var(--alabaster);
+      border: 1px solid var(--hairline);
+      padding: 24px;
+      box-shadow: 0 24px 56px rgba(22, 37, 33, 0.16);
+    }
+    .mobile-nav-drawer[hidden] { display: none !important; }
+    .mobile-nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .mobile-nav-list a {
+      display: block;
+      padding: 6px 0;
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--spruce);
+      text-decoration: none;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    /* SHARED PILL BUTTONS */
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      height: 52px;
+      padding: 0 6px 0 24px;
+      border-radius: 999px;
+      border: none;
+      background: var(--spruce-mid);
+      color: var(--alabaster);
+      font-family: var(--font-sans);
+      font-size: 15.5px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 200ms ease, transform 180ms ease;
+    }
+    .btn-pill:hover { background: var(--spruce); transform: translateY(-1px); }
+
+    .btn-pill--cream {
+      background: var(--alabaster);
+      color: var(--spruce);
+    }
+    .btn-pill--cream:hover { background: #FFFFFF; }
+
+    .btn-pill--outline {
+      background: transparent;
+      color: var(--spruce);
+      border: 1px solid var(--hairline);
+      height: 48px;
+    }
+    .btn-pill--outline:hover {
+      background: rgba(22, 37, 33, 0.05);
+      transform: none;
+    }
+
+    .btn-icon-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--alabaster);
+      color: var(--spruce);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .btn-pill--cream .btn-icon-circle,
+    .btn-pill--outline .btn-icon-circle {
+      background: var(--spruce);
+      color: var(--alabaster);
+    }
+
+    /* TYPOGRAPHY */
+    .h1-hero {
+      font-size: clamp(2.85rem, 4.7vw, 4.25rem);
+      font-weight: 500;
+      line-height: 0.98;
+      letter-spacing: -0.035em;
+      color: var(--spruce);
+    }
+
+    .h2-display {
+      font-size: clamp(2.35rem, 4.2vw, 3.9rem);
+      font-weight: 500;
+      line-height: 1.02;
+      letter-spacing: -0.038em;
+      color: var(--spruce);
+    }
+    .h2-display--light { color: var(--alabaster); }
+
+    /* 2. FULL-BLEED 100VH HERO (SHARP 0px PHOTO, CLEAN LEFT COPY SPACE) */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 660px;
+      max-height: 980px;
+      width: 100%;
+      background: var(--travertine);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      padding: 108px 64px 72px;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 62% center;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 500px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 22px;
+    }
+
+    .hero-lead {
+      font-size: 17.5px;
+      line-height: 1.5;
+      color: var(--ink-body);
+      max-width: 36ch;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 6px;
+    }
+
+    .hero-price-meta {
+      font-size: 14px;
+      line-height: 1.35;
+      color: var(--ink-body);
+    }
+    .hero-price-meta strong {
+      display: block;
+      font-weight: 600;
+      color: var(--spruce);
+    }
+
+    /* 3. "TU DÍA" INTERACTIVE CIRCADIAN DIAL (GROVE SECTION 2) */
+    .day-section {
+      padding: 112px 64px 96px;
+      background: var(--mist);
+      color: var(--spruce);
+      transition: background-color 420ms ease, color 420ms ease;
+    }
+    .day-section.is-night {
+      background: var(--night);
+      color: var(--alabaster);
+    }
+    .day-section.is-sand {
+      background: var(--sand);
+      color: var(--spruce);
+    }
+
+    .day-grid {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 420px 1fr;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .day-time {
+      font-size: clamp(4.2rem, 7.6vw, 7rem);
+      font-weight: 400;
+      line-height: 0.92;
+      letter-spacing: -0.045em;
+      margin-bottom: 14px;
+    }
+
+    .day-subtitle {
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .day-subtitle span { opacity: 0.56; font-weight: 400; }
+
+    .day-desc {
+      font-size: 16px;
+      opacity: 0.8;
+      max-width: 34ch;
+      margin-bottom: 22px;
+    }
+
+    .day-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+
+    .day-chip {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+      opacity: 0.72;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .arch-stage {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      padding-top: 34px;
+    }
+
+    .arch-dial-svg {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 504px;
+      max-width: calc(100% + 56px);
+      height: auto;
+      pointer-events: none;
+    }
+
+    .arch-frame {
+      width: 390px;
+      max-width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 999px 999px 26px 26px;
+      overflow: hidden;
+      background: var(--travertine);
+    }
+
+    .arch-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 260ms ease;
+    }
+
+    .day-slots {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: flex-end;
+    }
+
+    .day-slot-btn {
+      width: 100%;
+      max-width: 286px;
+      background: transparent;
+      border: 1px dashed currentColor;
+      color: inherit;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: left;
+      cursor: pointer;
+      opacity: 0.58;
+      transition: opacity 200ms ease, background-color 200ms ease, border-style 200ms ease;
+    }
+    .day-slot-btn:hover { opacity: 0.88; }
+    .day-slot-btn.is-active {
+      opacity: 1;
+      border-style: solid;
+      background: rgba(255, 255, 255, 0.42);
+    }
+    .day-section.is-night .day-slot-btn.is-active {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .day-slot-thumb {
+      width: 54px;
+      height: 54px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: var(--travertine);
+    }
+    .day-slot-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* 4. STACK BUILDER (LIVE BUNDLE CALCULATOR — GROVE SECTION 3) */
+    .builder-section {
+      background: var(--alabaster);
+      padding: 120px 64px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 52px;
+    }
+
+    .section-head p {
+      max-width: 38ch;
+      color: var(--ink-body);
+      font-size: 16.5px;
+    }
+
+    .builder-layout {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .builder-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .b-card {
+      background: var(--travertine);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 1.5px solid transparent;
+      transition: border-color 200ms ease;
+    }
+    .b-card.is-selected { border-color: var(--spruce); }
+
+    .b-card-media {
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: #E4DDD2;
+    }
+    .b-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 420ms ease;
+    }
+    .b-card:hover .b-card-media img { transform: scale(1.03); }
+
+    .b-card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .b-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .b-card-top h3 { font-size: 20px; font-weight: 500; letter-spacing: -0.02em; }
+    .b-card-price { font-size: 15px; font-weight: 600; color: var(--spruce); }
+    .b-card-desc { font-size: 13.5px; color: var(--ink-body); line-height: 1.45; flex: 1; }
+
+    .b-toggle-btn {
+      width: 100%;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      background: var(--alabaster);
+      color: var(--spruce);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+    }
+    .b-card.is-selected .b-toggle-btn {
+      background: var(--spruce);
+      border-color: var(--spruce);
+      color: var(--alabaster);
+    }
+
+    .summary-panel {
+      background: var(--spruce);
+      color: var(--alabaster);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: sticky;
+      top: 90px;
+    }
+
+    .summary-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .discount-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(181, 199, 188, 0.18);
+      color: var(--spruce-soft);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .tier-bar {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(246, 243, 238, 0.14);
+      overflow: hidden;
+    }
+    .tier-fill {
+      height: 100%;
+      width: 66%;
+      background: var(--spruce-soft);
+      transition: width 260ms ease;
+    }
+
+    .summary-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-top: 1px solid var(--hairline-light);
+      border-bottom: 1px solid var(--hairline-light);
+      padding: 16px 0;
+      min-height: 112px;
+    }
+
+    .summary-items li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14.5px;
+    }
+
+    .summary-total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .summary-total-val {
+      font-size: 28px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    /* 5. THREE JARS CATALOG GRID (GROVE SECTION 4) */
+    .catalog-section {
+      background: var(--travertine);
+      padding: 120px 64px;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .catalog-card {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .catalog-frame {
+      position: relative;
+      aspect-ratio: 4 / 4.75;
+      overflow: hidden;
+      background: #E2DBD0;
+    }
+    .catalog-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 480ms ease;
+    }
+    .catalog-card:hover .catalog-frame img { transform: scale(1.03); }
+
+    .time-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(246, 243, 238, 0.92);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--spruce);
+    }
+    .time-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .catalog-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 0 2px;
+    }
+    .catalog-meta h3 { font-size: 22px; font-weight: 500; letter-spacing: -0.02em; }
+    .catalog-meta span { font-size: 16px; font-weight: 500; color: var(--spruce); }
+    .catalog-sub { font-size: 14px; color: var(--ink-body); padding: 0 2px; }
+
+    /* 6. INGREDIENT HOTSPOT MAP (GROVE SECTION 5) */
+    .ingredients-section {
+      background: var(--alabaster);
+      padding: 120px 64px;
+    }
+
+    .hotspot-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: var(--travertine);
+      contain: layout paint;
+    }
+
+    .hotspot-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hotspot-pin {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 3;
+    }
+
+    .hotspot-card {
+      background: rgba(246, 243, 238, 0.96);
+      padding: 10px 14px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(22, 37, 33, 0.12);
+      white-space: nowrap;
+    }
+    .hotspot-card strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--spruce);
+    }
+    .hotspot-card span {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .hotspot-stem {
+      width: 1px;
+      height: 36px;
+      background: rgba(22, 37, 33, 0.65);
+    }
+
+    .hotspot-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--spruce-soft);
+      border: 2px solid var(--spruce);
+    }
+
+    .hotspot-mobile-grid {
+      display: none;
+      margin-top: 16px;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* 7. HOW TO TAKE IT SPLIT (GROVE SECTION 6) */
+    .how-section {
+      background: var(--travertine);
+      padding: 120px 64px;
+    }
+
+    .split-2col {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .split-photo {
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: #DED6C9;
+    }
+    .split-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+    .step-list {
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .step-row {
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 20px;
+      padding: 24px 0;
+      border-top: 1px solid var(--hairline);
+    }
+    .step-row:last-child { border-bottom: 1px solid var(--hairline); }
+    .step-num { font-size: 14px; font-weight: 600; color: var(--ink-muted); padding-top: 3px; }
+    .step-row h3 { font-size: 19px; font-weight: 500; margin-bottom: 6px; letter-spacing: -0.015em; }
+    .step-row p { font-size: 15px; color: var(--ink-body); max-width: 44ch; }
+
+    /* 8. BY THE NUMBERS (GROVE SECTION 7 — SHARP 0px HAIRLINES ON MIST SURFACE) */
+    .numbers-section {
+      background: var(--mist);
+      padding: 104px 64px;
+    }
+
+    .numbers-grid {
+      margin-top: 56px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .num-col {
+      border-top: 1px solid var(--hairline);
+      padding-top: 24px;
+    }
+
+    .num-val {
+      font-size: clamp(3.6rem, 6.2vw, 6.4rem);
+      font-weight: 400;
+      line-height: 0.96;
+      letter-spacing: -0.05em;
+      color: var(--spruce);
+      margin-bottom: 14px;
+    }
+    .num-val small {
+      font-size: 0.46em;
+      font-weight: 400;
+      color: var(--spruce-mid);
+      margin-left: 3px;
+    }
+    .num-label { font-size: 14.5px; color: var(--ink-body); max-width: 24ch; }
+
+    /* 9. EVENING SPLIT BAND (DEEP MIDNIGHT SLATE — GROVE SECTION 8) */
+    .evening-section {
+      background: var(--night);
+      color: var(--alabaster);
+      padding: 120px 64px;
+    }
+    .evening-section .split-2col { grid-template-columns: 1.04fr 0.96fr; }
+    .evening-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 22px;
+    }
+    .evening-copy p {
+      color: rgba(246, 243, 238, 0.8);
+      font-size: 17px;
+      max-width: 40ch;
+    }
+
+    /* 10. SUBSCRIPTION BOX SPLIT (GROVE SECTION 9) */
+    .box-section {
+      background: var(--travertine);
+      padding: 120px 64px;
+    }
+
+    .box-photo {
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: #DED6C9;
+    }
+    .box-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+    .check-list {
+      list-style: none;
+      margin: 26px 0 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .check-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 16.5px;
+      color: var(--ink);
+    }
+    .check-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--mist);
+      color: var(--spruce);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* 11. FAQ ACCORDION (GROVE SECTION 10 — SHARP 0px ROWS + 36px CIRCULAR TOGGLE) */
+    .faq-section {
+      background: var(--alabaster);
+      padding: 120px 64px;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 0.36fr 0.64fr;
+      gap: 72px;
+      align-items: start;
+    }
+
+    .faq-sticky {
+      position: sticky;
+      top: 104px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    .faq-list { border-top: 1px solid var(--hairline); }
+
+    .faq-row {
+      border-bottom: 1px solid var(--hairline);
+      border-radius: 0;
+    }
+
+    .faq-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      text-align: left;
+      font-family: var(--font-sans);
+      font-size: 21px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--spruce);
+      cursor: pointer;
+    }
+
+    .faq-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--spruce);
+      color: var(--alabaster);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 220ms ease;
+    }
+    .faq-row.is-open .faq-circle { transform: rotate(45deg); }
+
+    .faq-body {
+      padding: 0 48px 24px 0;
+      font-size: 15.5px;
+      color: var(--ink-body);
+      max-width: 60ch;
+    }
+
+    /* 12. INLINE PDP BUY BAND (DEEP SPRUCE + ARCH PHOTO — GROVE SECTION 11) */
+    .pdp-section {
+      background: var(--spruce);
+      color: var(--alabaster);
+      padding: 120px 64px;
+    }
+
+    .pdp-arch {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      aspect-ratio: 4 / 5;
+      border-radius: 999px 999px 24px 24px;
+      overflow: hidden;
+      background: var(--travertine);
+    }
+    .pdp-arch img { width: 100%; height: 100%; object-fit: cover; }
+
+    .pdp-arch-tag {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(246, 243, 238, 0.94);
+      color: var(--spruce);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .pdp-controls {
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .pdp-variants {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .variant-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      height: 44px;
+      padding: 0 18px 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline-light);
+      background: transparent;
+      color: var(--alabaster);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+    }
+    .variant-chip.is-active {
+      background: var(--alabaster);
+      border-color: var(--alabaster);
+      color: var(--spruce);
+    }
+    .v-swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+    }
+
+    .delivery-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .delivery-opt {
+      width: 100%;
+      padding: 15px 18px;
+      border: 1px solid var(--hairline-light);
+      background: transparent;
+      color: var(--alabaster);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      cursor: pointer;
+      transition: border-color 180ms ease, background-color 180ms ease;
+    }
+    .delivery-opt.is-active {
+      border-color: var(--alabaster);
+      background: rgba(246, 243, 238, 0.08);
+    }
+
+    .radio-ring {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(246, 243, 238, 0.65);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 10px;
+      flex-shrink: 0;
+    }
+    .delivery-opt.is-active .radio-ring::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--alabaster);
+    }
+
+    /* 13. FOOTER (DEEP SPRUCE + OVERSIZED SERIF WORDMARK — GROVE SECTION 12) */
+    .site-footer {
+      background: var(--spruce);
+      color: var(--alabaster);
+      border-top: 1px solid var(--hairline-light);
+      padding: 88px 64px 28px;
+      overflow: hidden;
+    }
+
+    .footer-top {
+      max-width: 1320px;
+      margin: 0 auto 60px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.75fr 0.75fr 0.75fr;
+      gap: 48px;
+    }
+
+    .news-form {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+      max-width: 420px;
+    }
+
+    .news-pill-input {
+      flex: 1;
+      height: 50px;
+      padding: 0 20px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline-light);
+      background: rgba(246, 243, 238, 0.06);
+      color: var(--alabaster);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+    }
+    .news-pill-input::placeholder { color: rgba(246, 243, 238, 0.54); }
+
+    .news-pill-btn {
+      height: 50px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: none;
+      background: var(--alabaster);
+      color: var(--spruce);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .footer-col h4 {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--spruce-soft);
+      margin-bottom: 16px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer-col a {
+      color: rgba(246, 243, 238, 0.78);
+      text-decoration: none;
+      font-size: 14.5px;
+    }
+    .footer-col a:hover { color: #FFFFFF; }
+
+    .footer-wordmark {
+      max-width: 1320px;
+      margin: 0 auto;
+      font-family: var(--font-serif);
+      font-size: clamp(3.4rem, 13.8vw, 13.4rem);
+      line-height: 0.86;
+      letter-spacing: 0.04em;
+      text-align: center;
+      color: rgba(246, 243, 238, 0.16);
+      user-select: none;
+      padding: 12px 0 28px;
+    }
+
+    .footer-bottom {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding-top: 22px;
+      border-top: 1px solid var(--hairline-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: rgba(246, 243, 238, 0.62);
+    }
+
+    /* SLIDE-OVER BAG / CART DRAWER */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(22, 37, 33, 0.56);
+      backdrop-filter: blur(6px);
+      display: flex;
+      justify-content: flex-end;
+    }
+    .drawer-backdrop[hidden],
+    #bag-step-1[hidden],
+    #bag-step-2[hidden] { display: none !important; }
+
+    .bag-drawer {
+      width: min(440px, 100%);
+      height: 100%;
+      background: var(--alabaster);
+      color: var(--spruce);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: -20px 0 60px rgba(0, 0, 0, 0.25);
+    }
+
+    .bag-item-row {
+      display: grid;
+      grid-template-columns: 64px 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .bag-thumb { width: 64px; height: 64px; overflow: hidden; background: var(--travertine); }
+    .bag-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--hairline);
+      border-radius: 999px;
+      height: 32px;
+      overflow: hidden;
+    }
+    .qty-box button {
+      width: 30px;
+      height: 100%;
+      border: none;
+      background: transparent;
+      color: var(--spruce);
+      cursor: pointer;
+      font-size: 15px;
+    }
+    .qty-box span { min-width: 24px; text-align: center; font-size: 13px; font-weight: 600; }
+
+    .bag-close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--hairline);
+      background: transparent;
+      color: var(--spruce);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+    }
+    .bag-close-btn:hover { background: #DC2626; border-color: #DC2626; color: #FFFFFF; }
+
+    .chk-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    .chk-field label { font-size: 12px; font-weight: 600; color: var(--ink-body); }
+    .chk-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px;
+      line-height: 1.3;
+      border-radius: 12px;
+      border: 1px solid var(--hairline);
+      background: #FFFFFF;
+      color: var(--spruce);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+    .chk-input:focus {
+      outline: none;
+      border-color: var(--spruce-mid);
+      box-shadow: 0 0 0 3px rgba(40, 66, 57, 0.16);
+    }
+    .chk-input[aria-invalid="true"] { border-color: var(--danger); }
+    .chk-err { font-size: 11.5px; color: var(--danger); min-height: 1em; }
+
+    /* TOM SELECT THEME FOR NATURA LAB */
+    .ts-wrapper.chk-ts {
+      width: 100%;
+      position: relative;
+      border: none !important;
+      padding: 0 !important;
+      height: auto !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+    }
+    .ts-wrapper.chk-ts .ts-control {
+      min-height: 44px;
+      height: 44px;
+      padding: 0 34px 0 14px !important;
+      border-radius: 12px !important;
+      border: 1px solid var(--hairline) !important;
+      background: #FFFFFF !important;
+      box-shadow: none !important;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--spruce);
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap !important;
+      overflow: hidden;
+    }
+    .ts-wrapper.chk-ts .ts-control > .item {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    .ts-wrapper.chk-ts .ts-control > input {
+      min-width: 4px !important;
+      flex: 1 1 0%;
+      margin: 0 !important;
+      line-height: 1.3;
+    }
+    .ts-wrapper.chk-ts.has-items .ts-control > input {
+      flex: 0 1 4px;
+      width: 4px !important;
+    }
+    .ts-wrapper.chk-ts.focus .ts-control {
+      border-color: var(--spruce-mid) !important;
+      box-shadow: 0 0 0 3px rgba(40, 66, 57, 0.16) !important;
+    }
+    .ts-wrapper.chk-ts .ts-dropdown {
+      border-radius: 12px;
+      border: 1px solid var(--hairline);
+      box-shadow: 0 14px 32px rgba(22, 37, 33, 0.14);
+      margin-top: 4px;
+      overflow: hidden;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      z-index: 420;
+    }
+    .ts-wrapper.chk-ts .ts-dropdown-content {
+      max-height: 210px !important;
+      overflow-y: auto !important;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+    }
+    .ts-wrapper.chk-ts .ts-dropdown .option { padding: 10px 14px; color: var(--spruce); cursor: pointer; }
+    .ts-wrapper.chk-ts .ts-dropdown .option.active { background: var(--mist); color: var(--spruce); }
+    .ts-wrapper.chk-ts .ts-dropdown .create { padding: 10px 14px; color: var(--spruce-mid); cursor: pointer; }
+
+    /* TABLET & SPLIT-PANE RESPONSIVE */
+    @media (max-width: 1100px) {
+      .hero, .day-section, .builder-section, .catalog-section,
+      .ingredients-section, .how-section, .numbers-section,
+      .evening-section, .box-section, .faq-section, .pdp-section, .site-footer {
+        padding-left: 32px;
+        padding-right: 32px;
+      }
+      .day-grid { grid-template-columns: 1fr; text-align: center; gap: 36px; }
+      .day-copy { display: flex; flex-direction: column; align-items: center; }
+      .day-slots { align-items: center; flex-direction: row; justify-content: center; flex-wrap: wrap; }
+      .day-slot-btn { max-width: 210px; }
+      .builder-layout, .split-2col, .faq-grid, .footer-top { grid-template-columns: 1fr; gap: 40px; }
+      .evening-section .split-2col { grid-template-columns: 1fr; }
+      .summary-panel, .faq-sticky { position: static; }
+      .numbers-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 820px) {
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: inline-flex; }
+      .builder-cards, .catalog-grid { grid-template-columns: 1fr; }
+    }
+
+    /* TRUE MOBILE POLISH (390x844) */
+    @media (max-width: 640px) {
+      .header-bar { height: 56px; padding: 0 7px 0 18px; }
+      .brand-wordmark { font-size: 16.5px; letter-spacing: 0.11em; }
+      .bag-pill { height: 40px; padding: 0 5px 0 14px; font-size: 13px; }
+      .bag-count { width: 28px; height: 28px; font-size: 12px; }
+      .mobile-menu-btn { width: 40px; height: 40px; }
+
+      .hero {
+        height: auto;
+        min-height: 100svh;
+        max-height: none;
+        padding: 96px 20px 44px;
+        align-items: flex-end;
+      }
+      .hero-bg { object-position: 68% center; }
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(246, 243, 238, 0.18) 0%, rgba(246, 243, 238, 0.88) 58%, rgba(246, 243, 238, 0.96) 100%);
+        pointer-events: none;
+      }
+      .hero-content { gap: 16px; }
+      .hero-lead { font-size: 15.5px; }
+
+      .day-section, .builder-section, .catalog-section, .ingredients-section,
+      .how-section, .numbers-section, .evening-section, .box-section,
+      .faq-section, .pdp-section {
+        padding: 72px 20px;
+      }
+      .site-footer { padding: 64px 20px 24px; }
+
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        margin-bottom: 32px;
+      }
+
+      .arch-frame { width: 280px; }
+      .day-slots { flex-direction: column; width: 100%; }
+      .day-slot-btn { max-width: 100%; }
+
+      .hotspot-stage { aspect-ratio: 4 / 3; }
+      .hotspot-pin { display: none; }
+      .hotspot-mobile-grid { display: grid; }
+
+      .numbers-grid { grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 32px; }
+      .faq-btn { font-size: 17.5px; padding: 20px 0; }
+      .faq-body { padding: 0 0 20px; }
+
+      .news-form { flex-direction: column; }
+      .news-pill-input, .news-pill-btn { width: 100%; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 1. FLOATING PILL HEADER (GROVE EXACT) -->
+  <header class="site-header">
+    <div class="header-bar">
+      <a href="#" class="brand-link" aria-label="NaturaLab Inicio">
+        <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M14 3.5C19.2 8.2 21.5 13.1 21.5 17.2C21.5 21.3 18.1 24.5 14 24.5C9.9 24.5 6.5 21.3 6.5 17.2C6.5 13.1 8.8 8.2 14 3.5Z" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M14 9.5V24.2" stroke="currentColor" stroke-width="1.2"/>
+        </svg>
+        <span class="brand-wordmark">NATURALAB</span>
+      </a>
+
+      <nav aria-label="Navegación principal">
+        <ul class="nav-links">
+          <li><a href="#tienda">Tienda</a></li>
+          <li><a href="#tu-dia">Tu día</a></li>
+          <li><a href="#ingredientes">Ingredientes</a></li>
+          <li><a href="#ritual">Cómo tomarlo</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="bag-pill" id="open-bag-btn" aria-label="Abrir bolsa de compras">
+          <span>Bolsa</span>
+          <span class="bag-count" id="header-bag-count">0</span>
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Abrir menú" aria-expanded="false">
+          <i data-lucide="menu" width="20" height="20"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav-drawer sq-24" id="mobile-nav-drawer" hidden>
+    <ul class="mobile-nav-list">
+      <li><a href="#tienda" class="js-mob-link">Tienda</a></li>
+      <li><a href="#tu-dia" class="js-mob-link">Tu día</a></li>
+      <li><a href="#armar-kit" class="js-mob-link">Arma tu kit</a></li>
+      <li><a href="#ingredientes" class="js-mob-link">Ingredientes</a></li>
+      <li><a href="#faq" class="js-mob-link">Preguntas frecuentes</a></li>
+    </ul>
+  </div>
+
+  <main>
+    <!-- 2. FULL-BLEED 100VH HERO -->
+    <section class="hero">
+      <img class="hero-bg" src="../../assets/images/naturalab-hero-editorial.jpg" alt="Ritual matutino con extracto verde de NaturaLab y frasco de vidrio esmeralda sobre barra de roble" fetchpriority="high" decoding="async" />
+
+      <div class="hero-content">
+        <h1 class="h1-hero">Tu día, en tres dosis.</h1>
+        <p class="hero-lead">
+          Foco a las siete, Calma al mediodía y Sueño a las nueve. Adaptógenos estandarizados hechos para integrarse a tu rutina real.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="#armar-kit" class="btn-pill">
+            <span>Arma tu ritual</span>
+            <span class="btn-icon-circle" aria-hidden="true"><i data-lucide="arrow-right" width="17" height="17"></i></span>
+          </a>
+          <div class="hero-price-meta">
+            <strong>Desde $720 MXN</strong>
+            Ahorra hasta 20% en kit
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE CIRCADIAN RITUAL DIAL -->
+    <section id="tu-dia" class="day-section">
+      <div class="day-grid">
+        <div class="day-copy">
+          <div class="day-time" id="day-time">07:30</div>
+          <h2 class="day-subtitle" id="day-subtitle">Mañana <span>&middot; Foco</span></h2>
+          <p class="day-desc" id="day-desc">Claridad sostenida sin picos de cafeína para arrancar el día con mente serena.</p>
+          <div class="day-chips" id="day-chips">
+            <span class="day-chip">Melena de León</span>
+            <span class="day-chip">L-Teanina</span>
+            <span class="day-chip">Matcha ceremonial</span>
+          </div>
+          <button type="button" class="btn-pill" id="day-add-btn">
+            <span id="day-add-label">Añadir Foco &middot; $720</span>
+            <span class="btn-icon-circle" aria-hidden="true"><i data-lucide="plus" width="17" height="17"></i></span>
+          </button>
+        </div>
+
+        <div class="arch-stage">
+          <svg class="arch-dial-svg" viewBox="0 0 504 268" fill="none" aria-hidden="true">
+            <path d="M 36 248 A 216 216 0 0 1 468 248" stroke="currentColor" stroke-opacity="0.34" stroke-width="1.25" stroke-dasharray="3 6"/>
+            <text x="8" y="262" fill="currentColor" fill-opacity="0.72" font-size="11" font-family="Plus Jakarta Sans">AM</text>
+            <text x="476" y="262" fill="currentColor" fill-opacity="0.72" font-size="11" font-family="Plus Jakarta Sans">PM</text>
+            <circle id="dial-dot" cx="98" cy="96" r="7" fill="currentColor"/>
+          </svg>
+          <div class="arch-frame">
+            <img id="day-img" src="../../assets/images/naturalab-jar-emerald.jpg" alt="Frasco esmeralda Foco de NaturaLab" loading="lazy" decoding="async" />
+          </div>
+        </div>
+
+        <div class="day-slots" role="tablist" aria-label="Momentos del día">
+          <button type="button" class="day-slot-btn sq-16 is-active" data-day="foco" role="tab" aria-selected="true">
+            <div>
+              <strong style="display:block;font-size:17px;font-weight:500;">Foco</strong>
+              <span style="font-size:13px;opacity:0.72;">07:30 &middot; Mañana</span>
+            </div>
+            <div class="day-slot-thumb sq-14">
+              <img src="../../assets/images/naturalab-jar-emerald.jpg" alt="" loading="lazy" decoding="async" />
+            </div>
+          </button>
+
+          <button type="button" class="day-slot-btn sq-16" data-day="calma" role="tab" aria-selected="false">
+            <div>
+              <strong style="display:block;font-size:17px;font-weight:500;">Calma</strong>
+              <span style="font-size:13px;opacity:0.72;">14:00 &middot; Tarde</span>
+            </div>
+            <div class="day-slot-thumb sq-14">
+              <img src="../../assets/images/naturalab-jar-amber.jpg" alt="" loading="lazy" decoding="async" />
+            </div>
+          </button>
+
+          <button type="button" class="day-slot-btn sq-16" data-day="sueno" role="tab" aria-selected="false">
+            <div>
+              <strong style="display:block;font-size:17px;font-weight:500;">Sueño</strong>
+              <span style="font-size:13px;opacity:0.72;">21:30 &middot; Noche</span>
+            </div>
+            <div class="day-slot-thumb sq-14">
+              <img src="../../assets/images/naturalab-jar-night.jpg" alt="" loading="lazy" decoding="async" />
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LIVE STACK BUILDER + DARK SUMMARY PANEL -->
+    <section id="armar-kit" class="builder-section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="h2-display">Elige tus fórmulas.</h2>
+          <p>Combina dos frascos y obtén 10% de descuento automático. Con el sistema completo de tres ahorras 20%.</p>
+        </div>
+
+        <div class="builder-layout">
+          <div class="builder-cards" id="builder-cards">
+            <article class="b-card sq-24 is-selected" data-sku="foco">
+              <div class="b-card-media">
+                <img src="../../assets/images/naturalab-jar-emerald.jpg" alt="Fórmula Foco de NaturaLab" loading="lazy" decoding="async" />
+              </div>
+              <div class="b-card-body">
+                <div class="b-card-top">
+                  <h3>Foco</h3>
+                  <span class="b-card-price">$720</span>
+                </div>
+                <p class="b-card-desc">Melena de León 10:1 y L-Teanina para atención limpia durante la mañana.</p>
+                <button type="button" class="b-toggle-btn js-stack-toggle" data-sku="foco">En tu kit</button>
+              </div>
+            </article>
+
+            <article class="b-card sq-24 is-selected" data-sku="calma">
+              <div class="b-card-media">
+                <img src="../../assets/images/naturalab-jar-amber.jpg" alt="Fórmula Calma de NaturaLab" loading="lazy" decoding="async" />
+              </div>
+              <div class="b-card-body">
+                <div class="b-card-top">
+                  <h3>Calma</h3>
+                  <span class="b-card-price">$790</span>
+                </div>
+                <p class="b-card-desc">Ashwagandha KSM-66 y magnesio para regular el cortisol vespertino.</p>
+                <button type="button" class="b-toggle-btn js-stack-toggle" data-sku="calma">En tu kit</button>
+              </div>
+            </article>
+
+            <article class="b-card sq-24" data-sku="sueno">
+              <div class="b-card-media">
+                <img src="../../assets/images/naturalab-jar-night.jpg" alt="Fórmula Sueño de NaturaLab" loading="lazy" decoding="async" />
+              </div>
+              <div class="b-card-body">
+                <div class="b-card-top">
+                  <h3>Sueño</h3>
+                  <span class="b-card-price">$760</span>
+                </div>
+                <p class="b-card-desc">Reishi dual, glicinato y azafrán puro para descanso profundo sin somnolencia.</p>
+                <button type="button" class="b-toggle-btn js-stack-toggle" data-sku="sueno">Añadir al kit</button>
+              </div>
+            </article>
+          </div>
+
+          <aside class="summary-panel sq-28" aria-label="Resumen de tu kit">
+            <div class="summary-head">
+              <h3 style="font-size:22px;font-weight:500;">Tu ritual diario</h3>
+              <span class="discount-pill" id="stack-discount-pill">Kit &minus;10%</span>
+            </div>
+
+            <div>
+              <p id="stack-tier-hint" style="font-size:13.5px;color:rgba(246,243,238,0.74);margin-bottom:10px;">
+                Agrega 1 fórmula más para desbloquear 20% de descuento.
+              </p>
+              <div class="tier-bar"><div class="tier-fill" id="stack-tier-fill"></div></div>
+            </div>
+
+            <ul class="summary-items" id="stack-summary-list"></ul>
+
+            <div class="summary-total-row">
+              <span style="font-size:14px;color:rgba(246,243,238,0.7);">Total estimado</span>
+              <div style="text-align:right;">
+                <span id="stack-strike" style="font-size:13.5px;text-decoration:line-through;opacity:0.5;margin-right:8px;"></span>
+                <span class="summary-total-val" id="stack-total">$1,359</span>
+              </div>
+            </div>
+
+            <button type="button" class="btn-pill btn-pill--cream" id="add-stack-btn" style="width:100%;">
+              <span>Añadir kit a la bolsa</span>
+              <span class="btn-icon-circle" aria-hidden="true"><i data-lucide="shopping-bag" width="16" height="16"></i></span>
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. THREE JARS CATALOG GRID -->
+    <section class="catalog-section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="h2-display">Tres frascos. Un ritmo simple.</h2>
+          <a href="#tienda" class="btn-pill btn-pill--outline">
+            <span>Ver tienda</span>
+            <span class="btn-icon-circle" aria-hidden="true"><i data-lucide="arrow-down" width="16" height="16"></i></span>
+          </a>
+        </div>
+
+        <div class="catalog-grid">
+          <a href="#tienda" class="catalog-card js-pick-pdp" data-sku="foco">
+            <div class="catalog-frame sq-24">
+              <span class="time-badge"><span class="time-dot" style="background:#2D5944;"></span>Mañana</span>
+              <img src="../../assets/images/naturalab-jar-emerald.jpg" alt="Foco · Extracto matutino" loading="lazy" decoding="async" />
+            </div>
+            <div class="catalog-meta">
+              <h3>Foco</h3>
+              <span>$720 MXN</span>
+            </div>
+            <p class="catalog-sub">Claridad mental sostenida para la primera mitad del día.</p>
+          </a>
+
+          <a href="#tienda" class="catalog-card js-pick-pdp" data-sku="calma">
+            <div class="catalog-frame sq-24">
+              <span class="time-badge"><span class="time-dot" style="background:#B6623F;"></span>Tarde</span>
+              <img src="../../assets/images/naturalab-jar-amber.jpg" alt="Calma · Adaptógeno vespertino" loading="lazy" decoding="async" />
+            </div>
+            <div class="catalog-meta">
+              <h3>Calma</h3>
+              <span>$790 MXN</span>
+            </div>
+            <p class="catalog-sub">Respuesta equilibrada al estrés sin perder energía.</p>
+          </a>
+
+          <a href="#tienda" class="catalog-card js-pick-pdp" data-sku="sueno">
+            <div class="catalog-frame sq-24">
+              <span class="time-badge"><span class="time-dot" style="background:#2C3B66;"></span>Noche</span>
+              <img src="../../assets/images/naturalab-jar-night.jpg" alt="Sueño · Recuperación nocturna" loading="lazy" decoding="async" />
+            </div>
+            <div class="catalog-meta">
+              <h3>Sueño</h3>
+              <span>$760 MXN</span>
+            </div>
+            <p class="catalog-sub">Transición tranquila hacia un descanso reparador.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. INGREDIENT HOTSPOT MAP (PINNED TO ACTUAL BOTANICALS IN PHOTO) -->
+    <section id="ingredientes" class="ingredients-section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="h2-display">Qué hay en cada frasco.</h2>
+          <p>Extractos completos con concentración clínica verificada por lote. Sin rellenos, saborizantes artificiales ni azúcares.</p>
+        </div>
+
+        <div class="hotspot-stage sq-24">
+          <img src="../../assets/images/naturalab-botanical-raw.jpg" alt="Raíces de Ashwagandha, hongo Melena de León, Reishi y hebras de azafrán puro sobre travertino" loading="lazy" decoding="async" />
+
+          <div class="hotspot-pin" style="left:33%;top:36%;">
+            <div class="hotspot-card sq-14">
+              <strong>Ashwagandha KSM-66</strong>
+              <span>600 mg &middot; 5% witanólidos</span>
+            </div>
+            <div class="hotspot-stem"></div>
+            <div class="hotspot-dot"></div>
+          </div>
+
+          <div class="hotspot-pin" style="left:48%;top:54%;">
+            <div class="hotspot-card sq-14">
+              <strong>Melena de León</strong>
+              <span>1,000 mg &middot; cuerpo fructífero</span>
+            </div>
+            <div class="hotspot-stem"></div>
+            <div class="hotspot-dot"></div>
+          </div>
+
+          <div class="hotspot-pin" style="left:65%;top:32%;">
+            <div class="hotspot-card sq-14">
+              <strong>Reishi Dual</strong>
+              <span>500 mg &middot; 30% betaglucanos</span>
+            </div>
+            <div class="hotspot-stem"></div>
+            <div class="hotspot-dot"></div>
+          </div>
+
+          <div class="hotspot-pin" style="left:65%;top:64%;">
+            <div class="hotspot-card sq-14">
+              <strong>Azafrán Puro</strong>
+              <span>30 mg &middot; estigmas titulados</span>
+            </div>
+            <div class="hotspot-stem"></div>
+            <div class="hotspot-dot"></div>
+          </div>
+        </div>
+
+        <div class="hotspot-mobile-grid">
+          <div class="hotspot-card sq-14" style="border:1px solid var(--hairline);">
+            <strong>Ashwagandha KSM-66</strong>
+            <span>600 mg &middot; 5% witanólidos</span>
+          </div>
+          <div class="hotspot-card sq-14" style="border:1px solid var(--hairline);">
+            <strong>Melena de León</strong>
+            <span>1,000 mg &middot; extracto 10:1</span>
+          </div>
+          <div class="hotspot-card sq-14" style="border:1px solid var(--hairline);">
+            <strong>Reishi Dual</strong>
+            <span>500 mg &middot; betaglucanos</span>
+          </div>
+          <div class="hotspot-card sq-14" style="border:1px solid var(--hairline);">
+            <strong>Azafrán Puro</strong>
+            <span>30 mg &middot; estigmas puros</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. HOW TO TAKE IT (2-COL SPLIT) -->
+    <section id="ritual" class="how-section">
+      <div class="container split-2col">
+        <div class="split-photo sq-24">
+          <img src="../../assets/images/naturalab-scoop-ritual.jpg" alt="Cuchara dosificadora de acero sirviendo extracto adaptógeno en vaso de agua" loading="lazy" decoding="async" />
+        </div>
+
+        <div>
+          <h2 class="h2-display">Una medida. Mezcla. Toma.</h2>
+          <div class="step-list">
+            <div class="step-row">
+              <span class="step-num">01</span>
+              <div>
+                <h3>Sirve una medida exacta</h3>
+                <p>Cada frasco incluye cuchara dosificadora calibrada en acero para 30 tomas completas.</p>
+              </div>
+            </div>
+            <div class="step-row">
+              <span class="step-num">02</span>
+              <div>
+                <h3>Disuelve en agua o infusión</h3>
+                <p>Polvo micronizado de disolución limpia en agua fría, leche vegetal o infusión tibia.</p>
+              </div>
+            </div>
+            <div class="step-row">
+              <span class="step-num">03</span>
+              <div>
+                <h3>Sostén el ritmo 30 días</h3>
+                <p>Los adaptógenos actúan de forma acumulativa; la consistencia diaria marca la diferencia.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. BY THE NUMBERS (MIST SAGE BAND + 0px SHARP RULES) -->
+    <section class="numbers-section">
+      <div class="container">
+        <h2 class="h2-display">Dosis precisa,<br/>rutina sin esfuerzo.</h2>
+
+        <div class="numbers-grid">
+          <div class="num-col">
+            <div class="num-val">30</div>
+            <p class="num-label">dosis estandarizadas en cada frasco de vidrio UV</p>
+          </div>
+          <div class="num-col">
+            <div class="num-val">3</div>
+            <p class="num-label">fórmulas diseñadas para cada bloque del día</p>
+          </div>
+          <div class="num-col">
+            <div class="num-val">20<small>%</small></div>
+            <p class="num-label">de ahorro al combinar el sistema completo</p>
+          </div>
+          <div class="num-col">
+            <div class="num-val">2<small>min</small></div>
+            <p class="num-label">para preparar tu toma de mañana o noche</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. EVENING SPLIT BAND (MIDNIGHT SLATE) -->
+    <section class="evening-section">
+      <div class="container split-2col">
+        <div class="evening-copy">
+          <h2 class="h2-display h2-display--light">Cierra el día sin ruido.</h2>
+          <p>
+            Nuestra fórmula nocturna combina Reishi de extracción dual, glicinato de magnesio y azafrán puro para bajar revoluciones de manera natural y despertar despejado.
+          </p>
+          <a href="#tienda" class="btn-pill btn-pill--cream js-pick-pdp" data-sku="sueno">
+            <span>Explorar Sueño</span>
+            <span class="btn-icon-circle" aria-hidden="true"><i data-lucide="arrow-right" width="17" height="17"></i></span>
+          </a>
+        </div>
+
+        <div class="split-photo sq-24">
+          <img src="../../assets/images/naturalab-evening-calm.jpg" alt="Infusión nocturna tibia en taza de gres artesanal al atardecer" loading="lazy" decoding="async" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. SUBSCRIPTION BOX SPLIT -->
+    <section class="box-section">
+      <div class="container split-2col">
+        <div class="box-photo sq-24">
+          <img src="../../assets/images/naturalab-hero-lineup.jpg" alt="Colección de frascos de vidrio esmeralda NaturaLab sobre piedra travertino" loading="lazy" decoding="async" />
+        </div>
+
+        <div>
+          <h2 class="h2-display">Recibe tu reposición cada 30 días.</h2>
+          <ul class="check-list">
+            <li><span class="check-dot" aria-hidden="true"><i data-lucide="check" width="14" height="14"></i></span>10% de ahorro permanente en cada envío mensual</li>
+            <li><span class="check-dot" aria-hidden="true"><i data-lucide="check" width="14" height="14"></i></span>Envío sin costo a todo México desde el primer pedido</li>
+            <li><span class="check-dot" aria-hidden="true"><i data-lucide="check" width="14" height="14"></i></span>Pausa, cambia de fórmula o cancela en un clic</li>
+          </ul>
+          <a href="#tienda" class="btn-pill">
+            <span>Activar suscripción</span>
+            <span class="btn-icon-circle" aria-hidden="true"><i data-lucide="arrow-right" width="17" height="17"></i></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. FAQ ACCORDION (SHARP 0px ROWS + 36px CIRCULAR TOGGLE) -->
+    <section id="faq" class="faq-section">
+      <div class="container faq-grid">
+        <div class="faq-sticky">
+          <h2 class="h2-display">Preguntas frecuentes.</h2>
+          <p style="color:var(--ink-body);max-width:30ch;">Todo lo esencial sobre dosificación, pureza de extractos y envíos.</p>
+        </div>
+
+        <div class="faq-list" id="faq-list">
+          <div class="faq-row is-open">
+            <button type="button" class="faq-btn" aria-expanded="true">
+              <span>¿Puedo combinar las tres fórmulas el mismo día?</span>
+              <span class="faq-circle" aria-hidden="true"><i data-lucide="plus" width="18" height="18"></i></span>
+            </button>
+            <div class="faq-body">
+              Sí. Fueron formuladas como un sistema circadiano complementario sin traslape de dosis: Foco por la mañana, Calma en la tarde y Sueño antes de descansar.
+            </div>
+          </div>
+
+          <div class="faq-row">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>¿En cuánto tiempo notaré resultados?</span>
+              <span class="faq-circle" aria-hidden="true"><i data-lucide="plus" width="18" height="18"></i></span>
+            </button>
+            <div class="faq-body" hidden>
+              La L-Teanina y el glicinato de magnesio ofrecen efecto desde los primeros días; los adaptógenos estandarizados como Ashwagandha KSM-66 y Melena de León consolidan su beneficio entre la segunda y cuarta semana.
+            </div>
+          </div>
+
+          <div class="faq-row">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>¿Cómo funcionan los descuentos por kit?</span>
+              <span class="faq-circle" aria-hidden="true"><i data-lucide="plus" width="18" height="18"></i></span>
+            </button>
+            <div class="faq-body" hidden>
+              Al elegir dos fórmulas en el armador de kit se aplica 10% automático; al seleccionar las tres el descuento sube a 20% directo sobre el total.
+            </div>
+          </div>
+
+          <div class="faq-row">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>¿Puedo pausar o cancelar mi suscripción?</span>
+              <span class="faq-circle" aria-hidden="true"><i data-lucide="plus" width="18" height="18"></i></span>
+            </button>
+            <div class="faq-body" hidden>
+              En cualquier momento desde el enlace de tu correo de confirmación, sin plazos forzosos ni penalizaciones.
+            </div>
+          </div>
+
+          <div class="faq-row">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>¿Qué sabor tienen los extractos?</span>
+              <span class="faq-circle" aria-hidden="true"><i data-lucide="plus" width="18" height="18"></i></span>
+            </button>
+            <div class="faq-body" hidden>
+              Notas herbales suaves y limpias —sin stevia residual ni saborizantes artificiales— pensadas para mezclarse con agua, té o leche vegetal tibia.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. INLINE PDP BUY BAND (DEEP SPRUCE + ARCH PHOTO) -->
+    <section id="tienda" class="pdp-section">
+      <div class="container split-2col">
+        <div class="pdp-arch">
+          <img id="pdp-img" src="../../assets/images/naturalab-jar-emerald.jpg" alt="Frasco Foco NaturaLab" loading="lazy" decoding="async" />
+          <span class="pdp-arch-tag" id="pdp-badge">Mañana &middot; Foco</span>
+        </div>
+
+        <div class="pdp-controls">
+          <h2 class="h2-display h2-display--light" id="pdp-title">Foco</h2>
+          <p id="pdp-desc" style="color:rgba(246,243,238,0.78);font-size:16.5px;">
+            Melena de León 10:1, L-Teanina y matcha ceremonial para claridad mental sostenida.
+          </p>
+
+          <div class="pdp-variants" role="radiogroup" aria-label="Elegir fórmula">
+            <button type="button" class="variant-chip is-active" data-pdp="foco">
+              <span class="v-swatch" style="background:#2D5944;"></span>Foco
+            </button>
+            <button type="button" class="variant-chip" data-pdp="calma">
+              <span class="v-swatch" style="background:#B6623F;"></span>Calma
+            </button>
+            <button type="button" class="variant-chip" data-pdp="sueno">
+              <span class="v-swatch" style="background:#2C3B66;"></span>Sueño
+            </button>
+          </div>
+
+          <div class="delivery-group" role="radiogroup" aria-label="Frecuencia de entrega">
+            <button type="button" class="delivery-opt sq-16 is-active" data-plan="sub">
+              <span style="display:inline-flex;align-items:center;"><span class="radio-ring"></span>Suscripción mensual &middot; ahorra 10%</span>
+              <strong id="pdp-price-sub">$648 MXN</strong>
+            </button>
+            <button type="button" class="delivery-opt sq-16" data-plan="once">
+              <span style="display:inline-flex;align-items:center;"><span class="radio-ring"></span>Compra única</span>
+              <strong id="pdp-price-once">$720 MXN</strong>
+            </button>
+          </div>
+
+          <button type="button" class="btn-pill btn-pill--cream" id="pdp-add-btn" style="width:100%;">
+            <span id="pdp-add-label">Añadir a la bolsa &middot; $648 MXN</span>
+            <span class="btn-icon-circle" aria-hidden="true"><i data-lucide="arrow-right" width="17" height="17"></i></span>
+          </button>
+
+          <p style="font-size:13px;color:rgba(246,243,238,0.62);">
+            30 dosis por frasco &middot; Envío gratis en México &middot; Garantía de 30 días.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 13. DEEP SPRUCE FOOTER + MONUMENTAL WORDMARK -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div>
+        <h3 style="font-size:22px;font-weight:500;margin-bottom:8px;">Notas botánicas cada mes.</h3>
+        <p style="color:rgba(246,243,238,0.7);font-size:14.5px;max-width:36ch;">
+          Guías prácticas sobre descanso, ritmo circadiano y nuevos lotes estandarizados.
+        </p>
+        <form class="news-form" id="nl-news-form" novalidate>
+          <label for="nl-email" style="position:absolute;width:1px;height:1px;overflow:hidden;">Correo electrónico</label>
+          <input id="nl-email" class="news-pill-input" type="email" placeholder="tu@correo.mx" required />
+          <button type="submit" class="news-pill-btn">Suscribirme</button>
+        </form>
+        <p id="nl-news-msg" style="font-size:13px;color:var(--spruce-soft);margin-top:10px;min-height:1.2em;" aria-live="polite"></p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Tienda</h4>
+        <ul>
+          <li><a href="#tienda" class="js-pick-pdp" data-sku="foco">Foco</a></li>
+          <li><a href="#tienda" class="js-pick-pdp" data-sku="calma">Calma</a></li>
+          <li><a href="#tienda" class="js-pick-pdp" data-sku="sueno">Sueño</a></li>
+          <li><a href="#armar-kit">Armar kit</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Botica</h4>
+        <ul>
+          <li><a href="#tu-dia">Tu día</a></li>
+          <li><a href="#ingredientes">Ingredientes</a></li>
+          <li><a href="#ritual">Cómo tomarlo</a></li>
+          <li><a href="#faq">Preguntas</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="mailto:hola@naturalab.mx">hola@naturalab.mx</a></li>
+          <li><span>Colima 218, Roma Norte</span></li>
+          <li><span>Ciudad de México</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-wordmark" aria-hidden="true">NATURALAB</div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 NaturaLab Botica Clínica &middot; Todos los derechos reservados</span>
+      <span>Envíos a todo México &middot; Pagos cifrados</span>
+    </div>
+  </footer>
+
+  <!-- SLIDE-OVER BAG & 2-STEP CHECKOUT DRAWER -->
+  <div class="drawer-backdrop" id="bag-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="bag-title">
+    <div class="bag-drawer" data-lenis-prevent>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--hairline);">
+        <h3 id="bag-title" style="font-size:22px;font-weight:500;">Tu bolsa</h3>
+        <button type="button" id="close-bag-btn" class="bag-close-btn" aria-label="Cerrar bolsa">
+          <i data-lucide="x" width="16" height="16"></i>
+        </button>
+      </div>
+
+      <div id="bag-step-1" style="flex:1;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;">
+        <div id="bag-items" style="flex:1;overflow-y:auto;padding:8px 0;"></div>
+
+        <div style="border-top:1px solid var(--hairline);padding-top:18px;display:flex;flex-direction:column;gap:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;">
+            <span style="font-size:14.5px;color:var(--ink-body);">Subtotal (Envío gratis)</span>
+            <strong id="bag-subtotal" style="font-size:22px;font-weight:600;">$0 MXN</strong>
+          </div>
+          <button type="button" class="btn-pill" id="checkout-btn" style="width:100%;">
+            <span>Continuar al envío</span>
+            <span class="btn-icon-circle" aria-hidden="true"><i data-lucide="arrow-right" width="16" height="16"></i></span>
+          </button>
+          <p id="checkout-msg" style="font-size:13px;color:var(--spruce-mid);min-height:1.2em;" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <form id="bag-step-2" hidden novalidate style="flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:16px 4px 4px;overflow-y:auto;">
+        <div>
+          <button type="button" id="bag-back-btn" style="background:none;border:none;color:var(--ink-muted);font-size:13px;cursor:pointer;margin-bottom:14px;">&larr; Volver a la bolsa</button>
+          <div class="chk-field">
+            <label for="chk-name">Nombre completo *</label>
+            <input id="chk-name" class="chk-input" type="text" placeholder="Sofía Navarro" autocomplete="name" required />
+            <span class="chk-err" id="err-chk-name"></span>
+          </div>
+          <div class="chk-field">
+            <label for="chk-email">Correo electrónico *</label>
+            <input id="chk-email" class="chk-input" type="email" placeholder="sofia@correo.mx" autocomplete="email" required />
+            <span class="chk-err" id="err-chk-email"></span>
+          </div>
+          <div class="chk-field">
+            <label for="chk-addr">Calle, número y colonia *</label>
+            <input id="chk-addr" class="chk-input" type="text" placeholder="Colima 218, Roma Norte" autocomplete="street-address" required />
+            <span class="chk-err" id="err-chk-addr"></span>
+          </div>
+          <div style="display:grid;grid-template-columns:130px 1fr;gap:10px;">
+            <div class="chk-field">
+              <label for="chk-cp">Código Postal *</label>
+              <input id="chk-cp" class="chk-input" type="text" inputmode="numeric" pattern="[0-9]{5}" placeholder="06700" maxlength="5" autocomplete="postal-code" required />
+              <span class="chk-err" id="err-chk-cp"></span>
+            </div>
+            <div class="chk-field">
+              <label for="chk-city">Ciudad *</label>
+              <select id="chk-city" class="chk-ts" placeholder="Escribe tu ciudad..." required>
+                <option value="">Escribe tu ciudad...</option>
+              </select>
+              <span class="chk-err" id="err-chk-city"></span>
+            </div>
+          </div>
+        </div>
+
+        <div style="border-top:1px solid var(--hairline);padding-top:16px;display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;">
+            <span style="font-size:14px;color:var(--ink-body);">Total a pagar</span>
+            <strong id="bag-total-step2" style="font-size:20px;font-weight:600;">$0 MXN</strong>
+          </div>
+          <button type="submit" class="btn-pill" style="width:100%;">
+            <span>Confirmar pedido</span>
+            <span class="btn-icon-circle" aria-hidden="true"><i data-lucide="check" width="16" height="16"></i></span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- EXTERNAL CDN LIBRARIES: GSAP + ScrollTrigger, Lenis, Lucide -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (window.lucide) window.lucide.createIcons();
+
+      /* LAME SUPERELLIPSE (n=4) FALLBACK FOR BROWSERS WITHOUT NATIVE SQUIRCLE */
+      if (!(window.CSS && CSS.supports && CSS.supports("corner-shape", "squircle")) && typeof ResizeObserver !== "undefined") {
+        var sqPath = function (w, h, rad) {
+          var r = Math.min(rad, w / 2, h / 2);
+          if (r <= 1 || w <= 2 || h <= 2) return "";
+          var st = 10, pts = ["M " + r.toFixed(1) + " 0 L " + (w - r).toFixed(1) + " 0"], i, th, s, c;
+          for (i = 1; i <= st; i++) { th = (i / st) * (Math.PI / 2); s = Math.pow(Math.sin(th), 0.5); c = Math.pow(Math.cos(th), 0.5); pts.push("L " + (w - r + r * s).toFixed(2) + " " + (r - r * c).toFixed(2)); }
+          pts.push("L " + w.toFixed(1) + " " + (h - r).toFixed(1));
+          for (i = 1; i <= st; i++) { th = (i / st) * (Math.PI / 2); s = Math.pow(Math.sin(th), 0.5); c = Math.pow(Math.cos(th), 0.5); pts.push("L " + (w - r + r * c).toFixed(2) + " " + (h - r + r * s).toFixed(2)); }
+          pts.push("L " + r.toFixed(1) + " " + h.toFixed(1));
+          for (i = 1; i <= st; i++) { th = (i / st) * (Math.PI / 2); s = Math.pow(Math.sin(th), 0.5); c = Math.pow(Math.cos(th), 0.5); pts.push("L " + (r - r * s).toFixed(2) + " " + (h - r + r * c).toFixed(2)); }
+          pts.push("L 0 " + r.toFixed(1));
+          for (i = 1; i <= st; i++) { th = (i / st) * (Math.PI / 2); s = Math.pow(Math.sin(th), 0.5); c = Math.pow(Math.cos(th), 0.5); pts.push("L " + (r - r * c).toFixed(2) + " " + (r - r * s).toFixed(2)); }
+          pts.push("Z");
+          return "path('" + pts.join(" ") + "')";
+        };
+        var ro = new ResizeObserver(function (entries) {
+          entries.forEach(function (e) {
+            var rad = e.target.classList.contains("sq-28") ? 28 : e.target.classList.contains("sq-24") ? 24 : 16;
+            var p = sqPath(e.target.offsetWidth, e.target.offsetHeight, rad);
+            if (p) { e.target.style.clipPath = p; e.target.style.borderRadius = "0px"; }
+          });
+        });
+        document.querySelectorAll(".sq-24, .sq-28, .sq-16, .sq-14").forEach(function (el) { ro.observe(el); });
+      }
+
+      /* LENIS SMOOTH SCROLL */
+      var lenis = null;
+      if (!reducedMotion && window.Lenis) {
+        lenis = new window.Lenis({ duration: 1.05, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); } });
+        if (window.ScrollTrigger) lenis.on("scroll", window.ScrollTrigger.update);
+        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+        requestAnimationFrame(raf);
+      }
+
+      function lockScroll(locked) {
+        document.body.style.overflow = locked ? "hidden" : "";
+        if (lenis) { if (locked) lenis.stop(); else lenis.start(); }
+      }
+
+      /* SUBTLE GSAP SCROLL REVEALS */
+      if (!reducedMotion && window.gsap && window.ScrollTrigger) {
+        window.gsap.registerPlugin(window.ScrollTrigger);
+        document.querySelectorAll(".catalog-card, .num-col, .step-row").forEach(function (el) {
+          window.gsap.from(el, {
+            y: 20,
+            opacity: 0,
+            duration: 0.65,
+            ease: "power2.out",
+            scrollTrigger: { trigger: el, start: "top 88%", once: true }
+          });
+        });
+      }
+
+      /* CATALOG DATA */
+      var SKUS = {
+        foco: {
+          id: "foco",
+          name: "Foco",
+          price: 720,
+          time: "07:30",
+          moment: "Mañana",
+          badge: "Mañana · Foco",
+          dayClass: "",
+          dot: { cx: 98, cy: 96 },
+          img: "../../assets/images/naturalab-jar-emerald.jpg",
+          desc: "Claridad sostenida sin picos de cafeína para arrancar el día con mente serena.",
+          pdpDesc: "Melena de León 10:1, L-Teanina y matcha ceremonial para claridad mental sostenida.",
+          chips: ["Melena de León", "L-Teanina", "Matcha ceremonial"]
+        },
+        calma: {
+          id: "calma",
+          name: "Calma",
+          price: 790,
+          time: "14:00",
+          moment: "Tarde",
+          badge: "Tarde · Calma",
+          dayClass: "is-sand",
+          dot: { cx: 252, cy: 32 },
+          img: "../../assets/images/naturalab-jar-amber.jpg",
+          desc: "Respuesta serena al estrés de media tarde con Ashwagandha KSM-66 y magnesio.",
+          pdpDesc: "Ashwagandha KSM-66 estandarizada al 5%, Rhodiola y magnesio quelado.",
+          chips: ["Ashwagandha KSM-66", "Rhodiola", "Magnesio"]
+        },
+        sueno: {
+          id: "sueno",
+          name: "Sueño",
+          price: 760,
+          time: "21:30",
+          moment: "Noche",
+          badge: "Noche · Sueño",
+          dayClass: "is-night",
+          dot: { cx: 406, cy: 96 },
+          img: "../../assets/images/naturalab-jar-night.jpg",
+          desc: "Descanso profundo y arquitectura de sueño limpia sin sensación pesada al despertar.",
+          pdpDesc: "Reishi de extracción dual, glicinato de magnesio y azafrán puro titulado.",
+          chips: ["Reishi Dual", "Glicinato", "Azafrán puro"]
+        }
+      };
+
+      var fmt = function (n) { return "$" + Math.round(n).toLocaleString("es-MX"); };
+
+      /* BAG STATE */
+      var bag = [];
+      var bagBackdrop = document.getElementById("bag-backdrop");
+      var bagCountEl = document.getElementById("header-bag-count");
+      var bagItemsEl = document.getElementById("bag-items");
+      var bagSubEl = document.getElementById("bag-subtotal");
+      var checkoutMsg = document.getElementById("checkout-msg");
+
+      function renderBag() {
+        var totalQty = 0;
+        var subtotal = 0;
+        bag.forEach(function (item) { totalQty += item.qty; subtotal += item.unitPrice * item.qty; });
+        bagCountEl.textContent = String(totalQty);
+        bagSubEl.textContent = fmt(subtotal) + " MXN";
+
+        if (!bag.length) {
+          bagItemsEl.innerHTML = '<p style="padding:36px 0;color:var(--ink-muted);font-size:15px;">Tu bolsa está vacía. Elige una fórmula o arma tu kit diario.</p>';
+          return;
+        }
+
+        bagItemsEl.innerHTML = bag.map(function (item, idx) {
+          return '<div class="bag-item-row">' +
+            '<div class="bag-thumb sq-14"><img src="' + item.img + '" alt="' + item.name + '" /></div>' +
+            '<div><strong style="display:block;font-size:15.5px;font-weight:500;">' + item.name + '</strong>' +
+            '<span style="font-size:12.5px;color:var(--ink-muted);">' + item.planLabel + ' &middot; ' + fmt(item.unitPrice) + '</span></div>' +
+            '<div class="qty-box"><button type="button" data-bag-dec="' + idx + '" aria-label="Quitar">&minus;</button>' +
+            '<span>' + item.qty + '</span>' +
+            '<button type="button" data-bag-inc="' + idx + '" aria-label="Sumar">+</button></div></div>';
+        }).join("");
+
+        bagItemsEl.querySelectorAll("[data-bag-dec]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var i = parseInt(b.getAttribute("data-bag-dec"), 10);
+            var removedKey = bag[i] ? bag[i].key : null;
+            bag[i].qty -= 1;
+            if (bag[i].qty <= 0) {
+              bag.splice(i, 1);
+              if (removedKey && !bag.some(function (x) { return x.key === removedKey; }) && typeof selectedStack !== "undefined") {
+                selectedStack[removedKey] = false;
+                if (typeof renderStack === "function") renderStack();
+              }
+            }
+            renderBag();
+          });
+        });
+        bagItemsEl.querySelectorAll("[data-bag-inc]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var i = parseInt(b.getAttribute("data-bag-inc"), 10);
+            bag[i].qty += 1;
+            renderBag();
+          });
+        });
+      }
+
+      function addToBag(skuKey, planLabel, unitPrice) {
+        var s = SKUS[skuKey];
+        if (!s) return;
+        var existing = bag.find(function (x) { return x.key === skuKey && x.planLabel === planLabel; });
+        if (existing) existing.qty += 1;
+        else bag.push({ key: skuKey, name: s.name, img: s.img, planLabel: planLabel, unitPrice: unitPrice, qty: 1 });
+        if (typeof selectedStack !== "undefined") {
+          selectedStack[skuKey] = true;
+          if (typeof renderStack === "function") renderStack();
+        }
+        checkoutMsg.textContent = "";
+        renderBag();
+        showBagStep(1);
+        bagBackdrop.hidden = false;
+        lockScroll(true);
+      }
+
+      var bagStep1 = document.getElementById("bag-step-1");
+      var bagStep2 = document.getElementById("bag-step-2");
+      var bagTitleEl = document.getElementById("bag-title");
+      var bagTotal2 = document.getElementById("bag-total-step2");
+      var citySelectTS = null;
+
+      var MX_CITIES = [
+        "Acapulco, Guerrero", "Aguascalientes, Aguascalientes", "Apizaco, Tlaxcala", "Apodaca, Nuevo León",
+        "Atizapán de Zaragoza, Estado de México", "Atlixco, Puebla", "Boca del Río, Veracruz", "Cabo San Lucas, Baja California Sur",
+        "Campeche, Campeche", "Cancún, Quintana Roo", "Celaya, Guanajuato", "Chetumal, Quintana Roo",
+        "Chihuahua, Chihuahua", "Chilpancingo, Guerrero", "Cholula, Puebla", "Ciudad Acuña, Coahuila",
+        "Ciudad de México, CDMX", "Ciudad del Carmen, Campeche", "Ciudad Guzmán, Jalisco", "Ciudad Juárez, Chihuahua",
+        "Ciudad Madero, Tamaulipas", "Ciudad Obregón, Sonora", "Ciudad Valles, San Luis Potosí", "Ciudad Victoria, Tamaulipas",
+        "Coatzacoalcos, Veracruz", "Colima, Colima", "Comitán de Domínguez, Chiapas", "Córdoba, Veracruz",
+        "Cozumel, Quintana Roo", "Cuautitlán Izcalli, Estado de México", "Cuautla, Morelos", "Cuernavaca, Morelos",
+        "Culiacán, Sinaloa", "Delicias, Chihuahua", "Durango, Durango", "Ecatepec, Estado de México",
+        "Ensenada, Baja California", "Fresnillo, Zacatecas", "Gómez Palacio, Durango", "Guadalajara, Jalisco",
+        "Guadalupe, Nuevo León", "Guadalupe, Zacatecas", "Guanajuato, Guanajuato", "Guaymas, Sonora",
+        "Hermosillo, Sonora", "Heroica Matamoros, Tamaulipas", "Huatulco, Oaxaca", "Huixquilucan, Estado de México",
+        "Iguala, Guerrero", "Irapuato, Guanajuato", "Ixtapa-Zihuatanejo, Guerrero", "Jiutepec, Morelos",
+        "La Paz, Baja California Sur", "Lagos de Moreno, Jalisco", "Lázaro Cárdenas, Michoacán", "León, Guanajuato",
+        "Los Mochis, Sinaloa", "Manzanillo, Colima", "Mazatlán, Sinaloa", "Mérida, Yucatán",
+        "Metepec, Estado de México", "Mexicali, Baja California", "Minatitlán, Veracruz", "Monclova, Coahuila",
+        "Monterrey, Nuevo León", "Morelia, Michoacán", "Naucalpan, Estado de México", "Navojoa, Sonora",
+        "Nezahualcóyotl, Estado de México", "Nogales, Sonora", "Nuevo Laredo, Tamaulipas", "Nuevo Vallarta, Nayarit",
+        "Oaxaca de Juárez, Oaxaca", "Orizaba, Veracruz", "Pachuca, Hidalgo", "Parral, Chihuahua",
+        "Piedras Negras, Coahuila", "Playa del Carmen, Quintana Roo", "Playas de Rosarito, Baja California", "Poza Rica, Veracruz",
+        "Progreso, Yucatán", "Puebla, Puebla", "Puerto Escondido, Oaxaca", "Puerto Peñasco, Sonora",
+        "Puerto Vallarta, Jalisco", "Querétaro, Querétaro", "Reynosa, Tamaulipas", "Salamanca, Guanajuato",
+        "Salina Cruz, Oaxaca", "Saltillo, Coahuila", "San Cristóbal de las Casas, Chiapas", "San José del Cabo, Baja California Sur",
+        "San Juan del Río, Querétaro", "San Luis Potosí, San Luis Potosí", "San Luis Río Colorado, Sonora", "San Miguel de Allende, Guanajuato",
+        "San Nicolás de los Garza, Nuevo León", "San Pedro Garza García, Nuevo León", "Santa Catarina, Nuevo León", "Silao, Guanajuato",
+        "Tampico, Tamaulipas", "Tapachula, Chiapas", "Taxco, Guerrero", "Tecate, Baja California",
+        "Tehuacán, Puebla", "Tepatitlán, Jalisco", "Tepic, Nayarit", "Tequisquiapan, Querétaro",
+        "Texcoco, Estado de México", "Tijuana, Baja California", "Tlalnepantla, Estado de México", "Tlajomulco de Zúñiga, Jalisco",
+        "Tlaquepaque, Jalisco", "Tlaxcala, Tlaxcala", "Toluca, Estado de México", "Tonalá, Jalisco",
+        "Torreón, Coahuila", "Tula de Allende, Hidalgo", "Tulancingo, Hidalgo", "Tulum, Quintana Roo",
+        "Tuxpan, Veracruz", "Tuxtla Gutiérrez, Chiapas", "Uruapan, Michoacán", "Valladolid, Yucatán",
+        "Valle de Bravo, Estado de México", "Veracruz, Veracruz", "Villahermosa, Tabasco", "Xalapa, Veracruz",
+        "Zacatecas, Zacatecas", "Zamora, Michoacán", "Zapopan, Jalisco"
+      ];
+
+      if (window.TomSelect && document.getElementById("chk-city")) {
+        citySelectTS = new window.TomSelect("#chk-city", {
+          options: MX_CITIES.map(function (c) { return { value: c, text: c }; }),
+          create: true,
+          maxOptions: null,
+          placeholder: "Escribe o elige tu ciudad...",
+          sortField: { field: "text", direction: "asc" },
+          render: {
+            option_create: function (data, escape) {
+              return '<div class="create">Usar ciudad: <strong>' + escape(data.input) + '</strong></div>';
+            },
+            no_results: function () {
+              return '<div class="no-results" style="padding:10px 14px;color:var(--ink-muted);">Sin coincidencias</div>';
+            }
+          }
+        });
+        citySelectTS.wrapper.classList.add("chk-ts");
+        if (citySelectTS.dropdown) citySelectTS.dropdown.setAttribute("data-lenis-prevent", "");
+        if (citySelectTS.dropdown_content) {
+          citySelectTS.dropdown_content.setAttribute("data-lenis-prevent", "");
+          citySelectTS.dropdown_content.addEventListener("wheel", function (ev) { ev.stopPropagation(); }, { passive: true });
+        }
+      }
+
+      var cpInput = document.getElementById("chk-cp");
+      if (cpInput) {
+        cpInput.addEventListener("beforeinput", function (e) {
+          if (e.data && /\D/.test(e.data)) {
+            e.preventDefault();
+            var digits = e.data.replace(/\D/g, "");
+            if (digits) {
+              var s = this.selectionStart || 0, end = this.selectionEnd || 0;
+              var next = (this.value.slice(0, s) + digits + this.value.slice(end)).replace(/\D/g, "").slice(0, 5);
+              this.value = next;
+            }
+          }
+        });
+        cpInput.addEventListener("input", function () {
+          this.value = this.value.replace(/\D/g, "").slice(0, 5);
+        });
+      }
+
+      function showBagStep(step) {
+        bagStep1.hidden = step !== 1;
+        bagStep2.hidden = step !== 2;
+        bagTitleEl.textContent = step === 1 ? "Tu bolsa" : "Datos de envío";
+      }
+
+      function closeBag() {
+        bagBackdrop.hidden = true;
+        showBagStep(1);
+        lockScroll(false);
+      }
+
+      renderBag();
+      document.getElementById("open-bag-btn").addEventListener("click", function () { showBagStep(1); bagBackdrop.hidden = false; lockScroll(true); });
+      document.getElementById("close-bag-btn").addEventListener("click", closeBag);
+      bagBackdrop.addEventListener("click", function (e) { if (e.target === bagBackdrop) closeBag(); });
+      document.getElementById("bag-back-btn").addEventListener("click", function () { showBagStep(1); });
+
+      document.getElementById("checkout-btn").addEventListener("click", function () {
+        if (!bag.length) { checkoutMsg.textContent = "Agrega al menos una fórmula para continuar."; return; }
+        bagTotal2.textContent = bagSubEl.textContent;
+        showBagStep(2);
+      });
+
+      bagStep2.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var cityVal = citySelectTS ? citySelectTS.getValue().trim() : document.getElementById("chk-city").value.trim();
+        var f = [
+          { el: document.getElementById("chk-name"), err: document.getElementById("err-chk-name"), ok: function (v) { return v.length >= 2; }, msg: "Ingresa tu nombre." },
+          { el: document.getElementById("chk-email"), err: document.getElementById("err-chk-email"), ok: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }, msg: "Correo válido." },
+          { el: document.getElementById("chk-addr"), err: document.getElementById("err-chk-addr"), ok: function (v) { return v.length >= 5; }, msg: "Ingresa dirección." },
+          { el: document.getElementById("chk-cp"), err: document.getElementById("err-chk-cp"), ok: function (v) { return /^\d{5}$/.test(v); }, msg: "5 dígitos numéricos." }
+        ];
+        var valid = true;
+        f.forEach(function (x) {
+          var v = x.el.value.trim();
+          var pass = x.ok(v);
+          x.err.textContent = pass ? "" : x.msg;
+          x.el.setAttribute("aria-invalid", pass ? "false" : "true");
+          if (!pass) valid = false;
+        });
+        var cityErr = document.getElementById("err-chk-city");
+        if (cityVal.length < 2) { cityErr.textContent = "Elige una ciudad."; valid = false; }
+        else cityErr.textContent = "";
+        if (!valid) return;
+
+        var em = document.getElementById("chk-email").value.trim();
+        bag = [];
+        selectedStack = { foco: false, calma: false, sueno: false };
+        renderStack();
+        renderBag();
+        bagStep2.reset();
+        if (citySelectTS) citySelectTS.clear();
+        showBagStep(1);
+        checkoutMsg.textContent = "Pedido confirmado con envío a " + cityVal + ". Enviamos tu guía a " + em + ".";
+      });
+
+      /* INTERACTIVE "TU DÍA" CIRCADIAN DIAL */
+      var activeDay = "foco";
+      var daySection = document.getElementById("tu-dia");
+      var dayAddBtn = document.getElementById("day-add-btn");
+
+      function setDay(key) {
+        activeDay = key;
+        var d = SKUS[key];
+        daySection.classList.remove("is-sand", "is-night");
+        if (d.dayClass) daySection.classList.add(d.dayClass);
+        document.getElementById("day-time").textContent = d.time;
+        document.getElementById("day-subtitle").innerHTML = d.moment + ' <span>&middot; ' + d.name + '</span>';
+        document.getElementById("day-desc").textContent = d.desc;
+        document.getElementById("day-chips").innerHTML = d.chips.map(function (c) {
+          return '<span class="day-chip">' + c + '</span>';
+        }).join("");
+        document.getElementById("day-add-label").textContent = "Añadir " + d.name + " · " + fmt(d.price);
+        document.getElementById("day-img").src = d.img;
+        document.getElementById("dial-dot").setAttribute("cx", String(d.dot.cx));
+        document.getElementById("dial-dot").setAttribute("cy", String(d.dot.cy));
+        dayAddBtn.classList.toggle("btn-pill--cream", key === "sueno");
+
+        document.querySelectorAll(".day-slot-btn").forEach(function (btn) {
+          var match = btn.getAttribute("data-day") === key;
+          btn.classList.toggle("is-active", match);
+          btn.setAttribute("aria-selected", match ? "true" : "false");
+        });
+      }
+
+      document.querySelectorAll(".day-slot-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () { setDay(btn.getAttribute("data-day")); });
+      });
+      dayAddBtn.addEventListener("click", function () {
+        addToBag(activeDay, "Compra única", SKUS[activeDay].price);
+      });
+
+      /* STACK BUILDER LIVE DISCOUNT CALCULATOR */
+      var selectedStack = { foco: true, calma: true, sueno: false };
+
+      function renderStack() {
+        var keys = Object.keys(selectedStack).filter(function (k) { return selectedStack[k]; });
+        var count = keys.length;
+        var raw = keys.reduce(function (acc, k) { return acc + SKUS[k].price; }, 0);
+        var pct = count === 3 ? 0.2 : count === 2 ? 0.1 : 0;
+        var net = raw * (1 - pct);
+
+        document.getElementById("stack-discount-pill").textContent = pct ? "Kit −" + (pct * 100) + "%" : "Sin descuento";
+        document.getElementById("stack-tier-fill").style.width = (count / 3 * 100) + "%";
+        document.getElementById("stack-tier-hint").textContent =
+          count === 3 ? "Máximo ahorro desbloqueado: 20% en tu sistema completo." :
+          count === 2 ? "Agrega 1 fórmula más para desbloquear 20% de descuento." :
+          count === 1 ? "Agrega 1 fórmula más para activar 10% de descuento." :
+          "Selecciona tus fórmulas para calcular tu ahorro.";
+
+        var list = document.getElementById("stack-summary-list");
+        list.innerHTML = count ? keys.map(function (k) {
+          return '<li><span>' + SKUS[k].name + ' <small style="opacity:0.6;">(' + SKUS[k].moment + ')</small></span><strong>' + fmt(SKUS[k].price) + '</strong></li>';
+        }).join("") : '<li style="opacity:0.6;">Ninguna fórmula seleccionada</li>';
+
+        document.getElementById("stack-strike").textContent = pct ? fmt(raw) : "";
+        document.getElementById("stack-total").textContent = fmt(net) + " MXN";
+
+        document.querySelectorAll(".b-card").forEach(function (card) {
+          var k = card.getAttribute("data-sku");
+          var on = !!selectedStack[k];
+          card.classList.toggle("is-selected", on);
+          card.querySelector(".js-stack-toggle").textContent = on ? "En tu kit" : "Añadir al kit";
+        });
+      }
+
+      document.querySelectorAll(".js-stack-toggle").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var k = btn.getAttribute("data-sku");
+          selectedStack[k] = !selectedStack[k];
+          renderStack();
+        });
+      });
+
+      document.getElementById("add-stack-btn").addEventListener("click", function () {
+        var keys = Object.keys(selectedStack).filter(function (k) { return selectedStack[k]; });
+        if (!keys.length) return;
+        var pct = keys.length === 3 ? 0.2 : keys.length === 2 ? 0.1 : 0;
+        var lbl = pct ? "Kit −" + (pct * 100) + "%" : "Compra única";
+        keys.forEach(function (k) {
+          addToBag(k, lbl, Math.round(SKUS[k].price * (1 - pct)));
+        });
+      });
+      renderStack();
+
+      /* INLINE PDP BUY BAND */
+      var pdpSku = "foco";
+      var pdpPlan = "sub";
+
+      function renderPdp() {
+        var s = SKUS[pdpSku];
+        var subPrice = Math.round(s.price * 0.9);
+        var activePrice = pdpPlan === "sub" ? subPrice : s.price;
+
+        document.getElementById("pdp-img").src = s.img;
+        document.getElementById("pdp-badge").textContent = s.badge;
+        document.getElementById("pdp-title").textContent = s.name;
+        document.getElementById("pdp-desc").textContent = s.pdpDesc;
+        document.getElementById("pdp-price-sub").textContent = fmt(subPrice) + " MXN";
+        document.getElementById("pdp-price-once").textContent = fmt(s.price) + " MXN";
+        document.getElementById("pdp-add-label").textContent = "Añadir a la bolsa · " + fmt(activePrice) + " MXN";
+
+        document.querySelectorAll(".variant-chip").forEach(function (c) {
+          c.classList.toggle("is-active", c.getAttribute("data-pdp") === pdpSku);
+        });
+        document.querySelectorAll(".delivery-opt").forEach(function (o) {
+          o.classList.toggle("is-active", o.getAttribute("data-plan") === pdpPlan);
+        });
+      }
+
+      document.querySelectorAll(".variant-chip").forEach(function (c) {
+        c.addEventListener("click", function () { pdpSku = c.getAttribute("data-pdp"); renderPdp(); });
+      });
+      document.querySelectorAll(".delivery-opt").forEach(function (o) {
+        o.addEventListener("click", function () { pdpPlan = o.getAttribute("data-plan"); renderPdp(); });
+      });
+      document.querySelectorAll(".js-pick-pdp").forEach(function (a) {
+        a.addEventListener("click", function () {
+          var k = a.getAttribute("data-sku");
+          if (SKUS[k]) { pdpSku = k; renderPdp(); }
+        });
+      });
+      document.getElementById("pdp-add-btn").addEventListener("click", function () {
+        var s = SKUS[pdpSku];
+        var price = pdpPlan === "sub" ? Math.round(s.price * 0.9) : s.price;
+        addToBag(pdpSku, pdpPlan === "sub" ? "Suscripción mensual" : "Compra única", price);
+      });
+      renderPdp();
+
+      /* FAQ ACCORDION */
+      var faqRows = document.querySelectorAll(".faq-row");
+      faqRows.forEach(function (row) {
+        var btn = row.querySelector(".faq-btn");
+        var body = row.querySelector(".faq-body");
+        btn.addEventListener("click", function () {
+          var open = row.classList.contains("is-open");
+          faqRows.forEach(function (r) {
+            r.classList.remove("is-open");
+            r.querySelector(".faq-btn").setAttribute("aria-expanded", "false");
+            r.querySelector(".faq-body").hidden = true;
+          });
+          if (!open) {
+            row.classList.add("is-open");
+            btn.setAttribute("aria-expanded", "true");
+            body.hidden = false;
+          }
+        });
+      });
+
+      /* MOBILE NAV & NEWSLETTER */
+      var mobBtn = document.getElementById("mobile-menu-btn");
+      var mobDrawer = document.getElementById("mobile-nav-drawer");
+      mobBtn.addEventListener("click", function () {
+        var open = !mobDrawer.hidden;
+        mobDrawer.hidden = open;
+        mobBtn.setAttribute("aria-expanded", open ? "false" : "true");
+      });
+      document.querySelectorAll(".js-mob-link").forEach(function (l) {
+        l.addEventListener("click", function () {
+          mobDrawer.hidden = true;
+          mobBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+      window.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") { closeBag(); mobDrawer.hidden = true; }
+      });
+
+      document.getElementById("nl-news-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var inp = document.getElementById("nl-email");
+        var msg = document.getElementById("nl-news-msg");
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inp.value.trim())) {
+          msg.textContent = "Ingresa un correo electrónico válido.";
+          return;
+        }
+        msg.textContent = "Listo. Recibirás nuestra próxima nota botánica.";
+        inp.value = "";
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KŌRA · Preventive Longevity &amp; Cellular Diagnostics · Zurich</title>
+  <meta name="description" content="One morning of clinical measurement in Zurich. 140+ biomarkers, whole-body MRI, DEXA, VO2 max, and physician-led longevity protocols." />
+  <meta property="og:title" content="KŌRA · Read the body before it speaks." />
+  <meta property="og:description" content="Swiss preventive diagnostics, epigenetic pacing, and longitudinal cellular medicine in Zurich and Geneva." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.min.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalClinic",
+    "name": "KŌRA Preventive Longevity Clinic",
+    "description": "Preventive diagnostics, whole-body MRI, 140+ biomarker panels, and physician-led longevity care in Zurich.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Bahnhofstrasse 72",
+      "addressLocality": "Zurich",
+      "addressCountry": "CH"
+    },
+    "medicalSpecialty": "PreventiveMedicine",
+    "priceRange": "$$$$"
+  }
+  </script>
+
+  <style>
+    :root {
+      --obsidian: #0E1114;
+      --obsidian-soft: #161B20;
+      --chalk: #EFECE7;
+      --mineral: #E5E1D9;
+      --copper: #B85D32;
+      --copper-bright: #D67444;
+      --titanium: #3D6E82;
+      --ink-dark: #0E1114;
+      --ink-body: #474D52;
+      --ink-muted: #757C82;
+      --line-dark: rgba(14, 17, 20, 0.14);
+      --line-light: rgba(239, 236, 231, 0.14);
+      --danger: #C2410C;
+
+      --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'Azeret Mono', ui-monospace, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html { scroll-behavior: auto; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--chalk);
+      color: var(--ink-dark);
+      font-size: 16px;
+      line-height: 1.58;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; }
+
+    :focus-visible {
+      outline: 2px solid var(--copper);
+      outline-offset: 3px;
+    }
+
+    /* EXACT SUBSURFACE GEOMETRY AUDIT:
+       - Hero portrait, Journal 1.65:1 photos, FAQ 1.28:1 photo, FAQ rows = 0px SHARP SQUARE
+       - Morning timeline step photos = 2px near-sharp
+       - Report cards, Membership plan cards, Physician inner cards & Modal = 6px subtle squircle
+       - Header capsule, all CTA buttons, status badge, icon circles, scan lens = 999px pill / 50% circle */
+    .sq-6 { border-radius: 6px; }
+    .sq-14 { border-radius: 14px; }
+
+    @supports (corner-shape: squircle) {
+      .sq-6 { border-radius: 9px; corner-shape: squircle; }
+      .sq-14 { border-radius: 20px; corner-shape: squircle; }
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    /* 1. FLOATING FROSTED CLINICAL CAPSULE HEADER (SUBSURFACE EXACT: 60px HEIGHT, MAX 1320px) */
+    .kora-header {
+      position: fixed;
+      top: 14px;
+      left: 20px;
+      right: 20px;
+      z-index: 160;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .kora-nav {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 1320px;
+      height: 60px;
+      padding: 0 7px 0 22px;
+      border-radius: 999px;
+      background: rgba(239, 236, 231, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(14, 17, 20, 0.09);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: 0 8px 28px rgba(14, 17, 20, 0.08);
+    }
+
+    .kora-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--obsidian);
+      font-size: 17px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      flex-shrink: 0;
+    }
+
+    .kora-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .kora-links a {
+      color: var(--obsidian);
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 400;
+      white-space: nowrap;
+      transition: opacity 180ms ease;
+    }
+    .kora-links a:hover { opacity: 0.58; }
+
+    .kora-nav-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .clinic-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink-body);
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--copper);
+    }
+
+    .pill-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      height: 46px;
+      padding: 5px 5px 5px 22px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: var(--obsidian);
+      color: var(--chalk);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 180ms ease, transform 180ms ease;
+    }
+    .pill-cta:hover { transform: translateY(-1px); background: #20262C; }
+
+    .pill-cta--copper {
+      background: var(--copper);
+      color: #FFFFFF;
+    }
+    .pill-cta--copper:hover { background: var(--copper-bright); }
+
+    .pill-cta--ghost-dark {
+      background: transparent;
+      border-color: rgba(239, 236, 231, 0.28);
+      color: var(--chalk);
+    }
+    .pill-cta--ghost-dark:hover { background: rgba(239, 236, 231, 0.08); }
+
+    .pill-cta--outline {
+      background: transparent;
+      border-color: rgba(14, 17, 20, 0.24);
+      color: var(--obsidian);
+    }
+    .pill-cta--outline:hover { background: rgba(14, 17, 20, 0.05); }
+
+    .cta-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--chalk);
+      color: var(--obsidian);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .pill-cta--copper .cta-circle { background: var(--obsidian); color: var(--chalk); }
+    .pill-cta--outline .cta-circle { background: var(--obsidian); color: var(--chalk); }
+
+    .mob-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--line-dark);
+      background: transparent;
+      color: var(--obsidian);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .mob-drawer {
+      position: fixed;
+      top: 84px;
+      left: 16px;
+      right: 16px;
+      z-index: 155;
+      background: var(--chalk);
+      border: 1px solid var(--line-dark);
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(14, 17, 20, 0.22);
+    }
+    .mob-drawer[hidden] { display: none !important; }
+    .mob-drawer ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .mob-drawer a {
+      display: block;
+      padding: 8px 0;
+      font-size: 20px;
+      color: var(--obsidian);
+      text-decoration: none;
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    /* 2. FULL-BLEED 100VH HERO + INTERACTIVE DIAGNOSTIC SCAN LENS (0px PHOTO) */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
+      max-height: 980px;
+      width: 100%;
+      background: var(--obsidian);
+      color: var(--chalk);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 112px 40px 28px;
+    }
+
+    .hero-base-img,
+    .hero-scan-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 60% 24%;
+      border-radius: 0;
+      pointer-events: none;
+    }
+
+    .hero-base-img { opacity: 0.88; }
+
+    /* Interactive circular scan lens revealing high-contrast copper diagnostic layer */
+    .scan-lens-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      --lx: 54%;
+      --ly: 46%;
+      clip-path: circle(148px at var(--lx) var(--ly));
+      z-index: 2;
+    }
+
+    .hero-scan-img {
+      filter: contrast(1.24) brightness(1.06) sepia(0.82) hue-rotate(-14deg) saturate(2.1);
+    }
+
+    .scan-grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(214, 116, 68, 0.18) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(214, 116, 68, 0.18) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    .scan-ring-reticle {
+      position: absolute;
+      left: var(--lx, 54%);
+      top: var(--ly, 46%);
+      width: 296px;
+      height: 296px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 1px dashed rgba(239, 236, 231, 0.56);
+      z-index: 3;
+      pointer-events: none;
+    }
+    .scan-ring-reticle::before {
+      content: "VO2 MAX 49.4";
+      position: absolute;
+      top: 16%;
+      left: -108px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: rgba(239, 236, 231, 0.72);
+      white-space: nowrap;
+    }
+    .scan-ring-reticle::after {
+      content: "APOB 66 MG/DL";
+      position: absolute;
+      bottom: 18%;
+      right: -116px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: rgba(239, 236, 231, 0.72);
+      white-space: nowrap;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(14, 17, 20, 0.32) 0%, rgba(14, 17, 20, 0.18) 46%, rgba(14, 17, 20, 0.86) 100%);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 34px;
+    }
+
+    .hero-h1 {
+      font-size: clamp(3rem, 7.2vw, 6.75rem);
+      font-weight: 300;
+      line-height: 0.94;
+      letter-spacing: -0.048em;
+      max-width: 12ch;
+    }
+    .hero-h1 .accent { color: var(--copper-bright); }
+
+    .hero-bottom-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .hero-lead {
+      max-width: 44ch;
+      font-size: 17px;
+      line-height: 1.54;
+      color: rgba(239, 236, 231, 0.8);
+    }
+
+    .hero-cta-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line-light);
+      color: rgba(239, 236, 231, 0.62);
+    }
+
+    /* SHARED SECTION HEADINGS */
+    .sec-pad { padding: 140px 40px; }
+    .sec-chalk { background: var(--chalk); color: var(--ink-dark); }
+    .sec-mineral { background: var(--mineral); color: var(--ink-dark); }
+    .sec-obsidian { background: var(--obsidian); color: var(--chalk); }
+
+    .h2-clinic {
+      font-size: clamp(2.5rem, 4.9vw, 4.5rem);
+      font-weight: 300;
+      line-height: 1.0;
+      letter-spacing: -0.042em;
+    }
+    .h2-clinic .accent { color: var(--copper); }
+    .sec-obsidian .h2-clinic .accent { color: var(--copper-bright); }
+
+    .split-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 40px;
+      margin-bottom: 56px;
+    }
+    .split-header p {
+      max-width: 42ch;
+      font-size: 17.5px;
+      line-height: 1.52;
+      color: var(--ink-body);
+    }
+    .sec-obsidian .split-header p { color: rgba(239, 236, 231, 0.72); }
+
+    /* 3. PREMISE STATEMENT + 3-COL FOOTNOTES */
+    .premise-statement {
+      font-size: clamp(1.9rem, 3.3vw, 3rem);
+      font-weight: 300;
+      line-height: 1.14;
+      letter-spacing: -0.032em;
+      max-width: 28ch;
+      margin-bottom: 56px;
+    }
+
+    .footnotes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      border-top: 1px solid var(--line-dark);
+      padding-top: 28px;
+    }
+    .footnotes-grid h3 { font-size: 17px; font-weight: 500; margin-bottom: 8px; }
+    .footnotes-grid p { font-size: 14.5px; color: var(--ink-body); max-width: 34ch; }
+
+    /* 4. TWO AGES (GIANT 168px ULTRA-LIGHT DISPLAY COMPARISON) */
+    .ages-row {
+      display: grid;
+      grid-template-columns: 1fr 140px 1fr;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .age-col {
+      border-top: 1px solid var(--line-dark);
+      padding-top: 22px;
+    }
+    .age-col--bio { border-top-color: var(--copper); }
+
+    .age-num {
+      font-size: clamp(5.5rem, 11.5vw, 10.5rem);
+      font-weight: 300;
+      line-height: 0.9;
+      letter-spacing: -0.06em;
+      margin: 14px 0 18px;
+    }
+    .age-col--bio .age-num { color: var(--copper); }
+
+    .age-delta {
+      text-align: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--ink-dark);
+    }
+
+    /* 5. BIOMARKER FIELD (INTERACTIVE 8-SYSTEM CLUSTER MAP) */
+    .systems-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .sys-card {
+      background: var(--mineral);
+      border: 1px solid transparent;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      cursor: pointer;
+      text-align: center;
+      transition: border-color 180ms ease, background-color 180ms ease;
+    }
+    .sys-card:hover,
+    .sys-card.is-active {
+      border-color: var(--copper);
+      background: #FFFFFF;
+    }
+
+    .sys-dots {
+      width: 112px;
+      height: 76px;
+    }
+
+    .sys-detail-bar {
+      margin-top: 24px;
+      padding: 24px 28px;
+      background: #FFFFFF;
+      border: 1px solid var(--line-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .marker-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .marker-tag {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--chalk);
+      border: 1px solid var(--line-dark);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-dark);
+    }
+
+    /* 6. THE MORNING HORIZONTAL PROTOCOL (SWIPER 11 + CLINIC CLOCK — 2px NEAR-SHARP PHOTOS) */
+    .morning-head-right {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .clinic-clock {
+      font-size: clamp(2.4rem, 4vw, 3.6rem);
+      font-weight: 300;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--copper-bright);
+    }
+
+    .carousel-nav {
+      display: inline-flex;
+      gap: 10px;
+    }
+
+    .carousel-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(239, 236, 231, 0.28);
+      background: transparent;
+      color: var(--chalk);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+    .carousel-btn:hover { background: var(--chalk); color: var(--obsidian); }
+
+    .morning-swiper { overflow: hidden; }
+
+    .morning-slide {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .morning-photo {
+      aspect-ratio: 1.57 / 1;
+      border-radius: 2px;
+      overflow: hidden;
+      background: var(--obsidian-soft);
+    }
+    .morning-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 2px;
+    }
+
+    .morning-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: rgba(239, 236, 231, 0.54);
+    }
+    .morning-meta .time { color: var(--copper-bright); }
+
+    .morning-slide h3 { font-size: 21px; font-weight: 400; letter-spacing: -0.015em; }
+    .morning-slide p { font-size: 14.5px; color: rgba(239, 236, 231, 0.68); max-width: 38ch; }
+
+    .morning-progress {
+      margin-top: 36px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: rgba(239, 236, 231, 0.5);
+    }
+    .morning-track {
+      flex: 1;
+      height: 1px;
+      background: rgba(239, 236, 231, 0.16);
+      position: relative;
+    }
+    .morning-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 34%;
+      background: var(--copper-bright);
+      transition: width 320ms ease;
+    }
+
+    /* 7. THE REPORT (ASYMMETRIC 2-COL + 3 STACKED 6px BIOMARKER CARDS) */
+    .report-grid {
+      display: grid;
+      grid-template-columns: 0.96fr 1.04fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .report-steps {
+      margin: 34px 0 36px;
+      border-top: 1px solid var(--line-dark);
+    }
+
+    .report-step {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 16px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line-dark);
+    }
+    .report-step .idx { color: var(--copper); font-family: var(--font-mono); font-size: 12px; padding-top: 3px; }
+    .report-step h3 { font-size: 18.5px; font-weight: 500; margin-bottom: 4px; }
+    .report-step p { font-size: 14.5px; color: var(--ink-body); }
+
+    .report-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .r-card {
+      background: #F7F5F0;
+      border: 1px solid rgba(14, 17, 20, 0.08);
+      padding: 24px 26px;
+      box-shadow: 0 12px 32px rgba(14, 17, 20, 0.06);
+      max-width: 440px;
+      width: 100%;
+    }
+    .r-card:nth-child(2) { margin-left: 36px; }
+    .r-card:nth-child(3) { margin-left: 72px; }
+
+    .r-card-top {
+      display: flex;
+      justify-content: space-between;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+    }
+
+    .r-card-mid {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 16px;
+    }
+    .r-card-mid h4 { font-size: 20px; font-weight: 400; }
+    .r-card-mid .val { font-size: 19px; font-weight: 500; }
+    .r-status { font-family: var(--font-mono); font-size: 10.5px; margin-right: 8px; color: var(--titanium); }
+    .r-status--warn { color: var(--copper); }
+
+    .range-track {
+      position: relative;
+      height: 4px;
+      background: rgba(14, 17, 20, 0.14);
+      margin-bottom: 10px;
+    }
+    .range-opt {
+      position: absolute;
+      top: 0;
+      height: 100%;
+      background: var(--titanium);
+    }
+    .range-pin {
+      position: absolute;
+      top: -5px;
+      width: 10px;
+      height: 14px;
+      background: var(--obsidian);
+      transform: translateX(-50%);
+    }
+
+    .r-card-foot {
+      display: flex;
+      justify-content: space-between;
+      color: var(--ink-muted);
+    }
+
+    /* 8. MEMBERSHIP 3-COL PLANS (6px SUBTLE SQUIRCLE CARDS — SUBSURFACE EXACT) */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .plan-card {
+      background: var(--chalk);
+      border: 1px solid rgba(14, 17, 20, 0.08);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 580px;
+    }
+    .plan-card--featured {
+      background: var(--obsidian);
+      color: var(--chalk);
+      border-color: var(--obsidian);
+    }
+
+    .plan-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .plan-head h3 { font-size: 21px; font-weight: 400; }
+
+    .chosen-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--copper);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+    }
+
+    .plan-price {
+      font-size: clamp(2.5rem, 3.8vw, 3.5rem);
+      font-weight: 300;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      margin-bottom: 8px;
+    }
+
+    .plan-list {
+      list-style: none;
+      margin: 28px 0 36px;
+      border-top: 1px solid var(--line-dark);
+    }
+    .plan-card--featured .plan-list { border-top-color: var(--line-light); }
+
+    .plan-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line-dark);
+      font-size: 15px;
+    }
+    .plan-card--featured .plan-list li { border-bottom-color: var(--line-light); }
+
+    .plan-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--copper);
+      flex-shrink: 0;
+    }
+
+    /* 9. 12-MONTH RESULTS (2x2 GIANT KPI GRID ON OBSIDIAN) */
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 56px 36px;
+    }
+
+    .res-item {
+      border-top: 1px solid var(--line-light);
+      padding-top: 24px;
+    }
+
+    .res-num {
+      font-size: clamp(4.2rem, 8.6vw, 8.2rem);
+      font-weight: 300;
+      line-height: 0.92;
+      letter-spacing: -0.055em;
+      color: var(--chalk);
+      margin-bottom: 14px;
+    }
+    .res-num span { color: var(--copper-bright); }
+    .res-item p { color: rgba(239, 236, 231, 0.7); max-width: 38ch; font-size: 15.5px; }
+
+    /* 10. PHYSICIANS 4-COL GRID (6px SUBTLE INNER CARDS) */
+    .phys-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .phys-card {
+      background: #F7F5F0;
+      overflow: hidden;
+      border: 1px solid rgba(14, 17, 20, 0.08);
+    }
+
+    .phys-photo {
+      aspect-ratio: 1.06 / 1;
+      overflow: hidden;
+      background: #D8D4CC;
+    }
+    .phys-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+
+    .phys-info { padding: 18px; }
+    .phys-info h3 { font-size: 18px; font-weight: 500; margin-bottom: 4px; }
+    .phys-info p { font-size: 13.5px; color: var(--ink-body); }
+
+    /* 11. CLINICAL JOURNAL 3-COL GRID (0px SHARP SQUARE 1.65:1 PHOTOS — SUBSURFACE EXACT) */
+    .journal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .j-card {
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      border-radius: 0;
+    }
+
+    .j-photo {
+      aspect-ratio: 1.65 / 1;
+      border-radius: 0;
+      overflow: hidden;
+      background: #D2CEC6;
+    }
+    .j-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 0;
+      transition: transform 480ms ease;
+    }
+    .j-card:hover .j-photo img { transform: scale(1.03); }
+    .j-card h3 { font-size: 20px; font-weight: 400; line-height: 1.25; }
+
+    /* 12. FAQ 2-COL (0px SHARP SQUARE PHOTO LEFT + 0px FLAT ROWS RIGHT — SUBSURFACE EXACT) */
+    .faq-layout {
+      display: grid;
+      grid-template-columns: 0.4fr 0.6fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .faq-photo {
+      aspect-ratio: 1.28 / 1;
+      border-radius: 0;
+      overflow: hidden;
+      margin-top: 28px;
+      background: #D2CEC6;
+    }
+    .faq-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+
+    .faq-rows { border-top: 1px solid var(--line-dark); }
+
+    .faq-item {
+      border-bottom: 1px solid var(--line-dark);
+      border-radius: 0;
+    }
+
+    .faq-trigger {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      text-align: left;
+      font-family: var(--font-sans);
+      font-size: 19px;
+      font-weight: 400;
+      color: var(--ink-dark);
+      cursor: pointer;
+    }
+
+    .faq-plus {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(14, 17, 20, 0.34);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 200ms ease, background-color 200ms ease, color 200ms ease;
+    }
+    .faq-item.is-open .faq-plus {
+      transform: rotate(45deg);
+      background: var(--obsidian);
+      border-color: var(--obsidian);
+      color: var(--chalk);
+    }
+
+    .faq-panel {
+      padding: 0 42px 24px 0;
+      font-size: 15px;
+      color: var(--ink-body);
+      max-width: 62ch;
+    }
+
+    /* 13. CLOSING CTA + FOOTER + MONUMENTAL WORDMARK */
+    .kora-footer {
+      background: var(--obsidian);
+      color: var(--chalk);
+      padding: 132px 40px 32px;
+      overflow: hidden;
+    }
+
+    .closing-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+      flex-wrap: wrap;
+      padding-bottom: 72px;
+      border-bottom: 1px solid var(--line-light);
+    }
+
+    .footer-cols {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 36px;
+      padding: 48px 0 64px;
+    }
+
+    .footer-cols h4 {
+      color: rgba(239, 236, 231, 0.46);
+      margin-bottom: 14px;
+    }
+    .footer-cols ul { list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 14.5px; }
+    .footer-cols a { color: rgba(239, 236, 231, 0.82); text-decoration: none; }
+    .footer-cols a:hover { color: #FFFFFF; }
+
+    .footer-mega {
+      font-size: clamp(4.8rem, 23vw, 19rem);
+      font-weight: 300;
+      line-height: 0.84;
+      letter-spacing: -0.05em;
+      text-align: center;
+      color: rgba(239, 236, 231, 0.14);
+      user-select: none;
+      padding-bottom: 24px;
+    }
+
+    .footer-legal {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line-light);
+      color: rgba(239, 236, 231, 0.5);
+    }
+
+    /* BASELINE BOOKING MODAL */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(14, 17, 20, 0.72);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-bg[hidden] { display: none !important; }
+
+    .modal-box {
+      width: min(500px, 100%);
+      max-height: calc(100dvh - 32px);
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+      background: var(--chalk);
+      color: var(--ink-dark);
+      padding: 32px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+      position: relative;
+    }
+
+    .k-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; position: relative; }
+    .k-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .k-field label { font-size: 12.5px; font-weight: 500; color: var(--ink-body); }
+    .k-input {
+      width: 100%;
+      height: 46px;
+      padding: 0 14px;
+      line-height: 1.3;
+      border: 1px solid var(--line-dark);
+      background: #FFFFFF;
+      color: var(--ink-dark);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+    .k-input:focus {
+      outline: none;
+      border-color: var(--copper);
+      box-shadow: 0 0 0 3px rgba(184, 93, 50, 0.16);
+    }
+
+    /* TOM SELECT THEME FOR KŌRA */
+    .ts-wrapper.k-ts {
+      width: 100%;
+      position: relative;
+      border: none !important;
+      padding: 0 !important;
+      height: auto !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+    }
+    .ts-wrapper.k-ts .ts-control {
+      min-height: 46px;
+      padding: 0 36px 0 14px !important;
+      border-radius: 6px !important;
+      border: 1px solid var(--line-dark) !important;
+      background: #FFFFFF !important;
+      box-shadow: none !important;
+      display: flex;
+      align-items: center;
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      color: var(--ink-dark);
+      cursor: pointer;
+    }
+    .ts-wrapper.k-ts .ts-control::after {
+      content: "";
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      width: 16px;
+      height: 16px;
+      transform: translateY(-50%);
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230E1114' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat center / 16px;
+      pointer-events: none;
+    }
+    .ts-wrapper.k-ts.focus .ts-control {
+      border-color: var(--copper) !important;
+      box-shadow: 0 0 0 3px rgba(184, 93, 50, 0.16) !important;
+    }
+    .ts-wrapper.k-ts .ts-dropdown {
+      border-radius: 6px;
+      border: 1px solid var(--line-dark);
+      box-shadow: 0 16px 36px rgba(14, 17, 20, 0.16);
+      margin-top: 4px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      z-index: 600;
+    }
+    .ts-wrapper.k-ts.ts-up .ts-dropdown {
+      top: auto !important;
+      bottom: calc(100% + 6px) !important;
+      margin-top: 0 !important;
+    }
+    .ts-wrapper.k-ts .ts-dropdown .option { padding: 11px 14px; color: var(--ink-dark); }
+    .ts-wrapper.k-ts .ts-dropdown .option.active,
+    .ts-wrapper.k-ts .ts-dropdown .option.selected { background: var(--mineral); color: var(--ink-dark); font-weight: 500; }
+
+    /* ANCHORED STATIC FLATPICKR INSIDE MODAL (OPENS UPWARD — ZERO CLIPPING & ZERO SCROLL DRIFT) */
+    .flatpickr-wrapper { width: 100%; display: block; }
+    .flatpickr-calendar.static {
+      top: auto !important;
+      bottom: calc(100% + 6px) !important;
+      right: 0;
+      left: auto;
+      z-index: 600;
+      box-shadow: 0 20px 44px rgba(14, 17, 20, 0.22);
+    }
+    .flatpickr-calendar.static::before,
+    .flatpickr-calendar.static::after { display: none !important; }
+    .k-close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--line-dark);
+      background: transparent;
+      color: var(--ink-dark);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+    }
+    .k-close-btn:hover {
+      background: #DC2626;
+      border-color: #DC2626;
+      color: #FFFFFF;
+    }
+    .flatpickr-day.selected, .flatpickr-day.selected:hover {
+      background: var(--copper) !important;
+      border-color: var(--copper) !important;
+    }
+    .k-input[aria-invalid="true"] { border-color: var(--danger); }
+    .k-err { font-size: 12px; color: var(--danger); min-height: 1em; }
+
+    /* TABLET & SPLIT-PANE RESPONSIVE */
+    @media (max-width: 1120px) {
+      .clinic-status { display: none; }
+      .sec-pad { padding: 100px 28px; }
+      .hero { padding: 104px 28px 28px; }
+      .kora-footer { padding: 96px 28px 28px; }
+      .systems-grid, .phys-grid { grid-template-columns: repeat(2, 1fr); }
+      .plans-grid, .journal-grid, .footnotes-grid, .report-grid, .faq-layout { grid-template-columns: 1fr; }
+      .r-card:nth-child(2), .r-card:nth-child(3) { margin-left: 0; }
+      .r-card { max-width: 100%; }
+      .footer-cols { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 820px) {
+      .kora-links, .kora-nav .pill-cta { display: none; }
+      .mob-toggle { display: inline-flex; }
+      .split-header { flex-direction: column; align-items: flex-start; gap: 18px; margin-bottom: 36px; }
+      .morning-head-right { align-items: flex-start; text-align: left; }
+      .ages-row { grid-template-columns: 1fr; gap: 24px; }
+      .age-delta { max-width: 120px; }
+      .results-grid { grid-template-columns: 1fr; gap: 36px; }
+    }
+
+    /* TRUE MOBILE POLISH (390x844) */
+    @media (max-width: 640px) {
+      .kora-header { top: 10px; left: 12px; right: 12px; }
+      .kora-nav { height: 54px; padding: 0 7px 0 18px; }
+      .hero {
+        height: auto;
+        min-height: 100svh;
+        max-height: none;
+        padding: 100px 20px 28px;
+      }
+      .hero-base-img { object-position: 66% 18%; opacity: 0.72; }
+      .hero-scrim { background: linear-gradient(180deg, rgba(14, 17, 20, 0.35) 0%, rgba(14, 17, 20, 0.56) 44%, rgba(14, 17, 20, 0.92) 100%); }
+      .scan-lens-layer, .scan-ring-reticle, .js-desktop-lens-hint { display: none; }
+      .hero-meta-bar { flex-wrap: wrap; gap: 10px 18px; font-size: 10.5px; }
+      .hero-cta-group { width: 100%; }
+      .hero-cta-group .pill-cta { width: 100%; }
+
+      .sec-pad { padding: 72px 20px; }
+      .kora-footer { padding: 72px 20px 24px; }
+      .systems-grid, .phys-grid, .footer-cols { grid-template-columns: 1fr; }
+      .plan-card { min-height: auto; padding: 24px 20px; }
+      .faq-trigger { font-size: 17px; padding: 20px 0; }
+      .faq-panel { padding: 0 0 20px; }
+      .modal-bg { padding: 12px; align-items: flex-start; padding-top: 20px; }
+      .modal-box { padding: 22px 18px 28px; }
+      .k-field-row { grid-template-columns: 1fr; gap: 0; }
+      .flatpickr-calendar.static { left: 0 !important; right: auto !important; top: auto !important; bottom: calc(100% + 6px) !important; transform: none !important; max-width: 100% !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 1. FLOATING FROSTED CLINICAL CAPSULE HEADER -->
+  <header class="kora-header">
+    <nav class="kora-nav" aria-label="Primary navigation">
+      <a href="#" class="kora-brand">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.4"/>
+          <line x1="2.5" y1="12" x2="21.5" y2="12" stroke="currentColor" stroke-width="1.2"/>
+          <circle cx="12" cy="12" r="2.6" fill="#B85D32"/>
+        </svg>
+        <span>KŌRA</span>
+      </a>
+
+      <ul class="kora-links">
+        <li><a href="#morning">Assessment</a></li>
+        <li><a href="#membership">Membership</a></li>
+        <li><a href="#markers">Markers</a></li>
+        <li><a href="#physicians">Clinic</a></li>
+        <li><a href="#journal">Journal</a></li>
+      </ul>
+
+      <div class="kora-nav-right">
+        <span class="clinic-status mono">
+          <span class="status-dot" aria-hidden="true"></span>
+          ZURICH &middot; OPEN 07:00
+        </span>
+        <button type="button" class="pill-cta js-open-book">
+          <span>Book a baseline</span>
+          <span class="cta-circle" aria-hidden="true"><i data-lucide="arrow-up-right" width="16" height="16"></i></span>
+        </button>
+        <button type="button" class="mob-toggle" id="kora-mob-btn" aria-label="Open menu" aria-expanded="false">
+          <i data-lucide="menu" width="20" height="20"></i>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="mob-drawer sq-14" id="kora-mob-drawer" hidden>
+    <ul>
+      <li><a href="#morning" class="js-kora-mlink">Assessment</a></li>
+      <li><a href="#markers" class="js-kora-mlink">140+ Markers</a></li>
+      <li><a href="#membership" class="js-kora-mlink">Membership</a></li>
+      <li><a href="#physicians" class="js-kora-mlink">Physicians</a></li>
+      <li><a href="#journal" class="js-kora-mlink">Journal</a></li>
+    </ul>
+    <button type="button" class="pill-cta pill-cta--copper js-open-book js-kora-mlink" style="width:100%;margin-top:18px;">
+      <span>Book a baseline</span>
+      <span class="cta-circle" aria-hidden="true"><i data-lucide="arrow-up-right" width="16" height="16"></i></span>
+    </button>
+  </div>
+
+  <main>
+    <!-- 2. FULL-BLEED 100VH HERO + INTERACTIVE SCAN LENS -->
+    <section class="hero" id="hero-stage">
+      <img class="hero-base-img" src="../../assets/images/kora-hero-profile.jpg" alt="Monochrome clinical portrait representing preventive longevity diagnostics at KŌRA Zurich" fetchpriority="high" decoding="async" />
+
+      <div class="scan-lens-layer" id="scan-lens" aria-hidden="true">
+        <img class="hero-scan-img" src="../../assets/images/kora-hero-profile.jpg" alt="" decoding="async" />
+        <div class="scan-grid-overlay"></div>
+      </div>
+      <div class="scan-ring-reticle" id="scan-reticle" aria-hidden="true"></div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <h1 class="hero-h1">Read the body <span class="accent">before it speaks.</span></h1>
+
+        <div class="hero-bottom-row">
+          <p class="hero-lead">
+            One morning in Zurich. 140+ blood biomarkers, whole-body MRI, DEXA, and VO2 max interpreted by a dedicated physician into a decade-long plan.
+          </p>
+
+          <div class="hero-cta-group">
+            <button type="button" class="pill-cta pill-cta--copper js-open-book">
+              <span>Book your baseline</span>
+              <span class="cta-circle" aria-hidden="true"><i data-lucide="arrow-up-right" width="16" height="16"></i></span>
+            </button>
+            <a href="#markers" class="pill-cta pill-cta--ghost-dark">
+              <span>What we measure</span>
+              <span class="cta-circle" aria-hidden="true"><i data-lucide="arrow-down" width="16" height="16"></i></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-meta-bar mono">
+          <span class="js-desktop-lens-hint">Move lens to inspect</span>
+          <span>140+ Markers</span>
+          <span>8 Body Systems</span>
+          <span>Zurich &middot; Geneva</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PREMISE + 3-COLUMN CLINICAL FOOTNOTES -->
+    <section class="sec-pad sec-chalk">
+      <div class="wrap">
+        <h2 class="premise-statement">
+          Standard medicine waits for symptoms. Preventive cellular care measures drift years before it becomes diagnosis.
+        </h2>
+
+        <div class="footnotes-grid">
+          <div>
+            <h3>Reference vs. optimal</h3>
+            <p>Population ranges describe the average clinic waiting room. We benchmark every marker against top-decile longevity cohorts.</p>
+          </div>
+          <div>
+            <h3>Longitudinal pace</h3>
+            <p>A single blood draw is a snapshot. Quarterly panels reveal direction, slope, and whether an intervention truly moved the needle.</p>
+          </div>
+          <div>
+            <h3>Physician continuity</h3>
+            <p>Every scan and blood panel is reviewed directly with the same board-certified internal medicine specialist year after year.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CHRONOLOGICAL VS BIOLOGICAL AGE -->
+    <section class="sec-pad sec-mineral">
+      <div class="wrap">
+        <div class="split-header">
+          <h2 class="h2-clinic">Two ages.<br/><span class="accent">Only one is fixed.</span></h2>
+          <p>Your passport holds one date. Your endothelium, lipid particles, muscle mass, and methylation clock tell another story.</p>
+        </div>
+
+        <div class="ages-row">
+          <div class="age-col">
+            <span class="mono" style="color:var(--ink-muted);">Chronological age</span>
+            <div class="age-num">46</div>
+            <p style="font-size:14.5px;color:var(--ink-body);">Fixed. Counted linearly from your date of birth.</p>
+          </div>
+
+          <div class="age-delta mono">&minus;9.0 yrs</div>
+
+          <div class="age-col age-col--bio">
+            <span class="mono" style="color:var(--copper);">Biological age</span>
+            <div class="age-num">37</div>
+            <p style="font-size:14.5px;color:var(--ink-body);">Measured via DunedinPACE methylation and 140+ clinical markers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. BIOMARKER FIELD (INTERACTIVE 8-SYSTEM CLUSTER EXPLORER) -->
+    <section id="markers" class="sec-pad sec-chalk">
+      <div class="wrap">
+        <div class="split-header">
+          <h2 class="h2-clinic">140+ markers.<br/>Eight systems.</h2>
+          <p>Blood chemistry, full-body imaging, and cardiopulmonary testing read together as one connected model. Select a system below.</p>
+        </div>
+
+        <div class="systems-grid" id="systems-grid" role="tablist" aria-label="Body systems"></div>
+
+        <div class="sys-detail-bar sq-6" aria-live="polite">
+          <div>
+            <span class="mono" id="sys-count" style="color:var(--copper);">18 MARKERS</span>
+            <h3 id="sys-name" style="font-size:22px;font-weight:500;margin-top:4px;">Heart &amp; Vessels</h3>
+            <p id="sys-note" style="font-size:14.5px;color:var(--ink-body);margin-top:4px;">Advanced lipid particle count, endothelial inflammation, and arterial plaque velocity.</p>
+          </div>
+          <div class="marker-tags" id="sys-tags"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. THE MORNING PROTOCOL (SWIPER 11 + CLINIC CLOCK) -->
+    <section id="morning" class="sec-pad sec-obsidian">
+      <div class="wrap">
+        <div class="split-header">
+          <h2 class="h2-clinic">One morning.<br/><span class="accent">Forty years of signal.</span></h2>
+          <div class="morning-head-right">
+            <div class="clinic-clock" id="clinic-clock">08:00</div>
+            <div class="carousel-nav" aria-label="Morning protocol slides">
+              <button type="button" class="carousel-btn" id="m-prev" aria-label="Previous step">
+                <i data-lucide="arrow-left" width="17" height="17"></i>
+              </button>
+              <button type="button" class="carousel-btn" id="m-next" aria-label="Next step">
+                <i data-lucide="arrow-right" width="17" height="17"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="swiper morning-swiper" id="morning-swiper">
+          <div class="swiper-wrapper">
+            <article class="swiper-slide morning-slide" data-time="08:00">
+              <div class="morning-photo">
+                <img src="../../assets/images/kora-biomarker-lab.jpg" alt="Fasting venous blood draw for 140+ clinical biomarkers" loading="lazy" decoding="async" />
+              </div>
+              <div class="morning-meta mono"><span class="time">08:00</span><span>Venous Panel &middot; 15 min</span></div>
+              <h3>Fasting cellular panel</h3>
+              <p>Comprehensive 140+ blood draw covering ApoB, Lp(a), fasting insulin, hormones, micronutrients, and epigenetic methylation.</p>
+            </article>
+
+            <article class="swiper-slide morning-slide" data-time="08:25">
+              <div class="morning-photo">
+                <img src="../../assets/images/kora-longevity-interior.jpg" alt="Architectural DEXA body composition and bone mineral suite" loading="lazy" decoding="async" />
+              </div>
+              <div class="morning-meta mono"><span class="time">08:25</span><span>DEXA &middot; 8 min</span></div>
+              <h3>Body composition &amp; bone density</h3>
+              <p>Millimeter-grade mapping of visceral adipose tissue, skeletal muscle symmetry, and lumbar-hip bone mineral density.</p>
+            </article>
+
+            <article class="swiper-slide morning-slide" data-time="08:50">
+              <div class="morning-photo">
+                <img src="../../assets/images/kora-alpine-vo2.jpg" alt="Cardiopulmonary VO2 max and lactate threshold physiology" loading="lazy" decoding="async" />
+              </div>
+              <div class="morning-meta mono"><span class="time">08:50</span><span>VO2 Max &middot; 20 min</span></div>
+              <h3>Cardiopulmonary fitness</h3>
+              <p>Breath-by-breath metabolic mask testing to establish exact Zone 2, lactate threshold, and peak aerobic longevity capacity.</p>
+            </article>
+
+            <article class="swiper-slide morning-slide" data-time="09:30">
+              <div class="morning-photo">
+                <img src="../../assets/images/kora-mri-suite.jpg" alt="Radiation-free whole-body preventive MRI suite in oak and concrete" loading="lazy" decoding="async" />
+              </div>
+              <div class="morning-meta mono"><span class="time">09:30</span><span>No Radiation &middot; 55 min</span></div>
+              <h3>Whole-body preventive MRI</h3>
+              <p>High-resolution brain-to-pelvis imaging reviewed independently by board-certified preventive radiologists.</p>
+            </article>
+
+            <article class="swiper-slide morning-slide" data-time="10:40">
+              <div class="morning-photo">
+                <img src="../../assets/images/kora-recovery-suite.jpg" alt="Quiet architectural clinic recovery lounge for breakfast and review" loading="lazy" decoding="async" />
+              </div>
+              <div class="morning-meta mono"><span class="time">10:40</span><span>Lounge &middot; 35 min</span></div>
+              <h3>Physician intake &amp; history</h3>
+              <p>Warm breakfast in a private timber lounge followed by a thorough family-history, sleep, and lifestyle audit.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="morning-progress mono">
+          <span>Drag or use arrows</span>
+          <div class="morning-track"><div class="morning-fill" id="morning-fill"></div></div>
+          <span id="morning-step-count">01 / 05</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. THE REPORT (3 STACKED 6px BIOMARKER CARDS) -->
+    <section class="sec-pad sec-chalk">
+      <div class="wrap report-grid">
+        <div>
+          <h2 class="h2-clinic">Every number,<br/><span class="accent">in plain language.</span></h2>
+          <p style="margin-top:18px;color:var(--ink-body);font-size:17px;max-width:44ch;">
+            Your written dossier arrives within ten days. Every biomarker comes paired with three clear clinical anchors reviewed with your doctor.
+          </p>
+
+          <div class="report-steps">
+            <div class="report-step">
+              <span class="idx">01</span>
+              <div>
+                <h3>Optimal range</h3>
+                <p>Where you sit against longevity cohorts rather than broad disease thresholds.</p>
+              </div>
+            </div>
+            <div class="report-step">
+              <span class="idx">02</span>
+              <div>
+                <h3>Longitudinal trend</h3>
+                <p>How each value moved since your previous draw and at what rate.</p>
+              </div>
+            </div>
+            <div class="report-step">
+              <span class="idx">03</span>
+              <div>
+                <h3>Ordered levers</h3>
+                <p>The one or two highest-yield adjustments in nutrition, training, or pharmacology.</p>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="pill-cta pill-cta--outline js-open-book">
+            <span>Request sample dossier</span>
+            <span class="cta-circle" aria-hidden="true"><i data-lucide="arrow-up-right" width="16" height="16"></i></span>
+          </button>
+        </div>
+
+        <div class="report-stack">
+          <div class="r-card sq-6">
+            <div class="r-card-top mono"><span>Heart &amp; Vessels</span><span>Draw 04 &middot; Q4</span></div>
+            <div class="r-card-mid">
+              <h4>ApoB</h4>
+              <div><span class="r-status">OPTIMAL</span><span class="val">66 mg/dL</span></div>
+            </div>
+            <div class="range-track">
+              <div class="range-opt" style="left:25%;width:28%;"></div>
+              <div class="range-pin" style="left:41%;"></div>
+            </div>
+            <div class="r-card-foot mono"><span>0</span><span>Optimal 40–75</span><span>160</span></div>
+          </div>
+
+          <div class="r-card sq-6">
+            <div class="r-card-top mono"><span>Metabolism</span><span>Draw 04 &middot; Q4</span></div>
+            <div class="r-card-mid">
+              <h4>HbA1c</h4>
+              <div><span class="r-status">OPTIMAL</span><span class="val">5.0 %</span></div>
+            </div>
+            <div class="range-track">
+              <div class="range-opt" style="left:22%;width:26%;"></div>
+              <div class="range-pin" style="left:36%;"></div>
+            </div>
+            <div class="r-card-foot mono"><span>4.0</span><span>Optimal 4.6–5.2</span><span>7.0</span></div>
+          </div>
+
+          <div class="r-card sq-6">
+            <div class="r-card-top mono"><span>Micronutrients</span><span>Draw 04 &middot; Q4</span></div>
+            <div class="r-card-mid">
+              <h4>Vitamin D</h4>
+              <div><span class="r-status r-status--warn">SUB-OPTIMAL</span><span class="val">34 ng/mL</span></div>
+            </div>
+            <div class="range-track">
+              <div class="range-opt" style="left:42%;width:24%;"></div>
+              <div class="range-pin" style="left:34%;"></div>
+            </div>
+            <div class="r-card-foot mono"><span>0</span><span>Optimal 45–65</span><span>100</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. MEMBERSHIP 3-COL PLANS -->
+    <section id="membership" class="sec-pad sec-mineral">
+      <div class="wrap">
+        <div class="split-header">
+          <h2 class="h2-clinic">Start with a morning.<br/><span class="accent">Stay for the decade.</span></h2>
+          <p>Every member begins with a complete baseline morning. Membership turns it into a living protocol measured and adjusted quarterly.</p>
+        </div>
+
+        <div class="plans-grid">
+          <article class="plan-card sq-6">
+            <div>
+              <div class="plan-head"><h3>Baseline</h3></div>
+              <div class="plan-price">CHF 2,600</div>
+              <span class="mono" style="color:var(--ink-muted);">One morning &middot; Zurich</span>
+              <ul class="plan-list">
+                <li><span class="plan-dot"></span>140+ clinical blood markers</li>
+                <li><span class="plan-dot"></span>Whole-body preventive MRI</li>
+                <li><span class="plan-dot"></span>DEXA scan &amp; VO2 max test</li>
+                <li><span class="plan-dot"></span>Written physician dossier in 10 days</li>
+                <li><span class="plan-dot"></span>60-minute physician review</li>
+              </ul>
+            </div>
+            <button type="button" class="pill-cta pill-cta--outline js-open-book" data-plan="Baseline (CHF 2,600)" style="width:100%;">
+              <span>Book Baseline</span>
+              <span class="cta-circle" aria-hidden="true"><i data-lucide="arrow-up-right" width="16" height="16"></i></span>
+            </button>
+          </article>
+
+          <article class="plan-card plan-card--featured sq-6">
+            <div>
+              <div class="plan-head">
+                <h3>Membership</h3>
+                <span class="chosen-pill">MOST CHOSEN</span>
+              </div>
+              <div class="plan-price">CHF 540</div>
+              <span class="mono" style="color:rgba(239,236,231,0.58);">Per month &middot; 12-month minimum</span>
+              <ul class="plan-list">
+                <li><span class="plan-dot"></span>Everything in Baseline</li>
+                <li><span class="plan-dot"></span>Quarterly biomarker blood panels</li>
+                <li><span class="plan-dot"></span>Annual MRI and DEXA re-scan</li>
+                <li><span class="plan-dot"></span>Direct encrypted physician messaging</li>
+                <li><span class="plan-dot"></span>Training, sleep &amp; nutrition protocol</li>
+                <li><span class="plan-dot"></span>Continuous wearable telemetry review</li>
+              </ul>
+            </div>
+            <button type="button" class="pill-cta pill-cta--copper js-open-book" data-plan="Membership (CHF 540/mo)" style="width:100%;">
+              <span>Apply for Membership</span>
+              <span class="cta-circle" aria-hidden="true"><i data-lucide="arrow-up-right" width="16" height="16"></i></span>
+            </button>
+          </article>
+
+          <article class="plan-card sq-6">
+            <div>
+              <div class="plan-head"><h3>Executive</h3></div>
+              <div class="plan-price">Custom</div>
+              <span class="mono" style="color:var(--ink-muted);">For founders &amp; families</span>
+              <ul class="plan-list">
+                <li><span class="plan-dot"></span>Everything in Membership</li>
+                <li><span class="plan-dot"></span>Whole-genome &amp; epigenetic clock</li>
+                <li><span class="plan-dot"></span>Same-week clinic &amp; home draws</li>
+                <li><span class="plan-dot"></span>Global specialist coordination</li>
+                <li><span class="plan-dot"></span>Annual family longevity review</li>
+              </ul>
+            </div>
+            <button type="button" class="pill-cta pill-cta--outline js-open-book" data-plan="Executive Private Care" style="width:100%;">
+              <span>Request private call</span>
+              <span class="cta-circle" aria-hidden="true"><i data-lucide="arrow-up-right" width="16" height="16"></i></span>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. 12-MONTH CLINICAL OUTCOMES (OBSIDIAN 2x2) -->
+    <section class="sec-pad sec-obsidian">
+      <div class="wrap">
+        <div class="split-header">
+          <h2 class="h2-clinic">Twelve months,<br/><span class="accent">measured.</span></h2>
+          <p>Aggregated median outcomes across active Zurich and Geneva members completing four quarterly diagnostic cycles.</p>
+        </div>
+
+        <div class="results-grid">
+          <div class="res-item">
+            <div class="res-num">&minus;14<span>%</span></div>
+            <p>Median ApoB particle reduction within 9 months of targeted metabolic and lipid adjustments.</p>
+          </div>
+          <div class="res-item">
+            <div class="res-num">86<span>%</span></div>
+            <p>Of members moving up at least one age-adjusted VO2 max fitness percentile in year one.</p>
+          </div>
+          <div class="res-item">
+            <div class="res-num">&minus;4.2<span>yrs</span></div>
+            <p>Average gap gained between biological methylation pace and chronological age.</p>
+          </div>
+          <div class="res-item">
+            <div class="res-num">94<span>%</span></div>
+            <p>Annual member renewal rate across our Zurich Bahnhofstrasse and Geneva clinics.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. PHYSICIANS 4-COL BOARD -->
+    <section id="physicians" class="sec-pad sec-chalk">
+      <div class="wrap">
+        <div class="split-header">
+          <h2 class="h2-clinic">Board-certified,<br/>never rushed.</h2>
+          <p>Every physician carries a capped panel of sixty members so consultations run a full hour, not nine minutes.</p>
+        </div>
+
+        <div class="phys-grid">
+          <article class="phys-card sq-6">
+            <div class="phys-photo">
+              <img src="../../assets/images/kora-physician-lead.jpg" alt="Dr. Katrin Weber, Chief Medical Officer at KŌRA Zurich" loading="lazy" decoding="async" />
+            </div>
+            <div class="phys-info">
+              <h3>Dr. Katrin Weber</h3>
+              <p>Internal Medicine &amp; Preventive Cardiology · FMH</p>
+            </div>
+          </article>
+
+          <article class="phys-card sq-6">
+            <div class="phys-photo">
+              <img src="../../assets/images/kora-hero-sanctuary.jpg" alt="Zurich diagnostic clinic leadership and cellular medicine wing" loading="lazy" decoding="async" />
+            </div>
+            <div class="phys-info">
+              <h3>Dr. Lukas Meier</h3>
+              <p>Preventive Radiology &amp; Whole-Body MRI · USZ</p>
+            </div>
+          </article>
+
+          <article class="phys-card sq-6">
+            <div class="phys-photo">
+              <img src="../../assets/images/kora-biomarker-lab.jpg" alt="Metabolic endocrinology and epigenetic lab diagnostics" loading="lazy" decoding="async" />
+            </div>
+            <div class="phys-info">
+              <h3>Dr. Nadia Rochat</h3>
+              <p>Endocrinology &amp; Epigenetic Diagnostics · Geneva</p>
+            </div>
+          </article>
+
+          <article class="phys-card sq-6">
+            <div class="phys-photo">
+              <img src="../../assets/images/kora-alpine-vo2.jpg" alt="Exercise physiology and cardiopulmonary longevity lab" loading="lazy" decoding="async" />
+            </div>
+            <div class="phys-info">
+              <h3>Dr. Henrik Lindner</h3>
+              <p>Cardiopulmonary Physiology &amp; VO2 Performance</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. CLINICAL JOURNAL (0px SHARP 1.65:1 PHOTOS — SUBSURFACE EXACT) -->
+    <section id="journal" class="sec-pad sec-mineral">
+      <div class="wrap">
+        <div class="split-header">
+          <h2 class="h2-clinic">Clinical notes.</h2>
+          <p>Brief papers written by our physicians on imaging, lipid biology, and what actually extends healthspan.</p>
+        </div>
+
+        <div class="journal-grid">
+          <a href="#morning" class="j-card">
+            <div class="j-photo">
+              <img src="../../assets/images/kora-mri-suite.jpg" alt="Preventive whole-body MRI imaging protocol" loading="lazy" decoding="async" />
+            </div>
+            <span class="mono" style="color:var(--ink-muted);">Imaging &middot; 6 min read</span>
+            <h3>Why we pair whole-body MRI with blood markers instead of reading either alone.</h3>
+          </a>
+
+          <a href="#markers" class="j-card">
+            <div class="j-photo">
+              <img src="../../assets/images/kora-biomarker-lab.jpg" alt="ApoB and cardiovascular risk calibration" loading="lazy" decoding="async" />
+            </div>
+            <span class="mono" style="color:var(--ink-muted);">Cardiology &middot; 5 min read</span>
+            <h3>Why standard LDL misses nearly half of early vascular risk — and what ApoB reveals.</h3>
+          </a>
+
+          <a href="#morning" class="j-card">
+            <div class="j-photo">
+              <img src="../../assets/images/kora-alpine-vo2.jpg" alt="Cardiorespiratory fitness and lifespan curves" loading="lazy" decoding="async" />
+            </div>
+            <span class="mono" style="color:var(--ink-muted);">Physiology &middot; 7 min read</span>
+            <h3>VO2 max as a clinical vital sign: measuring aerobic reserve before forty.</h3>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. FAQ (0px SHARP PHOTO LEFT + 0px FLAT ROWS RIGHT — SUBSURFACE EXACT) -->
+    <section id="faq" class="sec-pad sec-chalk">
+      <div class="wrap faq-layout">
+        <div>
+          <h2 class="h2-clinic">Questions.</h2>
+          <p style="margin-top:14px;color:var(--ink-body);max-width:34ch;">Clear answers on radiation, fasting prep, privacy, and international visits.</p>
+          <div class="faq-photo">
+            <img src="../../assets/images/kora-longevity-interior.jpg" alt="Minimalist Zurich consultation room at KŌRA" loading="lazy" decoding="async" />
+          </div>
+        </div>
+
+        <div class="faq-rows" id="kora-faq">
+          <div class="faq-item is-open">
+            <button type="button" class="faq-trigger" aria-expanded="true">
+              <span>Does the whole-body MRI involve radiation or contrast dye?</span>
+              <span class="faq-plus" aria-hidden="true"><i data-lucide="plus" width="16" height="16"></i></span>
+            </button>
+            <div class="faq-panel">
+              No. Our 3-Tesla preventive protocol uses zero ionizing radiation and requires no intravenous contrast agent.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>How long does the baseline morning take?</span>
+              <span class="faq-plus" aria-hidden="true"><i data-lucide="plus" width="16" height="16"></i></span>
+            </button>
+            <div class="faq-panel" hidden>
+              Plan for three and a half hours from 08:00 to 11:30. Fasting blood work happens first, followed by DEXA, VO2 max, MRI, and warm breakfast.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Can I complete my baseline if I live outside Switzerland?</span>
+              <span class="faq-plus" aria-hidden="true"><i data-lucide="plus" width="16" height="16"></i></span>
+            </button>
+            <div class="faq-panel" hidden>
+              Yes. Roughly forty percent of members fly into Zurich once a year for imaging and complete quarterly blood panels via partner labs across Europe and North America.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>How is my medical and genomic data stored?</span>
+              <span class="faq-plus" aria-hidden="true"><i data-lucide="plus" width="16" height="16"></i></span>
+            </button>
+            <div class="faq-panel" hidden>
+              All records are encrypted on Swiss FADP-compliant infrastructure under strict medical confidentiality and never shared with insurers or third parties.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Do I need a referral to book a baseline morning?</span>
+              <span class="faq-plus" aria-hidden="true"><i data-lucide="plus" width="16" height="16"></i></span>
+            </button>
+            <div class="faq-panel" hidden>
+              No referral is required. Our clinical coordinator schedules your intake directly and sends clear 48-hour preparation guidelines.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 13. CLOSING CTA + FOOTER + MONUMENTAL WORDMARK -->
+  <footer class="kora-footer">
+    <div class="wrap">
+      <div class="closing-row">
+        <div>
+          <span class="mono" style="color:rgba(239,236,231,0.48);display:block;margin-bottom:14px;">Next step &middot; 08:00 any weekday</span>
+          <h2 class="h2-clinic">Start with a <span class="accent">baseline.</span></h2>
+        </div>
+
+        <div class="hero-cta-group">
+          <button type="button" class="pill-cta pill-cta--copper js-open-book">
+            <span>Book your morning</span>
+            <span class="cta-circle" aria-hidden="true"><i data-lucide="arrow-up-right" width="16" height="16"></i></span>
+          </button>
+          <a href="#membership" class="pill-cta pill-cta--ghost-dark">
+            <span>See membership</span>
+            <span class="cta-circle" aria-hidden="true"><i data-lucide="arrow-up" width="16" height="16"></i></span>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-cols">
+        <div>
+          <h4 class="mono">Clinic</h4>
+          <ul>
+            <li>Bahnhofstrasse 72, Floor 4</li>
+            <li>8001 Zurich, Switzerland</li>
+            <li>Rue du Rhône 42, Geneva</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="mono">Hours</h4>
+          <ul>
+            <li>Mon–Fri &middot; 07:00–19:00</li>
+            <li>Saturday &middot; 08:00–13:00</li>
+            <li style="color:var(--copper-bright);">Accepting Q1 baselines</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="mono">Explore</h4>
+          <ul>
+            <li><a href="#morning">Morning Assessment</a></li>
+            <li><a href="#markers">140+ Markers</a></li>
+            <li><a href="#membership">Membership</a></li>
+            <li><a href="#physicians">Physicians</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="mono">Contact</h4>
+          <ul>
+            <li><a href="mailto:clinic@korahealth.ch">clinic@korahealth.ch</a></li>
+            <li><a href="tel:+41445802410">+41 44 580 24 10</a></li>
+            <li><a href="#faq">Preparation FAQ</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-mega" aria-hidden="true">KŌRA</div>
+
+      <div class="footer-legal mono">
+        <span>&copy; 2026 KŌRA Preventive Medicine AG</span>
+        <span>Swiss FADP Encrypted Records</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BASELINE BOOKING MODAL -->
+  <div class="modal-bg" id="kora-modal" hidden role="dialog" aria-modal="true" aria-labelledby="km-title">
+    <div class="modal-box sq-6" data-lenis-prevent>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+        <h3 id="km-title" style="font-size:26px;font-weight:400;letter-spacing:-0.02em;">Book a baseline</h3>
+        <button type="button" id="kora-close-modal" class="k-close-btn" aria-label="Close">
+          <i data-lucide="x" width="16" height="16"></i>
+        </button>
+      </div>
+
+      <form id="kora-book-form" novalidate>
+        <div class="k-field">
+          <label for="kb-name">Full name</label>
+          <input id="kb-name" class="k-input sq-6" type="text" placeholder="Elena Keller" required />
+          <span class="k-err" id="kb-err-name"></span>
+        </div>
+        <div class="k-field">
+          <label for="kb-email">Email address</label>
+          <input id="kb-email" class="k-input sq-6" type="email" placeholder="elena@domain.ch" required />
+          <span class="k-err" id="kb-err-email"></span>
+        </div>
+        <div class="k-field">
+          <label for="kb-plan">Program</label>
+          <select id="kb-plan" class="k-ts">
+            <option value="Baseline (CHF 2,600)">Baseline (CHF 2,600 · One morning)</option>
+            <option value="Membership (CHF 540/mo)">Membership (CHF 540/mo)</option>
+            <option value="Executive Private Care">Executive Private Care</option>
+          </select>
+        </div>
+        <div class="k-field-row">
+          <div class="k-field">
+            <label for="kb-clinic">Clinic location</label>
+            <select id="kb-clinic" class="k-ts">
+              <option value="Zurich · Bahnhofstrasse">Zurich Clinic</option>
+              <option value="Geneva · Rue du Rhône">Geneva Clinic</option>
+            </select>
+          </div>
+          <div class="k-field">
+            <label for="kb-date">Preferred morning</label>
+            <input id="kb-date" class="k-input sq-6" type="text" placeholder="Select weekday" readonly required />
+            <span class="k-err" id="kb-err-date"></span>
+          </div>
+        </div>
+        <button type="submit" class="pill-cta pill-cta--copper" style="width:100%;margin-top:8px;">
+          <span>Request appointment window</span>
+          <span class="cta-circle" aria-hidden="true"><i data-lucide="arrow-up-right" width="16" height="16"></i></span>
+        </button>
+        <p id="kb-ok" style="font-size:13.5px;color:var(--titanium);margin-top:12px;min-height:1.2em;" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- EXTERNAL CDN LIBRARIES: GSAP + ScrollTrigger, Lenis, Swiper, Lucide -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (window.lucide) window.lucide.createIcons();
+
+      /* LENIS SMOOTH SCROLL */
+      var lenis = null;
+      if (!reducedMotion && window.Lenis) {
+        lenis = new window.Lenis({ duration: 1.05, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); } });
+        if (window.ScrollTrigger) lenis.on("scroll", window.ScrollTrigger.update);
+        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+        requestAnimationFrame(raf);
+      }
+      function lockScroll(locked) {
+        document.body.style.overflow = locked ? "hidden" : "";
+        if (lenis) { if (locked) lenis.stop(); else lenis.start(); }
+      }
+
+      /* INTERACTIVE HERO SCAN LENS (DESKTOP POINTER TRACKING) */
+      var heroStage = document.getElementById("hero-stage");
+      var scanLens = document.getElementById("scan-lens");
+      var scanReticle = document.getElementById("scan-reticle");
+      if (heroStage && scanLens && scanReticle && !reducedMotion) {
+        heroStage.addEventListener("pointermove", function (e) {
+          var rect = heroStage.getBoundingClientRect();
+          var px = Math.max(12, Math.min(88, ((e.clientX - rect.left) / rect.width) * 100));
+          var py = Math.max(16, Math.min(82, ((e.clientY - rect.top) / rect.height) * 100));
+          scanLens.style.setProperty("--lx", px.toFixed(1) + "%");
+          scanLens.style.setProperty("--ly", py.toFixed(1) + "%");
+          scanReticle.style.setProperty("--lx", px.toFixed(1) + "%");
+          scanReticle.style.setProperty("--ly", py.toFixed(1) + "%");
+        });
+      }
+
+      /* 8-SYSTEM BIOMARKER CLUSTER EXPLORER */
+      var SYSTEMS = [
+        { name: "Heart & Vessels", count: 18, note: "Advanced lipid particle count, endothelial inflammation, and arterial plaque velocity.", tags: ["ApoB", "Lp(a)", "hs-CRP", "Homocysteine", "Omega-3 Index"] },
+        { name: "Metabolism", count: 16, note: "Insulin sensitivity, glycemic variability, and mitochondrial substrate efficiency.", tags: ["HbA1c", "Fasting Insulin", "HOMA-IR", "Uric Acid", "C-Peptide"] },
+        { name: "Hormones", count: 14, note: "Complete thyroid conversion, diurnal cortisol curve, and sex-hormone balance.", tags: ["Free T3", "TSH", "Free Testosterone", "Estradiol", "DHEA-S"] },
+        { name: "Inflammation", count: 12, note: "Sub-clinical immune activation and silent vascular or tissue stress markers.", tags: ["IL-6", "ESR", "Fibrinogen", "Ferritin", "hs-CRP"] },
+        { name: "Liver & Kidney", count: 15, note: "Hepatic detox capacity, early fibrosis indices, and precision filtration rate.", tags: ["Cystatin C", "GGT", "ALT / AST", "eGFR", "Bilirubin"] },
+        { name: "Micronutrients", count: 19, note: "Intracellular vitamins, trace minerals, and methylation cofactor reserves.", tags: ["25-OH Vitamin D", "Active B12", "RBC Magnesium", "Zinc", "Folate"] },
+        { name: "Cellular & Aging", count: 24, note: "Epigenetic pace of aging, telomere integrity, and biological organ clocks.", tags: ["DunedinPACE", "GrimAge", "NAD+ / NADH", "IGF-1", "Oxidized LDL"] },
+        { name: "Brain & Recovery", count: 22, note: "Neuro-cognitive latency, autonomic HRV, sleep staging, and ApoE risk profile.", tags: ["ApoE Genotype", "Nocturnal HRV", "VO2 Max", "Cortisol Slope", "REM Architecture"] }
+      ];
+
+      function dotClusterSvg(seed) {
+        var pts = "";
+        for (var i = 0; i < 15; i++) {
+          var a = (i * 2.39996) + seed;
+          var r = 6 + ((i * 19 + seed * 7) % 28);
+          var cx = (56 + Math.cos(a) * r * 1.35).toFixed(1);
+          var cy = (38 + Math.sin(a) * r * 0.85).toFixed(1);
+          pts += '<circle cx="' + cx + '" cy="' + cy + '" r="2.2" fill="currentColor"/>';
+        }
+        return '<svg class="sys-dots" viewBox="0 0 112 76" aria-hidden="true">' + pts + '</svg>';
+      }
+
+      var sysGrid = document.getElementById("systems-grid");
+      sysGrid.innerHTML = SYSTEMS.map(function (s, idx) {
+        return '<button type="button" class="sys-card sq-6' + (idx === 0 ? ' is-active' : '') + '" data-sys="' + idx + '" role="tab" aria-selected="' + (idx === 0 ? 'true' : 'false') + '">' +
+          dotClusterSvg(idx + 1) +
+          '<div><span class="mono" style="display:block;color:var(--ink-dark);">' + s.name + '</span>' +
+          '<span class="mono" style="color:var(--ink-muted);font-size:10.5px;">' + s.count + ' markers</span></div></button>';
+      }).join("");
+
+      function selectSystem(i) {
+        var s = SYSTEMS[i];
+        document.getElementById("sys-count").textContent = s.count + " MARKERS";
+        document.getElementById("sys-name").textContent = s.name;
+        document.getElementById("sys-note").textContent = s.note;
+        document.getElementById("sys-tags").innerHTML = s.tags.map(function (t) {
+          return '<span class="marker-tag">' + t + '</span>';
+        }).join("");
+        sysGrid.querySelectorAll(".sys-card").forEach(function (c, idx) {
+          c.classList.toggle("is-active", idx === i);
+          c.setAttribute("aria-selected", idx === i ? "true" : "false");
+        });
+      }
+      sysGrid.querySelectorAll(".sys-card").forEach(function (c) {
+        c.addEventListener("click", function () { selectSystem(parseInt(c.getAttribute("data-sys"), 10)); });
+      });
+      selectSystem(0);
+
+      /* SWIPER 11 MORNING PROTOCOL CAROUSEL + LIVE CLOCK */
+      var times = ["08:00", "08:25", "08:50", "09:30", "10:40"];
+      if (window.Swiper) {
+        var swiper = new window.Swiper("#morning-swiper", {
+          slidesPerView: 1.15,
+          spaceBetween: 16,
+          grabCursor: true,
+          keyboard: { enabled: true },
+          navigation: { prevEl: "#m-prev", nextEl: "#m-next" },
+          breakpoints: {
+            640: { slidesPerView: 1.8, spaceBetween: 20 },
+            1024: { slidesPerView: 2.8, spaceBetween: 22 }
+          },
+          on: {
+            slideChange: function (sw) {
+              var i = sw.activeIndex;
+              document.getElementById("clinic-clock").textContent = times[i] || "08:00";
+              document.getElementById("morning-step-count").textContent = "0" + (i + 1) + " / 0" + times.length;
+              document.getElementById("morning-fill").style.width = (((i + 1) / times.length) * 100) + "%";
+            }
+          }
+        });
+      }
+
+      /* FAQ ACCORDION */
+      var faqs = document.querySelectorAll("#kora-faq .faq-item");
+      faqs.forEach(function (item) {
+        var btn = item.querySelector(".faq-trigger");
+        var panel = item.querySelector(".faq-panel");
+        btn.addEventListener("click", function () {
+          var open = item.classList.contains("is-open");
+          faqs.forEach(function (o) {
+            o.classList.remove("is-open");
+            o.querySelector(".faq-trigger").setAttribute("aria-expanded", "false");
+            o.querySelector(".faq-panel").hidden = true;
+          });
+          if (!open) {
+            item.classList.add("is-open");
+            btn.setAttribute("aria-expanded", "true");
+            panel.hidden = false;
+          }
+        });
+      });
+
+      /* MOBILE DRAWER & BOOKING MODAL */
+      var mobBtn = document.getElementById("kora-mob-btn");
+      var mobDrawer = document.getElementById("kora-mob-drawer");
+      mobBtn.addEventListener("click", function () {
+        var open = !mobDrawer.hidden;
+        mobDrawer.hidden = open;
+        mobBtn.setAttribute("aria-expanded", open ? "false" : "true");
+      });
+      document.querySelectorAll(".js-kora-mlink").forEach(function (el) {
+        el.addEventListener("click", function () {
+          mobDrawer.hidden = true;
+          mobBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      var modal = document.getElementById("kora-modal");
+      var planSelect = document.getElementById("kb-plan");
+      var planTS = null;
+      var clinicTS = null;
+      if (window.TomSelect) {
+        planTS = new window.TomSelect("#kb-plan", { controlInput: null, allowEmptyOption: false });
+        clinicTS = new window.TomSelect("#kb-clinic", { controlInput: null, allowEmptyOption: false });
+        clinicTS.wrapper.classList.add("ts-up");
+      }
+      function openKoraModal(plan) {
+        if (plan) {
+          if (planTS) planTS.setValue(plan, true);
+          else planSelect.value = plan;
+        }
+        modal.hidden = false;
+        lockScroll(true);
+      }
+      function closeKoraModal() {
+        modal.hidden = true;
+        lockScroll(false);
+      }
+      document.querySelectorAll(".js-open-book").forEach(function (b) {
+        b.addEventListener("click", function () { openKoraModal(b.getAttribute("data-plan")); });
+      });
+      document.getElementById("kora-close-modal").addEventListener("click", closeKoraModal);
+      modal.addEventListener("click", function (e) { if (e.target === modal) closeKoraModal(); });
+      window.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeKoraModal(); mobDrawer.hidden = true; } });
+
+      if (window.flatpickr && document.getElementById("kb-date")) {
+        window.flatpickr("#kb-date", {
+          static: true,
+          disableMobile: true,
+          minDate: new Date(Date.now() + 86400000),
+          dateFormat: "M j, Y",
+          disable: [function (d) { return d.getDay() === 0; }]
+        });
+      }
+
+      document.getElementById("kora-book-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var n = document.getElementById("kb-name");
+        var em = document.getElementById("kb-email");
+        var dt = document.getElementById("kb-date");
+        var en = document.getElementById("kb-err-name");
+        var eem = document.getElementById("kb-err-email");
+        var edt = document.getElementById("kb-err-date");
+        en.textContent = ""; eem.textContent = ""; edt.textContent = "";
+        n.setAttribute("aria-invalid", "false"); em.setAttribute("aria-invalid", "false"); dt.setAttribute("aria-invalid", "false");
+        var ok = true;
+        if (n.value.trim().length < 2) { en.textContent = "Please enter your full name."; n.setAttribute("aria-invalid", "true"); ok = false; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())) { eem.textContent = "Please enter a valid email address."; em.setAttribute("aria-invalid", "true"); ok = false; }
+        if (dt.value.trim().length < 4) { edt.textContent = "Select a date."; dt.setAttribute("aria-invalid", "true"); ok = false; }
+        if (!ok) return;
+        document.getElementById("kb-ok").textContent = "Confirmed for " + dt.value + " at " + document.getElementById("kb-clinic").value + ". Prep dossier sent to " + em.value.trim() + ".";
+        e.target.reset();
+      });
+
+      /* SUBTLE GSAP SCROLL REVEALS */
+      if (!reducedMotion && window.gsap && window.ScrollTrigger) {
+        window.gsap.registerPlugin(window.ScrollTrigger);
+        document.querySelectorAll(".r-card, .plan-card, .res-item, .phys-card").forEach(function (el) {
+          window.gsap.from(el, {
+            y: 18,
+            opacity: 0,
+            duration: 0.6,
+            ease: "power2.out",
+            scrollTrigger: { trigger: el, start: "top 90%", once: true }
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alexis. — Diseñador &amp; Desarrollador Web · Puerto Vallarta</title>
+  <meta name="description" content="Portafolio de Alexis, Diseñador UI/UX y Desarrollador Web en Puerto Vallarta, MX. Sitio comercial en vivo (Panipizza) y 8 casos de estudio en Webflow, WordPress y front-end." />
+  <meta property="og:title" content="Alexis. — Diseñador &amp; Desarrollador Web" />
+  <meta property="og:description" content="Diseño UI/UX, maquetación responsive y desarrollo web rápido para marcas. Puerto Vallarta, MX." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&amp;family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&amp;display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Alexis",
+    "jobTitle": "Web Designer & Front-End Developer",
+    "email": "mailto:alexisgonzalezfrias@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Puerto Vallarta",
+      "addressRegion": "Jalisco",
+      "addressCountry": "MX"
+    },
+    "sameAs": [
+      "https://github.com/Alexisgfrias",
+      "https://panipizza.vercel.app/"
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      /* PORTFOLIOO AURELLE EDITORIAL SYSTEM — CRIMSON RED EDITION */
+      --paper: #FFFFFF;
+      --ink: #0B0909;
+      --body: #4A4444;
+      --muted: #9A9292;
+      --surface: #EFECEB;
+      --surface-light: #F5F2F1;
+      --line: #E7E2E1;
+
+      /* SIGNATURE CRIMSON PALETTE */
+      --red: #C81D25;
+      --red-bright: #E63946;
+      --red-deep: #5C0A12;
+
+      /* EXCLUSIVE EDITORIAL TYPOGRAPHY (NOT REPEATED IN ANY CLIENT SITE) */
+      --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* EXACT AURELLE GEOMETRY RADII */
+      --r-card: 6px;
+      --r-panel: 10px;
+      --r-slider: 12px;
+      --r-pill: 50px;
+      --r-capsule: 100px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html { scroll-behavior: auto; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.45;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; }
+
+    :focus-visible {
+      outline: 2px solid var(--red);
+      outline-offset: 3px;
+    }
+
+    /* SQUIRCLE ENHANCEMENT WHERE SUPPORTED ON ROUNDED PANELS & CARDS */
+    @supports (corner-shape: squircle) {
+      .bento-img-wrap, .service-pair-img, .hero-thumb, .footer-tile, .footer-left-card {
+        border-radius: 8px;
+        corner-shape: squircle;
+      }
+      .hero-aurora-panel, .hero-float-card, .process-sticky-card, .role-card, .contact-panel {
+        border-radius: 14px;
+        corner-shape: squircle;
+      }
+      .principles-slider {
+        border-radius: 16px;
+        corner-shape: squircle;
+      }
+    }
+
+    /* GLOBAL SHELL & AURELLE SECTION RHYTHM */
+    .shell {
+      width: 100%;
+      max-width: 1520px;
+      margin: 0 auto;
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      gap: 160px;
+    }
+
+    .sec-pad {
+      padding: 0 10px;
+    }
+
+    /* TYPOGRAPHY SCALE (MATCHING AURELLE HIERARCHY) */
+    .t-h1 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(2.5rem, 4.3vw, 4rem);
+      line-height: 1.04;
+      letter-spacing: -0.048em;
+      color: var(--ink);
+    }
+
+    .t-h2 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+      line-height: 1.18;
+      letter-spacing: -0.038em;
+    }
+
+    .t-h3 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(1.25rem, 1.55vw, 1.5rem);
+      line-height: 1.2;
+      letter-spacing: -0.035em;
+    }
+
+    .t-caption {
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.55;
+      color: var(--body);
+    }
+
+    .red-dot { color: var(--red); }
+
+    /* AURELLE ROLL LINK MICRO-INTERACTION */
+    .roll-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      color: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-family: inherit;
+    }
+
+    .roll-clip {
+      position: relative;
+      display: inline-block;
+      height: 1.28em;
+      overflow: hidden;
+      line-height: 1.28em;
+    }
+
+    .roll-track {
+      display: flex;
+      flex-direction: column;
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .roll-link:hover .roll-track,
+    .pill-btn:hover .roll-track {
+      transform: translateY(-50%);
+    }
+
+    /* AURELLE PILL BUTTONS (50PX FULL PILL, FLAT SURFACE -> SOLID FILL HOVER, ZERO SCALE) */
+    .pill-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: var(--r-pill);
+      border: none;
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      transition: background-color 240ms ease, color 240ms ease;
+    }
+
+    .pill-btn:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .pill-btn--crimson {
+      background: var(--red);
+      color: var(--paper);
+    }
+    .pill-btn--crimson:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .pill-btn--aurora {
+      background: var(--red-deep);
+      color: var(--paper);
+      isolation: isolate;
+    }
+    .pill-btn--aurora::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: url('./assets/images/portfolio-red-aurora.jpg') center / cover no-repeat;
+      transition: opacity 240ms ease;
+    }
+    .pill-btn--aurora:hover {
+      background: var(--ink);
+    }
+    .pill-btn--aurora:hover::before {
+      opacity: 0.25;
+    }
+
+    .pill-btn--light {
+      background: var(--paper);
+      color: var(--ink);
+    }
+    .pill-btn--light:hover {
+      background: var(--red);
+      color: var(--paper);
+    }
+
+    /* 0. FIXED FULL-WIDTH HEADER + EXPANDABLE 2-COL DRAWER (AURELLE EXACT) */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 220;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 220ms ease;
+    }
+
+    .site-header.is-scrolled,
+    .site-header.is-open {
+      border-bottom-color: var(--line);
+    }
+
+    .header-bar {
+      max-width: 1520px;
+      margin: 0 auto;
+      height: 70px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.045em;
+      color: var(--ink);
+      text-decoration: none;
+      line-height: 1;
+    }
+
+    .header-spacer { flex: 1 0 0; }
+
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface);
+      border-radius: var(--r-pill);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-opt {
+      border: none;
+      background: transparent;
+      color: var(--body);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      padding: 5px 10px;
+      border-radius: var(--r-pill);
+      cursor: pointer;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+    .lang-opt[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .menu-toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ink);
+      color: var(--paper);
+      border: none;
+      border-radius: var(--r-pill);
+      padding: 10px 16px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 200ms ease;
+    }
+    .menu-toggle-pill:hover { background: var(--red); }
+
+    .menu-plus {
+      position: relative;
+      width: 11px;
+      height: 11px;
+      display: inline-block;
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .menu-plus::before,
+    .menu-plus::after {
+      content: "";
+      position: absolute;
+      background: var(--paper);
+      border-radius: 1px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .menu-plus::before { width: 11px; height: 1.8px; }
+    .menu-plus::after { width: 1.8px; height: 11px; }
+
+    .site-header.is-open .menu-plus { transform: rotate(45deg); }
+
+    /* EXPANDABLE DRAWER INSIDE HEADER */
+    .header-drawer {
+      max-width: 1520px;
+      margin: 0 auto;
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      padding: 0 20px;
+      transition: max-height 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease, padding 320ms ease;
+    }
+    .site-header.is-open .header-drawer {
+      max-height: 520px;
+      opacity: 1;
+      padding: 26px 20px 32px;
+    }
+
+    .drawer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .drawer-nav {
+      flex: 2 0 320px;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .drawer-nav a {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      text-decoration: none;
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3vw, 2.5rem);
+      font-weight: 500;
+      letter-spacing: -0.04em;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--line);
+      transition: color 180ms ease, padding-left 220ms ease;
+    }
+    .drawer-nav a:hover {
+      color: var(--red);
+      padding-left: 8px;
+    }
+    .drawer-num {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--red);
+      letter-spacing: 0.02em;
+    }
+
+    .drawer-aside {
+      flex: 1 0 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .drawer-status-box {
+      background: var(--surface-light);
+      border-radius: var(--r-panel);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      flex: 1;
+    }
+
+    .status-dot-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--body);
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--red);
+    }
+
+    .drawer-socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 14px;
+      color: var(--body);
+    }
+
+    /* 1. HERO — SPLIT GRADIENT · CRIMSON AURORA (AURELLE EXACT) */
+    .hero-section {
+      padding: 80px 10px 10px;
+    }
+
+    .hero-split {
+      max-width: 1520px;
+      margin: 0 auto;
+      min-height: calc(100vh - 90px);
+      height: calc(100vh - 90px);
+      max-height: 920px;
+      display: flex;
+      flex-direction: row;
+      gap: 10px;
+    }
+
+    .hero-left {
+      flex: 1 0 0;
+      padding: 36px 28px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .hero-eyebrow {
+      font-size: 13px;
+      color: var(--body);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-center-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 22px;
+      max-width: 560px;
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.48;
+      letter-spacing: -0.015em;
+      color: var(--body);
+      max-width: 410px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .hero-thumbs {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .hero-thumb {
+      flex: 1 0 0;
+      height: 112px;
+      border-radius: var(--r-card);
+      overflow: hidden;
+      background: var(--surface-light);
+      position: relative;
+      display: block;
+    }
+
+    .hero-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hero-thumb:hover img { transform: scale(1.06); }
+
+    .hero-aurora-panel {
+      flex: 1.15 0 0;
+      position: relative;
+      border-radius: var(--r-panel);
+      overflow: hidden;
+      background: var(--red-deep);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: flex-end;
+    }
+
+    .hero-aurora-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-float-card {
+      position: relative;
+      z-index: 2;
+      width: 300px;
+      background: var(--paper);
+      border-radius: var(--r-panel);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hero-float-card:hover { transform: translateY(-4px); }
+
+    .hero-float-thumb {
+      width: 100%;
+      height: 190px;
+      border-radius: var(--r-card);
+      overflow: hidden;
+      background: var(--surface-light);
+    }
+    .hero-float-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 460ms ease;
+    }
+    .hero-float-card:hover .hero-float-thumb img { transform: scale(1.04); }
+
+    .hero-float-meta {
+      padding: 0 6px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .hero-float-meta span:last-child {
+      font-size: 12.5px;
+      font-weight: 400;
+      color: var(--body);
+    }
+
+    /* 2. STATEMENT SECTION WITH INLINE CYCLING PHOTO PILLS (AURELLE SECTION 1) */
+    .statement-wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 2.75vw, 2.35rem);
+      font-weight: 500;
+      line-height: 1.32;
+      letter-spacing: -0.036em;
+      color: var(--ink);
+    }
+
+    .inline-pill-loop {
+      position: relative;
+      display: inline-block;
+      width: 92px;
+      height: 40px;
+      border-radius: var(--r-capsule);
+      overflow: hidden;
+      vertical-align: -0.18em;
+      margin: 0 6px;
+      background: var(--surface-light);
+    }
+
+    .inline-pill-loop--lg {
+      width: 104px;
+      height: 46px;
+    }
+
+    .inline-pill-loop img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 700ms ease;
+    }
+    .inline-pill-loop img.is-active { opacity: 1; }
+
+    /* 3. SELECTED WORK — ASYMMETRIC BENTO MOSAIC (AURELLE SECTION 2) */
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .bento-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bento-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .bento-row--tall { height: 610px; }
+    .bento-row--mid { height: 490px; }
+    .bento-row--wide { height: 460px; }
+
+    .bento-col-wide { flex: 1.6 0 0; min-width: 0; }
+    .bento-col-std { flex: 1 0 0; min-width: 0; }
+    .bento-col-full { flex: 1 0 100%; min-width: 0; }
+
+    .project-card {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .bento-img-wrap {
+      position: relative;
+      flex: 1 0 0;
+      min-height: 0;
+      border-radius: var(--r-card);
+      overflow: hidden;
+      background: var(--surface-light);
+    }
+
+    .bento-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .project-card:hover .bento-img-wrap img {
+      transform: scale(1.035);
+    }
+
+    /* AURELLE SIGNATURE WIPE COVER REVEAL (INTERSECTION-SAFE ACROSS ALL VIEWPORTS) */
+    .wipe-cover {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      background: var(--paper);
+      pointer-events: none;
+      transform: translateY(0%);
+      transition: transform 950ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .wipe-cover.is-revealed {
+      transform: translateY(105%);
+    }
+
+    .project-hover-chip {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--r-pill);
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: opacity 220ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .project-card:hover .project-hover-chip,
+    .project-card:focus-visible .project-hover-chip {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .project-caption {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 0 2px;
+    }
+
+    .project-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .live-badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--red);
+      flex-shrink: 0;
+    }
+
+    .project-meta {
+      font-size: 13px;
+      color: var(--body);
+      text-align: right;
+    }
+
+    /* 4. SERVICES — STICKY PROCESS CARD + 3 LARGE SERVICE ROWS (AURELLE SECTION 3) */
+    .services-split {
+      display: flex;
+      gap: 56px;
+      align-items: flex-start;
+      padding-top: 10px;
+    }
+
+    .process-sticky-card {
+      width: 420px;
+      flex-shrink: 0;
+      height: 600px;
+      position: sticky;
+      top: 96px;
+      border-radius: var(--r-panel);
+      overflow: hidden;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .process-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.92;
+    }
+
+    .process-inner {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .process-steps {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .process-step-row {
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 14px 0;
+      display: flex;
+      gap: 14px;
+      align-items: baseline;
+    }
+
+    .process-step-num {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.62);
+      width: 24px;
+      flex-shrink: 0;
+    }
+
+    .process-step-title {
+      font-size: 15.5px;
+      font-weight: 500;
+      color: var(--paper);
+      display: block;
+    }
+    .process-step-sub {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .services-list {
+      flex: 1 0 0;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-row {
+      border-top: 1px solid var(--line);
+      padding: 32px 0 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .service-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .service-row-title {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+    .service-idx {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--red);
+    }
+
+    .service-tags {
+      font-size: 13px;
+      color: var(--body);
+      margin-top: 6px;
+    }
+
+    .service-desc {
+      max-width: 440px;
+      font-size: 15px;
+      color: var(--body);
+      line-height: 1.5;
+    }
+
+    .service-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .service-pair-img {
+      position: relative;
+      height: 360px;
+      border-radius: var(--r-card);
+      overflow: hidden;
+      background: var(--surface-light);
+    }
+    .service-pair-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* 5. PRINCIPLES AUTOPLAY GRADIENT SLIDER (AURELLE SECTION 4 — TRUTHFUL ADAPTATION) */
+    .principles-slider {
+      position: relative;
+      max-width: 1520px;
+      margin: 0 auto;
+      min-height: 600px;
+      border-radius: var(--r-slider);
+      overflow: hidden;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 48px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      gap: 28px;
+    }
+
+    .principles-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .principles-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 980px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      margin: auto 0;
+    }
+
+    .slider-counter {
+      position: relative;
+      z-index: 2;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .slider-quote {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+      line-height: 1.22;
+      letter-spacing: -0.035em;
+      color: var(--paper);
+      min-height: 3.6em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 260ms ease;
+    }
+
+    .slider-sub {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.78);
+      max-width: 580px;
+    }
+
+    .slider-controls-wrap {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .slider-bars {
+      width: min(300px, 78vw);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .slider-bar-btn {
+      height: 4px;
+      border-radius: 4px;
+      border: none;
+      background: rgba(255, 255, 255, 0.28);
+      cursor: pointer;
+      padding: 0;
+      overflow: hidden;
+      position: relative;
+    }
+    .slider-bar-btn.is-active {
+      background: var(--paper);
+    }
+
+    .slider-arrows {
+      display: flex;
+      gap: 10px;
+    }
+
+    .slider-arrow-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--r-capsule);
+      border: none;
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--paper);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 180ms ease;
+    }
+    .slider-arrow-btn:hover { background: var(--red); }
+
+    /* 6. TRAJECTORY & FOCUS — 4-COLUMN HOVER FLOOD CARDS (AURELLE SECTION 5) */
+    .roles-grid {
+      display: flex;
+      gap: 10px;
+    }
+
+    .role-card {
+      position: relative;
+      flex: 1 0 0;
+      min-width: 0;
+      height: 400px;
+      border-radius: var(--r-panel);
+      background: var(--surface-light);
+      padding: 28px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: flex 440ms cubic-bezier(0.22, 1, 0.36, 1), color 260ms ease;
+      cursor: default;
+    }
+
+    .role-card-flood {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 380ms ease;
+    }
+    .role-card-flood img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.06);
+      transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .role-card-flood::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(11, 9, 9, 0.56) 0%, rgba(92, 10, 18, 0.72) 100%);
+    }
+
+    .role-card:hover {
+      flex: 1.8 0 0;
+      color: var(--paper);
+    }
+    .role-card:hover .role-card-flood { opacity: 1; }
+    .role-card:hover .role-card-flood img { transform: scale(1); }
+
+    .role-top, .role-bottom {
+      position: relative;
+      z-index: 2;
+    }
+
+    .role-date {
+      font-size: 13px;
+      color: var(--body);
+      transition: color 240ms ease;
+    }
+    .role-card:hover .role-date { color: rgba(255, 255, 255, 0.78); }
+
+    .role-name {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: -0.035em;
+      margin-bottom: 4px;
+    }
+
+    .role-sub {
+      font-size: 14.5px;
+      color: var(--body);
+      transition: color 240ms ease;
+    }
+    .role-card:hover .role-sub { color: rgba(255, 255, 255, 0.86); }
+
+    /* 7. ABOUT INLINE STORY (AURELLE SECTION 6) */
+    .about-block {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 28px;
+    }
+
+    .about-story {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3vw, 2.55rem);
+      font-weight: 500;
+      line-height: 1.3;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      padding: 18px 0;
+    }
+
+    /* 8. CONTACT V2 CRIMSON DARKROOM PANEL (AURELLE SECTION 7) */
+    .contact-panel {
+      position: relative;
+      max-width: 1520px;
+      margin: 0 auto;
+      min-height: 580px;
+      border-radius: var(--r-panel);
+      overflow: hidden;
+      background: var(--ink);
+      color: var(--paper);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .contact-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .contact-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+      padding: 96px 32px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .contact-eyebrow {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .contact-sub {
+      font-size: 16px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.86);
+      max-width: 520px;
+    }
+
+    .contact-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 6px;
+    }
+
+    .copy-feedback {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.85);
+      min-height: 1.2em;
+    }
+
+    /* 9. FOOTER — LEFT INFO PANEL + RIGHT 2x3 BENTO IMAGE GRID (AURELLE EXACT) */
+    .site-footer {
+      padding: 10px;
+      margin-top: 10px;
+    }
+
+    .footer-split {
+      max-width: 1520px;
+      margin: 0 auto;
+      min-height: 540px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .footer-left-card {
+      flex: 1 0 0;
+      background: var(--surface-light);
+      border-radius: var(--r-card);
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 36px;
+    }
+
+    .footer-cols {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .footer-col h4 {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--body);
+    }
+
+    .footer-col a {
+      color: var(--ink);
+      text-decoration: none;
+      transition: color 180ms ease;
+    }
+    .footer-col a:hover { color: var(--red); }
+
+    .footer-bento {
+      flex: 1.2 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-bento-row {
+      flex: 1 0 0;
+      display: flex;
+      gap: 10px;
+      min-height: 250px;
+    }
+
+    .footer-tile {
+      position: relative;
+      border-radius: var(--r-card);
+      overflow: hidden;
+      background: var(--surface-light);
+    }
+    .footer-tile--w { flex: 1.6 0 0; }
+    .footer-tile--s { flex: 1 0 0; }
+
+    .footer-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 540ms ease;
+    }
+    .footer-tile:hover img { transform: scale(1.05); }
+
+    /* TABLET BREAKPOINT (<= 1199px) */
+    @media (max-width: 1199px) {
+      main { gap: 116px; }
+      .hero-split {
+        flex-direction: column;
+        height: auto;
+        min-height: auto;
+        max-height: none;
+      }
+      .hero-left { flex: none; width: 100%; padding: 24px 16px 12px; gap: 32px; }
+      .hero-aurora-panel { flex: none; width: 100%; min-height: 520px; }
+
+      .bento-row--tall, .bento-row--mid, .bento-row--wide { height: 420px; }
+
+      .services-split { flex-direction: column; gap: 32px; }
+      .process-sticky-card { width: 100%; height: auto; min-height: 460px; position: relative; top: auto; }
+
+      .roles-grid { flex-wrap: wrap; }
+      .role-card { flex: 1 1 calc(50% - 10px); min-width: 260px; height: 320px; }
+      .role-card:hover { flex: 1 1 calc(50% - 10px); }
+
+      .footer-split { flex-direction: column; min-height: auto; }
+      .footer-bento-row { min-height: 200px; }
+    }
+
+    /* MOBILE POLISH (390x844) */
+    @media (max-width: 780px) {
+      main { gap: 84px; }
+      .header-bar { padding: 14px 14px; height: 64px; gap: 8px; }
+      .brand-mark { font-size: 20px; }
+      .pill-btn--aurora .roll-clip { font-size: 13px; }
+      .pill-btn--aurora { padding: 8px 13px; }
+      .menu-toggle-pill { padding: 8px 13px; font-size: 12.5px; }
+      .lang-opt { padding: 4px 8px; font-size: 11px; }
+
+      .hero-section { padding: 72px 10px 10px; }
+      .hero-left { padding: 14px 8px 4px; gap: 26px; }
+      .hero-thumbs { gap: 8px; }
+      .hero-thumb { height: 84px; }
+      .hero-aurora-panel { min-height: 400px; padding: 16px; }
+      .hero-float-card { width: 100%; }
+      .hero-float-thumb { height: 170px; }
+
+      .inline-pill-loop { width: 72px; height: 32px; }
+      .inline-pill-loop--lg { width: 82px; height: 36px; }
+
+      .bento-row { flex-direction: column; height: auto !important; gap: 22px; }
+      .bento-col-wide, .bento-col-std, .bento-col-full { flex: none; width: 100%; }
+      .bento-img-wrap { aspect-ratio: 4 / 3; flex: none; width: 100%; }
+      .project-caption { flex-direction: column; gap: 3px; }
+      .project-meta { text-align: left; }
+
+      .service-pair { grid-template-columns: 1fr; }
+      .service-pair-img { height: 240px; }
+
+      .principles-slider { min-height: 500px; padding: 34px 20px; }
+
+      .role-card { flex: 1 1 100%; height: 240px; padding: 22px; }
+      .roles-hint-desktop { display: none; }
+
+      .contact-panel { min-height: 460px; }
+      .contact-inner { padding: 64px 20px; }
+
+      .footer-left-card { flex: none; width: 100%; padding: 26px 20px; }
+      .footer-bento { flex: none; width: 100%; }
+      .footer-cols { grid-template-columns: 1fr 1fr; gap: 20px; }
+      .footer-bento-row { flex: none; height: 150px; min-height: 150px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .wipe-cover { display: none !important; }
+      * { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 0. FULL-WIDTH FIXED HEADER + EXPANDABLE 2-COL DRAWER (AURELLE EXACT) -->
+  <header class="site-header" id="site-header">
+    <div class="header-bar">
+      <a href="#" class="brand-mark" aria-label="Alexis Home">Alexis<span class="red-dot">.</span></a>
+      <div class="header-spacer"></div>
+
+      <div class="lang-toggle" role="group" aria-label="Idioma / Language">
+        <button type="button" class="lang-opt" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" class="lang-opt" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+
+      <a href="#contact" class="pill-btn pill-btn--aurora">
+        <span class="roll-clip">
+          <span class="roll-track">
+            <span data-i18n="nav_talk">Hablemos</span>
+            <span data-i18n="nav_talk" aria-hidden="true">Hablemos</span>
+          </span>
+        </span>
+        <i data-lucide="arrow-up-right" width="15" height="15"></i>
+      </a>
+
+      <button type="button" class="menu-toggle-pill" id="menu-toggle-btn" aria-expanded="false" aria-controls="header-drawer">
+        <span class="menu-plus" aria-hidden="true"></span>
+        <span id="menu-btn-label" data-i18n="nav_menu">Menú</span>
+      </button>
+    </div>
+
+    <div class="header-drawer" id="header-drawer" aria-hidden="true">
+      <div class="drawer-grid">
+        <ul class="drawer-nav">
+          <li><a href="#work" class="js-drawer-link"><span class="drawer-num">01</span><span data-i18n="drawer_work">Proyectos</span></a></li>
+          <li><a href="#services" class="js-drawer-link"><span class="drawer-num">02</span><span data-i18n="drawer_services">Servicios</span></a></li>
+          <li><a href="#about" class="js-drawer-link"><span class="drawer-num">03</span><span data-i18n="drawer_about">Sobre mí</span></a></li>
+          <li><a href="#contact" class="js-drawer-link"><span class="drawer-num">04</span><span data-i18n="drawer_contact">Contacto</span></a></li>
+        </ul>
+
+        <div class="drawer-aside">
+          <div class="drawer-status-box">
+            <span class="status-dot-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span data-i18n="drawer_avail">Disponible · Puerto Vallarta, MX</span>
+            </span>
+            <p class="t-caption" style="font-size:14.5px;color:var(--ink);" data-i18n="drawer_note">
+              Abierto a roles de tiempo completo en Diseño/Desarrollo Web y proyectos seleccionados para marcas.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <a href="mailto:alexisgonzalezfrias@gmail.com?subject=Contacto%20Portafolio" class="pill-btn pill-btn--crimson">
+                <span data-i18n="cta_email">Enviar correo</span>
+                <i data-lucide="arrow-up-right" width="14" height="14"></i>
+              </a>
+              <a href="#work" class="pill-btn js-drawer-link" data-i18n="cta_work">Ver proyectos</a>
+            </div>
+          </div>
+
+          <div class="drawer-socials">
+            <a href="https://github.com/Alexisgfrias" target="_blank" rel="noopener noreferrer" class="roll-link">
+              <span class="roll-clip"><span class="roll-track"><span>GitHub</span><span aria-hidden="true">GitHub</span></span></span>
+              <i data-lucide="arrow-up-right" width="14" height="14"></i>
+            </a>
+            <a href="https://panipizza.vercel.app/" target="_blank" rel="noopener noreferrer" class="roll-link">
+              <span class="roll-clip"><span class="roll-track"><span>Panipizza Live</span><span aria-hidden="true">Panipizza Live</span></span></span>
+              <i data-lucide="arrow-up-right" width="14" height="14"></i>
+            </a>
+            <a href="mailto:alexisgonzalezfrias@gmail.com" class="roll-link">
+              <span class="roll-clip"><span class="roll-track"><span>alexisgonzalezfrias@gmail.com</span><span aria-hidden="true">alexisgonzalezfrias@gmail.com</span></span></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO — SPLIT GRADIENT · CRIMSON AURORA -->
+    <section class="hero-section">
+      <div class="hero-split">
+        <div class="hero-left">
+          <div class="hero-eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="hero_eyebrow">Alexis — Diseñador &amp; Desarrollador Web, Puerto Vallarta, MX</span>
+          </div>
+
+          <div class="hero-center-copy">
+            <h1 class="t-h1" data-i18n-html="hero_h1">Diseño y desarrollo web, con precisión<span class="red-dot">.</span></h1>
+            <p class="hero-sub" data-i18n="hero_sub">
+              Diseño interfaces UI/UX y construyo sitios web rápidos y responsivos para marcas — desde la arquitectura visual hasta el código listo para producción.
+            </p>
+            <div class="hero-actions">
+              <a href="#contact" class="pill-btn">
+                <span class="roll-clip">
+                  <span class="roll-track">
+                    <span data-i18n="hero_cta">Contactar ahora</span>
+                    <span data-i18n="hero_cta" aria-hidden="true">Contactar ahora</span>
+                  </span>
+                </span>
+                <i data-lucide="arrow-up-right" width="15" height="15"></i>
+              </a>
+              <a href="#work" class="roll-link" style="color:var(--body);">
+                <span class="roll-clip">
+                  <span class="roll-track">
+                    <span data-i18n="hero_cta_sec">Explorar 9 proyectos</span>
+                    <span data-i18n="hero_cta_sec" aria-hidden="true">Explorar 9 proyectos</span>
+                  </span>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-thumbs" aria-label="Vista previa de proyectos">
+            <a href="./projects/kora-longevity-clinic/index.html" target="_blank" rel="noopener noreferrer" class="hero-thumb" aria-label="Abrir KŌRA Longevity Clinic">
+              <img src="./assets/images/kora-hero-profile.jpg" alt="KŌRA Longevity Clinic" fetchpriority="high" decoding="async" />
+            </a>
+            <a href="./projects/vesper-sleep-sanctuary/index.html" target="_blank" rel="noopener noreferrer" class="hero-thumb" aria-label="Abrir VESPER Sleep Sanctuary">
+              <img src="./assets/images/vesper-hero-water.jpg" alt="VESPER Sleep Sanctuary" fetchpriority="high" decoding="async" />
+            </a>
+            <a href="./projects/naturalab-suplementos/index.html" target="_blank" rel="noopener noreferrer" class="hero-thumb" aria-label="Abrir NaturaLab Botica">
+              <img src="./assets/images/naturalab-hero-editorial.jpg" alt="NaturaLab Botica Clínica" fetchpriority="high" decoding="async" />
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-aurora-panel">
+          <img class="hero-aurora-bg" src="./assets/images/portfolio-red-aurora.jpg" alt="" aria-hidden="true" fetchpriority="high" decoding="async" />
+
+          <a href="https://panipizza.vercel.app/" target="_blank" rel="noopener noreferrer" class="hero-float-card">
+            <div class="hero-float-thumb">
+              <img src="./assets/images/portfolio-panipizza.jpg" alt="Panipizza Puerto Vallarta — Sitio comercial en vivo" fetchpriority="high" decoding="async" />
+            </div>
+            <div class="hero-float-meta">
+              <span style="display:inline-flex;align-items:center;gap:7px;">
+                <span class="live-badge-dot" aria-hidden="true"></span>
+                <span>Panipizza</span>
+              </span>
+              <span data-i18n="hero_card_meta">Sitio en vivo · 2026</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. EDITORIAL STATEMENT WITH INLINE CYCLING PHOTO PILLS -->
+    <section class="sec-pad" aria-label="Enfoque">
+      <div class="statement-wrap">
+        <span data-i18n="stmt_1">Cada marca merece</span>
+        <span class="inline-pill-loop js-pill-loop" data-delay="0" aria-hidden="true">
+          <img class="is-active" src="./assets/images/portfolio-panipizza.jpg" alt="" loading="lazy" decoding="async" />
+          <img src="./assets/images/forma-hero-studio.jpg" alt="" loading="lazy" decoding="async" />
+          <img src="./assets/images/lumina-cevora-hero.jpg" alt="" loading="lazy" decoding="async" />
+        </span>
+        <span data-i18n="stmt_2">una presencia clara.</span>
+        <span class="inline-pill-loop js-pill-loop" data-delay="1100" aria-hidden="true">
+          <img class="is-active" src="./assets/images/kora-mri-suite.jpg" alt="" loading="lazy" decoding="async" />
+          <img src="./assets/images/vesper-float-chamber.jpg" alt="" loading="lazy" decoding="async" />
+          <img src="./assets/images/aura-hero-sauna.jpg" alt="" loading="lazy" decoding="async" />
+        </span>
+        <span data-i18n="stmt_3">Combino criterio visual UI/UX, maquetación responsive</span>
+        <span class="inline-pill-loop js-pill-loop" data-delay="2200" aria-hidden="true">
+          <img class="is-active" src="./assets/images/soma-hero-architecture.jpg" alt="" loading="lazy" decoding="async" />
+          <img src="./assets/images/naturalab-scoop-ritual.jpg" alt="" loading="lazy" decoding="async" />
+          <img src="./assets/images/verde-hero-sensory.jpg" alt="" loading="lazy" decoding="async" />
+        </span>
+        <span data-i18n="stmt_4">y código limpio para construir sitios rápidos que se recuerdan.</span>
+      </div>
+    </section>
+
+    <!-- 3. SELECTED WORK — ASYMMETRIC BENTO MOSAIC (ALL 9 VERIFIED PROJECTS) -->
+    <section id="work" class="sec-pad">
+      <div class="shell">
+        <div class="sec-head">
+          <h2 class="t-h2" data-i18n="work_title">Trabajo seleccionado</h2>
+          <span class="t-caption" data-i18n="work_sub">9 proyectos · 1 sitio comercial en vivo + 8 casos de estudio (2026)</span>
+        </div>
+
+        <div class="bento-stack">
+          <!-- ROW 1: 1.6fr / 1fr -->
+          <div class="bento-row bento-row--tall">
+            <div class="bento-col-wide">
+              <a href="https://panipizza.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-card">
+                <div class="bento-img-wrap">
+                  <div class="wipe-cover" aria-hidden="true"></div>
+                  <span class="project-hover-chip"><span data-i18n="chip_live">Abrir sitio en vivo</span> <i data-lucide="arrow-up-right" width="14" height="14"></i></span>
+                  <img src="./assets/images/portfolio-panipizza.jpg" alt="Panipizza — Sitio web comercial en Puerto Vallarta" loading="lazy" decoding="async" />
+                </div>
+                <div class="project-caption">
+                  <span class="project-title"><span class="live-badge-dot" aria-hidden="true"></span>Panipizza</span>
+                  <span class="project-meta" data-i18n="p_panipizza">Sitio comercial en vivo · React, TypeScript &amp; Vercel · 2026</span>
+                </div>
+              </a>
+            </div>
+
+            <div class="bento-col-std">
+              <a href="./projects/kora-longevity-clinic/index.html" target="_blank" rel="noopener noreferrer" class="project-card">
+                <div class="bento-img-wrap">
+                  <div class="wipe-cover" aria-hidden="true"></div>
+                  <span class="project-hover-chip"><span data-i18n="chip_case">Ver proyecto</span> <i data-lucide="arrow-up-right" width="14" height="14"></i></span>
+                  <img src="./assets/images/kora-hero-profile.jpg" alt="KŌRA Longevity Clinic — Caso de estudio" loading="lazy" decoding="async" />
+                </div>
+                <div class="project-caption">
+                  <span class="project-title">KŌRA Longevity</span>
+                  <span class="project-meta" data-i18n="p_kora">Caso de estudio · Clínica privada · Webflow UI/UX</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- ROW 2: 1fr / 1.6fr -->
+          <div class="bento-row bento-row--mid">
+            <div class="bento-col-std">
+              <a href="./projects/vesper-sleep-sanctuary/index.html" target="_blank" rel="noopener noreferrer" class="project-card">
+                <div class="bento-img-wrap">
+                  <div class="wipe-cover" aria-hidden="true"></div>
+                  <span class="project-hover-chip"><span data-i18n="chip_case">Ver proyecto</span> <i data-lucide="arrow-up-right" width="14" height="14"></i></span>
+                  <img src="./assets/images/vesper-hero-water.jpg" alt="VESPER Sleep & Sound Sanctuary — Caso de estudio" loading="lazy" decoding="async" />
+                </div>
+                <div class="project-caption">
+                  <span class="project-title">VESPER Sanctuary</span>
+                  <span class="project-meta" data-i18n="p_vesper">Caso de estudio · Sueño &amp; sonido · WordPress UI/UX</span>
+                </div>
+              </a>
+            </div>
+
+            <div class="bento-col-wide">
+              <a href="./projects/naturalab-suplementos/index.html" target="_blank" rel="noopener noreferrer" class="project-card">
+                <div class="bento-img-wrap">
+                  <div class="wipe-cover" aria-hidden="true"></div>
+                  <span class="project-hover-chip"><span data-i18n="chip_case">Ver proyecto</span> <i data-lucide="arrow-up-right" width="14" height="14"></i></span>
+                  <img src="./assets/images/naturalab-hero-editorial.jpg" alt="NaturaLab Botica Clínica — E-commerce D2C" loading="lazy" decoding="async" />
+                </div>
+                <div class="project-caption">
+                  <span class="project-title">NaturaLab Botica</span>
+                  <span class="project-meta" data-i18n="p_naturalab">Caso de estudio · E-commerce D2C · WordPress UI/UX</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- ROW 3: 1.6fr / 1fr -->
+          <div class="bento-row bento-row--tall">
+            <div class="bento-col-wide">
+              <a href="./projects/soma-corporate-wellness/index.html" target="_blank" rel="noopener noreferrer" class="project-card">
+                <div class="bento-img-wrap">
+                  <div class="wipe-cover" aria-hidden="true"></div>
+                  <span class="project-hover-chip"><span data-i18n="chip_case">Ver proyecto</span> <i data-lucide="arrow-up-right" width="14" height="14"></i></span>
+                  <img src="./assets/images/soma-hero-architecture.jpg" alt="SOMA Enterprise Workforce Health — Plataforma B2B" loading="lazy" decoding="async" />
+                </div>
+                <div class="project-caption">
+                  <span class="project-title">SOMA Enterprise</span>
+                  <span class="project-meta" data-i18n="p_soma">Caso de estudio · Plataforma B2B · WordPress UI/UX</span>
+                </div>
+              </a>
+            </div>
+
+            <div class="bento-col-std">
+              <a href="./projects/forma-pilates-atelier/index.html" target="_blank" rel="noopener noreferrer" class="project-card">
+                <div class="bento-img-wrap">
+                  <div class="wipe-cover" aria-hidden="true"></div>
+                  <span class="project-hover-chip"><span data-i18n="chip_case">Ver proyecto</span> <i data-lucide="arrow-up-right" width="14" height="14"></i></span>
+                  <img src="./assets/images/forma-hero-studio.jpg" alt="Forma Pilates Atelier — Estudio boutique" loading="lazy" decoding="async" />
+                </div>
+                <div class="project-caption">
+                  <span class="project-title">Forma Pilates</span>
+                  <span class="project-meta" data-i18n="p_forma">Caso de estudio · Estudio boutique · Webflow UI/UX</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- ROW 4: 1fr / 1.6fr -->
+          <div class="bento-row bento-row--mid">
+            <div class="bento-col-std">
+              <a href="./projects/aura-breath-and-recovery/index.html" target="_blank" rel="noopener noreferrer" class="project-card">
+                <div class="bento-img-wrap">
+                  <div class="wipe-cover" aria-hidden="true"></div>
+                  <span class="project-hover-chip"><span data-i18n="chip_case">Ver proyecto</span> <i data-lucide="arrow-up-right" width="14" height="14"></i></span>
+                  <img src="./assets/images/aura-hero-sauna.jpg" alt="AURA° Breath & Recovery — Sauna infrarrojo y contraste térmico" loading="lazy" decoding="async" />
+                </div>
+                <div class="project-caption">
+                  <span class="project-title">AURA&deg; Recovery</span>
+                  <span class="project-meta" data-i18n="p_aura">Caso de estudio · Contraste térmico · Webflow UI/UX</span>
+                </div>
+              </a>
+            </div>
+
+            <div class="bento-col-wide">
+              <a href="./projects/clinica-lumina-derma/index.html" target="_blank" rel="noopener noreferrer" class="project-card">
+                <div class="bento-img-wrap">
+                  <div class="wipe-cover" aria-hidden="true"></div>
+                  <span class="project-hover-chip"><span data-i18n="chip_case">Ver proyecto</span> <i data-lucide="arrow-up-right" width="14" height="14"></i></span>
+                  <img src="./assets/images/lumina-cevora-hero.jpg" alt="Lumina Clínica Dermatológica — Caso de estudio" loading="lazy" decoding="async" />
+                </div>
+                <div class="project-caption">
+                  <span class="project-title">Lumina Derma</span>
+                  <span class="project-meta" data-i18n="p_lumina">Caso de estudio · Clínica dermatológica · WordPress UI/UX</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- ROW 5: FULL-WIDTH EDITORIAL FEATURE -->
+          <div class="bento-row bento-row--wide">
+            <div class="bento-col-full">
+              <a href="./projects/verde-puro-botanicals/index.html" target="_blank" rel="noopener noreferrer" class="project-card">
+                <div class="bento-img-wrap">
+                  <div class="wipe-cover" aria-hidden="true"></div>
+                  <span class="project-hover-chip"><span data-i18n="chip_case">Ver proyecto</span> <i data-lucide="arrow-up-right" width="14" height="14"></i></span>
+                  <img src="./assets/images/verde-hero-sensory.jpg" alt="Verde Puro Botanicals — Dermocosmética botánica" loading="lazy" decoding="async" />
+                </div>
+                <div class="project-caption">
+                  <span class="project-title">Verde Puro Botanicals</span>
+                  <span class="project-meta" data-i18n="p_verde">Caso de estudio · Dermocosmética botánica · Webflow UI/UX</span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SERVICES — STICKY PROCESS CARD + 3 LARGE SERVICE ROWS (AURELLE SECTION 3) -->
+    <section id="services" class="sec-pad">
+      <div class="shell">
+        <div class="sec-head">
+          <h2 class="t-h2" data-i18n="srv_title">Servicios</h2>
+          <span class="t-caption" data-i18n="srv_sub">Tres frentes que cubro de principio a fin</span>
+        </div>
+
+        <div class="services-split">
+          <aside class="process-sticky-card">
+            <img class="process-bg" src="./assets/images/portfolio-red-darkroom.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+            <div class="process-inner">
+              <div>
+                <span style="font-size:13px;color:rgba(255,255,255,0.68);display:block;margin-bottom:10px;" data-i18n="proc_eyebrow">Cómo trabajo</span>
+                <h3 class="t-h2" style="color:var(--paper);" data-i18n="proc_h3">Del primer boceto en Figma al sitio publicado.</h3>
+              </div>
+
+              <div class="process-steps">
+                <div class="process-step-row">
+                  <span class="process-step-num">01</span>
+                  <div>
+                    <span class="process-step-title" data-i18n="proc_1_t">Estructura &amp; UI/UX</span>
+                    <span class="process-step-sub" data-i18n="proc_1_s">Arquitectura, jerarquía y diseño responsive</span>
+                  </div>
+                </div>
+                <div class="process-step-row">
+                  <span class="process-step-num">02</span>
+                  <div>
+                    <span class="process-step-title" data-i18n="proc_2_t">Desarrollo &amp; CMS</span>
+                    <span class="process-step-sub" data-i18n="proc_2_s">HTML, CSS, JS, Webflow, WordPress y React</span>
+                  </div>
+                </div>
+                <div class="process-step-row">
+                  <span class="process-step-num">03</span>
+                  <div>
+                    <span class="process-step-title" data-i18n="proc_3_t">Optimización &amp; QA</span>
+                    <span class="process-step-sub" data-i18n="proc_3_s">Velocidad, SEO on-page, formularios y móvil</span>
+                  </div>
+                </div>
+              </div>
+
+              <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+                <a href="mailto:alexisgonzalezfrias@gmail.com?subject=Proyecto%20Web" class="pill-btn pill-btn--light">
+                  <span class="roll-clip">
+                    <span class="roll-track">
+                      <span data-i18n="cta_email">Enviar correo</span>
+                      <span data-i18n="cta_email" aria-hidden="true">Enviar correo</span>
+                    </span>
+                  </span>
+                  <i data-lucide="arrow-up-right" width="14" height="14"></i>
+                </a>
+                <span style="font-size:12.5px;color:rgba(255,255,255,0.72);" data-i18n="proc_foot">Puerto Vallarta, MX</span>
+              </div>
+            </div>
+          </aside>
+
+          <div class="services-list">
+            <article class="service-row">
+              <div class="service-row-top">
+                <div>
+                  <div class="service-row-title">
+                    <span class="service-idx">01</span>
+                    <h3 class="t-h3" data-i18n="s1_t">Diseño UI/UX &amp; Sistemas Visuales</h3>
+                  </div>
+                  <p class="service-tags" data-i18n="s1_tags">Figma · Wireframes · Tipografía editorial · Responsive</p>
+                </div>
+                <p class="service-desc" data-i18n="s1_desc">
+                  Diseño interfaces limpias centradas en la legibilidad, el ritmo visual y la identidad de cada marca, probadas desde escritorio hasta pantallas móviles de 390px.
+                </p>
+              </div>
+              <div class="service-pair">
+                <div class="service-pair-img">
+                  <div class="wipe-cover" aria-hidden="true"></div>
+                  <img src="./assets/images/forma-mindful-practice.jpg" alt="Diseño editorial Forma Pilates" loading="lazy" decoding="async" />
+                </div>
+                <div class="service-pair-img">
+                  <div class="wipe-cover" aria-hidden="true"></div>
+                  <img src="./assets/images/lumina-cevora-dropper.jpg" alt="Dirección visual Lumina Derma" loading="lazy" decoding="async" />
+                </div>
+              </div>
+            </article>
+
+            <article class="service-row">
+              <div class="service-row-top">
+                <div>
+                  <div class="service-row-title">
+                    <span class="service-idx">02</span>
+                    <h3 class="t-h3" data-i18n="s2_t">Maquetación Web &amp; Sitios de Marca</h3>
+                  </div>
+                  <p class="service-tags" data-i18n="s2_tags">Landing pages · Sitios corporativos · Webflow · WordPress · React</p>
+                </div>
+                <p class="service-desc" data-i18n="s2_desc">
+                  Desarrollo páginas rápidas con HTML semántico, CSS moderno, animaciones cuidadas con GSAP y Lenis, y arquitecturas listas para escalar en WordPress, Webflow o React.
+                </p>
+              </div>
+              <div class="service-pair">
+                <div class="service-pair-img">
+                  <div class="wipe-cover" aria-hidden="true"></div>
+                  <img src="./assets/images/naturalab-scoop-ritual.jpg" alt="Experiencia E-commerce NaturaLab" loading="lazy" decoding="async" />
+                </div>
+                <div class="service-pair-img">
+                  <div class="wipe-cover" aria-hidden="true"></div>
+                  <img src="./assets/images/kora-mri-suite.jpg" alt="Arquitectura clínica KŌRA" loading="lazy" decoding="async" />
+                </div>
+              </div>
+            </article>
+
+            <article class="service-row">
+              <div class="service-row-top">
+                <div>
+                  <div class="service-row-title">
+                    <span class="service-idx">03</span>
+                    <h3 class="t-h3" data-i18n="s3_t">Conversión, Rendimiento &amp; SEO On-Page</h3>
+                  </div>
+                  <p class="service-tags" data-i18n="s3_tags">Formularios validados · Velocidad · Schema JSON-LD · Seguridad</p>
+                </div>
+                <p class="service-desc" data-i18n="s3_desc">
+                  Optimizo imágenes, tiempos de carga, metadatos SEO, formularios de reserva y compra validados, y cabeceras HTTP de seguridad para que el sitio funcione bien en producción.
+                </p>
+              </div>
+              <div class="service-pair">
+                <div class="service-pair-img">
+                  <div class="wipe-cover" aria-hidden="true"></div>
+                  <img src="./assets/images/soma-thriving-after.jpg" alt="Sistema B2B SOMA Enterprise" loading="lazy" decoding="async" />
+                </div>
+                <div class="service-pair-img">
+                  <div class="wipe-cover" aria-hidden="true"></div>
+                  <img src="./assets/images/vesper-float-chamber.jpg" alt="Experiencia sensorial VESPER" loading="lazy" decoding="async" />
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PRINCIPLES AUTOPLAY CRIMSON SLIDER (TRUTHFUL ADAPTATION OF AURELLE SECTION 4) -->
+    <section class="sec-pad" aria-label="Principios de trabajo">
+      <div class="principles-slider" id="principles-slider">
+        <img class="principles-bg" src="./assets/images/portfolio-red-slider.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+
+        <div class="slider-counter" id="slider-counter">01 / 05</div>
+
+        <div class="principles-content">
+          <p class="slider-quote" id="slider-quote"></p>
+          <p class="slider-sub" id="slider-sub"></p>
+        </div>
+
+        <div class="slider-controls-wrap">
+          <div class="slider-bars" id="slider-bars" role="tablist" aria-label="Principios de trabajo">
+            <button type="button" class="slider-bar-btn is-active" data-slide="0" aria-label="Principio 1"></button>
+            <button type="button" class="slider-bar-btn" data-slide="1" aria-label="Principio 2"></button>
+            <button type="button" class="slider-bar-btn" data-slide="2" aria-label="Principio 3"></button>
+            <button type="button" class="slider-bar-btn" data-slide="3" aria-label="Principio 4"></button>
+            <button type="button" class="slider-bar-btn" data-slide="4" aria-label="Principio 5"></button>
+          </div>
+
+          <div class="slider-arrows">
+            <button type="button" class="slider-arrow-btn" id="slider-prev" aria-label="Anterior">
+              <i data-lucide="arrow-left" width="18" height="18"></i>
+            </button>
+            <button type="button" class="slider-arrow-btn" id="slider-next" aria-label="Siguiente">
+              <i data-lucide="arrow-right" width="18" height="18"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. TRAJECTORY & REAL WORK PILLARS — 4-COLUMN HOVER FLOOD CARDS (AURELLE SECTION 5) -->
+    <section class="sec-pad">
+      <div class="shell">
+        <div class="sec-head">
+          <h2 class="t-h3" style="max-width:560px;" data-i18n="roles_head">Trabajo real y disciplinas detrás de este portafolio.</h2>
+          <span class="t-caption roles-hint-desktop" data-i18n="roles_hint">Pasa el cursor sobre una tarjeta</span>
+        </div>
+
+        <div class="roles-grid">
+          <article class="role-card">
+            <div class="role-card-flood"><img src="./assets/images/portfolio-panipizza.jpg" alt="" loading="lazy" decoding="async" /></div>
+            <div class="role-top"><span class="role-date" data-i18n="r1_date">2026 · Producción comercial</span></div>
+            <div class="role-bottom">
+              <h3 class="role-name">Panipizza</h3>
+              <p class="role-sub" data-i18n="r1_sub">Sitio oficial en vivo · React 19, TypeScript &amp; Vercel</p>
+            </div>
+          </article>
+
+          <article class="role-card">
+            <div class="role-card-flood"><img src="./assets/images/kora-alpine-vo2.jpg" alt="" loading="lazy" decoding="async" /></div>
+            <div class="role-top"><span class="role-date" data-i18n="r2_date">2026 · 8 casos de estudio</span></div>
+            <div class="role-bottom">
+              <h3 class="role-name" data-i18n="r2_name">Serie Wellness &amp; Salud</h3>
+              <p class="role-sub" data-i18n="r2_sub">Clínicas, e-commerce D2C, B2B &amp; estudios boutique</p>
+            </div>
+          </article>
+
+          <article class="role-card">
+            <div class="role-card-flood"><img src="./assets/images/forma-reformer-detail.jpg" alt="" loading="lazy" decoding="async" /></div>
+            <div class="role-top"><span class="role-date" data-i18n="r3_date">UI/UX &amp; Maquetación</span></div>
+            <div class="role-bottom">
+              <h3 class="role-name" data-i18n="r3_name">Sistemas Visuales</h3>
+              <p class="role-sub" data-i18n="r3_sub">Figma, tipografía editorial y diseño responsive real</p>
+            </div>
+          </article>
+
+          <article class="role-card">
+            <div class="role-card-flood"><img src="./assets/images/vesper-acoustic-dome.jpg" alt="" loading="lazy" decoding="async" /></div>
+            <div class="role-top"><span class="role-date" data-i18n="r4_date">Front-End &amp; Calidad</span></div>
+            <div class="role-bottom">
+              <h3 class="role-name" data-i18n="r4_name">Código &amp; Conversión</h3>
+              <p class="role-sub" data-i18n="r4_sub">HTML, CSS, JS, SEO on-page, formularios y seguridad HTTP</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. ABOUT ALEXIS — INLINE STORY WITH CYCLING PHOTO CAPSULES (AURELLE SECTION 6) -->
+    <section id="about" class="sec-pad">
+      <div class="about-block">
+        <span class="t-caption" data-i18n="about_label">Sobre Alexis</span>
+
+        <p class="about-story">
+          <span data-i18n="about_1">Desde Puerto Vallarta,</span>
+          <span class="inline-pill-loop inline-pill-loop--lg js-pill-loop" data-delay="400" aria-hidden="true">
+            <img class="is-active" src="./assets/images/portfolio-panipizza.jpg" alt="" loading="lazy" decoding="async" />
+            <img src="./assets/images/naturalab-jar-amber.jpg" alt="" loading="lazy" decoding="async" />
+            <img src="./assets/images/aura-breath-dome.jpg" alt="" loading="lazy" decoding="async" />
+          </span>
+          <span data-i18n="about_2">diseño y desarrollo sitios web que unen estética editorial,</span>
+          <span class="inline-pill-loop inline-pill-loop--lg js-pill-loop" data-delay="1700" aria-hidden="true">
+            <img class="is-active" src="./assets/images/vesper-sleep-suite.jpg" alt="" loading="lazy" decoding="async" />
+            <img src="./assets/images/forma-sanctuary-lounge.jpg" alt="" loading="lazy" decoding="async" />
+            <img src="./assets/images/verde-botanical-serum.jpg" alt="" loading="lazy" decoding="async" />
+          </span>
+          <span data-i18n="about_3">velocidad de carga y una experiencia cuidada en cada pantalla.</span>
+        </p>
+
+        <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center;">
+          <a href="#contact" class="pill-btn">
+            <span class="roll-clip">
+              <span class="roll-track">
+                <span data-i18n="nav_talk">Hablemos</span>
+                <span data-i18n="nav_talk" aria-hidden="true">Hablemos</span>
+              </span>
+            </span>
+            <i data-lucide="arrow-up-right" width="15" height="15"></i>
+          </a>
+          <a href="https://github.com/Alexisgfrias" target="_blank" rel="noopener noreferrer" class="roll-link" style="color:var(--body);">
+            <span class="roll-clip"><span class="roll-track"><span>GitHub · @Alexisgfrias</span><span aria-hidden="true">GitHub · @Alexisgfrias</span></span></span>
+            <i data-lucide="arrow-up-right" width="14" height="14"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CONTACT V2 CRIMSON DARKROOM PANEL (AURELLE SECTION 7) -->
+    <section id="contact" class="sec-pad">
+      <div class="contact-panel">
+        <img class="contact-bg" src="./assets/images/portfolio-red-darkroom.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+
+        <div class="contact-inner">
+          <span class="contact-eyebrow" data-i18n="contact_eyebrow">Disponible · Puerto Vallarta, MX</span>
+          <h2 class="t-h2" style="color:var(--paper);" data-i18n="contact_h2">¿Tienes un proyecto o vacante en mente? Platiquemos.</h2>
+          <p class="contact-sub" data-i18n="contact_sub">
+            Escríbeme directamente por correo para entrevistas, diseño UI/UX o desarrollo de sitios web a medida. Respondo en menos de 24 horas hábiles.
+          </p>
+
+          <div class="contact-actions">
+            <a href="mailto:alexisgonzalezfrias@gmail.com?subject=Contacto%20desde%20tu%20portafolio" class="pill-btn pill-btn--light">
+              <span class="roll-clip">
+                <span class="roll-track">
+                  <span data-i18n="cta_email">Enviar correo</span>
+                  <span data-i18n="cta_email" aria-hidden="true">Enviar correo</span>
+                </span>
+              </span>
+              <i data-lucide="arrow-up-right" width="15" height="15"></i>
+            </a>
+
+            <button type="button" class="roll-link" id="copy-email-btn" style="color:var(--paper);">
+              <span class="roll-clip">
+                <span class="roll-track">
+                  <span>alexisgonzalezfrias@gmail.com</span>
+                  <span aria-hidden="true" data-i18n="copy_label">Copiar correo</span>
+                </span>
+              </span>
+              <i data-lucide="copy" width="14" height="14"></i>
+            </button>
+          </div>
+          <p class="copy-feedback" id="copy-feedback" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. FOOTER — LEFT INFO PANEL + RIGHT 2x3 BENTO IMAGE GRID (AURELLE EXACT) -->
+  <footer class="site-footer">
+    <div class="footer-split">
+      <div class="footer-left-card">
+        <div style="display:flex;flex-direction:column;align-items:flex-start;gap:20px;">
+          <h2 class="t-h2" style="max-width:380px;" data-i18n="foot_h2">Construyamos el siguiente sitio juntos.</h2>
+          <div style="display:flex;align-items:center;flex-wrap:wrap;gap:18px;">
+            <a href="mailto:alexisgonzalezfrias@gmail.com?subject=Contacto%20Portafolio" class="pill-btn pill-btn--crimson">
+              <span class="roll-clip">
+                <span class="roll-track">
+                  <span data-i18n="cta_email">Enviar correo</span>
+                  <span data-i18n="cta_email" aria-hidden="true">Enviar correo</span>
+                </span>
+              </span>
+              <i data-lucide="arrow-up-right" width="14" height="14"></i>
+            </a>
+            <a href="mailto:alexisgonzalezfrias@gmail.com" class="roll-link">
+              <span class="roll-clip"><span class="roll-track"><span>alexisgonzalezfrias@gmail.com</span><span aria-hidden="true">alexisgonzalezfrias@gmail.com</span></span></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4 data-i18n="foot_c1">Índice</h4>
+            <ul>
+              <li><a href="#work" data-i18n="drawer_work">Proyectos</a></li>
+              <li><a href="#services" data-i18n="drawer_services">Servicios</a></li>
+              <li><a href="#about" data-i18n="drawer_about">Sobre mí</a></li>
+              <li><a href="#contact" data-i18n="drawer_contact">Contacto</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4 data-i18n="foot_c2">Enlaces</h4>
+            <ul>
+              <li><a href="https://github.com/Alexisgfrias" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+              <li><a href="https://panipizza.vercel.app/" target="_blank" rel="noopener noreferrer">Panipizza Live</a></li>
+              <li><a href="mailto:alexisgonzalezfrias@gmail.com">Email</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4 data-i18n="foot_c3">Ubicación</h4>
+            <ul>
+              <li>Puerto Vallarta, MX</li>
+              <li>Jalisco · GMT-6</li>
+              <li data-i18n="foot_lang">Español / Inglés</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="t-caption" data-i18n="foot_copy">&copy; 2026 Alexis · Diseñador &amp; Desarrollador Web · Puerto Vallarta, MX.</p>
+      </div>
+
+      <div class="footer-bento" aria-label="Galería de proyectos">
+        <div class="footer-bento-row">
+          <div class="footer-tile footer-tile--w">
+            <div class="wipe-cover" aria-hidden="true"></div>
+            <img src="./assets/images/portfolio-panipizza.jpg" alt="Panipizza" loading="lazy" decoding="async" />
+          </div>
+          <div class="footer-tile footer-tile--s">
+            <div class="wipe-cover" aria-hidden="true"></div>
+            <img src="./assets/images/kora-physician-lead.jpg" alt="KŌRA" loading="lazy" decoding="async" />
+          </div>
+          <div class="footer-tile footer-tile--s">
+            <div class="wipe-cover" aria-hidden="true"></div>
+            <img src="./assets/images/vesper-sound-bowl.jpg" alt="VESPER" loading="lazy" decoding="async" />
+          </div>
+        </div>
+        <div class="footer-bento-row">
+          <div class="footer-tile footer-tile--s">
+            <div class="wipe-cover" aria-hidden="true"></div>
+            <img src="./assets/images/naturalab-jar-emerald.jpg" alt="NaturaLab" loading="lazy" decoding="async" />
+          </div>
+          <div class="footer-tile footer-tile--w">
+            <div class="wipe-cover" aria-hidden="true"></div>
+            <img src="./assets/images/forma-hero-studio.jpg" alt="Forma Pilates" loading="lazy" decoding="async" />
+          </div>
+          <div class="footer-tile footer-tile--s">
+            <div class="wipe-cover" aria-hidden="true"></div>
+            <img src="./assets/images/aura-cold-plunge.jpg" alt="AURA°" loading="lazy" decoding="async" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- EXTERNAL CDN LIBRARIES: GSAP + ScrollTrigger, Lenis, Lucide -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (window.lucide) window.lucide.createIcons();
+
+      /* 1. LENIS SMOOTH SCROLL */
+      var lenis = null;
+      if (!reducedMotion && window.Lenis) {
+        lenis = new window.Lenis({
+          duration: 1.05,
+          easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); }
+        });
+        if (window.ScrollTrigger) lenis.on("scroll", window.ScrollTrigger.update);
+        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+        requestAnimationFrame(raf);
+      }
+
+      /* 2. FIXED HEADER SCROLL STATE & EXPANDABLE MENU DRAWER */
+      var header = document.getElementById("site-header");
+      var menuBtn = document.getElementById("menu-toggle-btn");
+      var menuLbl = document.getElementById("menu-btn-label");
+      var drawer = document.getElementById("header-drawer");
+      var curLang = "es";
+
+      window.addEventListener("scroll", function () {
+        header.classList.toggle("is-scrolled", window.scrollY > 12);
+      }, { passive: true });
+
+      function setMenuOpen(open) {
+        header.classList.toggle("is-open", open);
+        menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        drawer.setAttribute("aria-hidden", open ? "false" : "true");
+        menuLbl.textContent = open
+          ? (curLang === "es" ? "Cerrar" : "Close")
+          : (curLang === "es" ? "Menú" : "Menu");
+      }
+
+      menuBtn.addEventListener("click", function () {
+        setMenuOpen(!header.classList.contains("is-open"));
+      });
+      document.querySelectorAll(".js-drawer-link").forEach(function (link) {
+        link.addEventListener("click", function () { setMenuOpen(false); });
+      });
+      window.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && header.classList.contains("is-open")) setMenuOpen(false);
+      });
+
+      /* 3. AURELLE WIPE COVER REVEALS (VIEWPORT-RESIZE-SAFE INTERSECTION OBSERVER) */
+      var wipeCovers = Array.prototype.slice.call(document.querySelectorAll(".wipe-cover"));
+      function revealCover(cover) {
+        if (cover && !cover.classList.contains("is-revealed")) {
+          cover.classList.add("is-revealed");
+        }
+      }
+      if (reducedMotion || typeof IntersectionObserver === "undefined") {
+        wipeCovers.forEach(revealCover);
+      } else {
+        var wipeIO = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var cov = entry.target.querySelector(".wipe-cover");
+              if (cov) revealCover(cov);
+              wipeIO.unobserve(entry.target);
+            }
+          });
+        }, { rootMargin: "120px 0px", threshold: 0.01 });
+
+        wipeCovers.forEach(function (cover) {
+          if (cover.parentElement) wipeIO.observe(cover.parentElement);
+        });
+
+        function revealVisibleCovers() {
+          var vh = window.innerHeight || 900;
+          wipeCovers.forEach(function (cover) {
+            if (cover.classList.contains("is-revealed") || !cover.parentElement) return;
+            var r = cover.parentElement.getBoundingClientRect();
+            if (r.top < vh + 120 && r.bottom > -40) revealCover(cover);
+          });
+        }
+        window.addEventListener("scroll", revealVisibleCovers, { passive: true });
+        window.addEventListener("resize", revealVisibleCovers, { passive: true });
+        revealVisibleCovers();
+      }
+
+      /* 4. INLINE PILL LOOP PHOTO CAPSULES (STAGGERED CROSSFADE) */
+      if (!reducedMotion) {
+        document.querySelectorAll(".js-pill-loop").forEach(function (pill) {
+          var imgs = pill.querySelectorAll("img");
+          if (imgs.length < 2) return;
+          var idx = 0;
+          var delay = parseInt(pill.getAttribute("data-delay"), 10) || 0;
+          setTimeout(function () {
+            setInterval(function () {
+              imgs[idx].classList.remove("is-active");
+              idx = (idx + 1) % imgs.length;
+              imgs[idx].classList.add("is-active");
+            }, 3000);
+          }, delay);
+        });
+      }
+
+      /* 5. PRINCIPLES AUTOPLAY SLIDER (TRUTHFUL BILINGUAL DATA) */
+      var PRINCIPLES = {
+        es: [
+          {
+            q: "“La claridad visual siempre gana: cada sección existe para guiar al visitante sin ruido ni relleno.”",
+            s: "Principio 01 · Arquitectura & UI/UX — Aplicado en los 9 proyectos del portafolio"
+          },
+          {
+            q: "“Un buen sitio se prueba primero en móvil real (390px): espaciado cómodo, menús accesibles y cero cortes.”",
+            s: "Principio 02 · Diseño Responsive — Verificado en escritorio, 1280px y móvil"
+          },
+          {
+            q: "“Formularios, carruseles y filtros deben responder con fluidez real, validación clara y librerías sólidas.”",
+            s: "Principio 03 · Interacción & Conversión — Reservas, carritos y canales directos"
+          },
+          {
+            q: "“Rendimiento y SEO on-page se construyen desde el código: imágenes optimizadas, carga diferida y Schema JSON-LD.”",
+            s: "Principio 04 · Velocidad & Posicionamiento — Carga rápida sin fricción"
+          },
+          {
+            q: "“En producción importan los detalles invisibles: sanitización de entradas, encabezados CSP/HSTS y cero secretos expuestos.”",
+            s: "Principio 05 · Calidad en Producción — Implementado en Panipizza (Vercel)"
+          }
+        ],
+        en: [
+          {
+            q: "“Visual clarity always wins: every section exists to guide visitors without clutter or filler.”",
+            s: "Principle 01 · Architecture & UI/UX — Applied across all 9 portfolio builds"
+          },
+          {
+            q: "“A great website proves itself on real mobile (390px): generous spacing, accessible drawers, and zero overflow.”",
+            s: "Principle 02 · True Responsive Craft — Verified across desktop, 1280px, and mobile"
+          },
+          {
+            q: "“Forms, calendars, and carousels should feel effortless — clear validation, fluid touch, and reliable libraries.”",
+            s: "Principle 03 · Interaction & Conversion — Bookings, checkouts, and direct order flows"
+          },
+          {
+            q: "“Speed and on-page SEO start in the markup: optimized photography, lazy loading, and structured JSON-LD.”",
+            s: "Principle 04 · Performance & SEO — Built fast from the first commit"
+          },
+          {
+            q: "“Production quality lives in the invisible details: sanitized inputs, strict CSP/HSTS headers, and clean deploys.”",
+            s: "Principle 05 · Production Security — Shipped live on Panipizza (Vercel)"
+          }
+        ]
+      };
+
+      var slideIdx = 0;
+      var sliderPaused = reducedMotion;
+      var sliderTimer = null;
+      var counterEl = document.getElementById("slider-counter");
+      var quoteEl = document.getElementById("slider-quote");
+      var subEl = document.getElementById("slider-sub");
+      var barBtns = document.querySelectorAll("#slider-bars .slider-bar-btn");
+
+      function renderSlide(i) {
+        var list = PRINCIPLES[curLang];
+        slideIdx = (i + list.length) % list.length;
+        counterEl.textContent = "0" + (slideIdx + 1) + " / 0" + list.length;
+        quoteEl.textContent = list[slideIdx].q;
+        subEl.textContent = list[slideIdx].s;
+        barBtns.forEach(function (b, k) { b.classList.toggle("is-active", k === slideIdx); });
+      }
+
+      function restartSlider() {
+        if (sliderTimer) clearInterval(sliderTimer);
+        if (reducedMotion) return;
+        sliderTimer = setInterval(function () {
+          if (!sliderPaused) renderSlide(slideIdx + 1);
+        }, 5500);
+      }
+
+      var sliderEl = document.getElementById("principles-slider");
+      sliderEl.addEventListener("mouseenter", function () { sliderPaused = true; });
+      sliderEl.addEventListener("mouseleave", function () { if (!reducedMotion) sliderPaused = false; });
+      document.getElementById("slider-prev").addEventListener("click", function () { renderSlide(slideIdx - 1); restartSlider(); });
+      document.getElementById("slider-next").addEventListener("click", function () { renderSlide(slideIdx + 1); restartSlider(); });
+      barBtns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          renderSlide(parseInt(b.getAttribute("data-slide"), 10));
+          restartSlider();
+        });
+      });
+      renderSlide(0);
+      restartSlider();
+
+      /* 6. COPY EMAIL INTERACTION */
+      document.getElementById("copy-email-btn").addEventListener("click", function () {
+        var email = "alexisgonzalezfrias@gmail.com";
+        var fb = document.getElementById("copy-feedback");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(function () {
+            fb.textContent = curLang === "es" ? "Correo copiado al portapapeles." : "Email copied to clipboard.";
+            setTimeout(function () { fb.textContent = ""; }, 2600);
+          }).catch(function () {
+            window.location.href = "mailto:" + email;
+          });
+        } else {
+          window.location.href = "mailto:" + email;
+        }
+      });
+
+      /* 7. FULL BILINGUAL ENGINE (ES / EN) */
+      var I18N = {
+        es: {
+          nav_talk: "Hablemos",
+          nav_menu: "Menú",
+          drawer_work: "Proyectos",
+          drawer_services: "Servicios",
+          drawer_about: "Sobre mí",
+          drawer_contact: "Contacto",
+          drawer_avail: "Disponible · Puerto Vallarta, MX",
+          drawer_note: "Abierto a roles de tiempo completo en Diseño/Desarrollo Web y proyectos seleccionados para marcas.",
+          cta_email: "Enviar correo",
+          cta_work: "Ver proyectos",
+          hero_eyebrow: "Alexis — Diseñador & Desarrollador Web, Puerto Vallarta, MX",
+          hero_h1: 'Diseño y desarrollo web, con precisión<span class="red-dot">.</span>',
+          hero_sub: "Diseño interfaces UI/UX y construyo sitios web rápidos y responsivos para marcas — desde la arquitectura visual hasta el código listo para producción.",
+          hero_cta: "Contactar ahora",
+          hero_cta_sec: "Explorar 9 proyectos",
+          hero_card_meta: "Sitio en vivo · 2026",
+          stmt_1: "Cada marca merece",
+          stmt_2: "una presencia clara.",
+          stmt_3: "Combino criterio visual UI/UX, maquetación responsive",
+          stmt_4: "y código limpio para construir sitios rápidos que se recuerdan.",
+          work_title: "Trabajo seleccionado",
+          work_sub: "9 proyectos · 1 sitio comercial en vivo + 8 casos de estudio (2026)",
+          chip_live: "Abrir sitio en vivo",
+          chip_case: "Ver proyecto",
+          p_panipizza: "Sitio comercial en vivo · React, TypeScript & Vercel · 2026",
+          p_kora: "Caso de estudio · Clínica privada · Webflow UI/UX",
+          p_vesper: "Caso de estudio · Sueño & sonido · WordPress UI/UX",
+          p_naturalab: "Caso de estudio · E-commerce D2C · WordPress UI/UX",
+          p_soma: "Caso de estudio · Plataforma B2B · WordPress UI/UX",
+          p_forma: "Caso de estudio · Estudio boutique · Webflow UI/UX",
+          p_aura: "Caso de estudio · Contraste térmico · Webflow UI/UX",
+          p_lumina: "Caso de estudio · Clínica dermatológica · WordPress UI/UX",
+          p_verde: "Caso de estudio · Dermocosmética botánica · Webflow UI/UX",
+          srv_title: "Servicios",
+          srv_sub: "Tres frentes que cubro de principio a fin",
+          proc_eyebrow: "Cómo trabajo",
+          proc_h3: "Del primer boceto en Figma al sitio publicado.",
+          proc_1_t: "Estructura & UI/UX",
+          proc_1_s: "Arquitectura, jerarquía y diseño responsive",
+          proc_2_t: "Desarrollo & CMS",
+          proc_2_s: "HTML, CSS, JS, Webflow, WordPress y React",
+          proc_3_t: "Optimización & QA",
+          proc_3_s: "Velocidad, SEO on-page, formularios y móvil",
+          proc_foot: "Puerto Vallarta, MX",
+          s1_t: "Diseño UI/UX & Sistemas Visuales",
+          s1_tags: "Figma · Wireframes · Tipografía editorial · Responsive",
+          s1_desc: "Diseño interfaces limpias centradas en la legibilidad, el ritmo visual y la identidad de cada marca, probadas desde escritorio hasta pantallas móviles de 390px.",
+          s2_t: "Maquetación Web & Sitios de Marca",
+          s2_tags: "Landing pages · Sitios corporativos · Webflow · WordPress · React",
+          s2_desc: "Desarrollo páginas rápidas con HTML semántico, CSS moderno, animaciones cuidadas con GSAP y Lenis, y arquitecturas listas para escalar en WordPress, Webflow o React.",
+          s3_t: "Conversión, Rendimiento & SEO On-Page",
+          s3_tags: "Formularios validados · Velocidad · Schema JSON-LD · Seguridad",
+          s3_desc: "Optimizo imágenes, tiempos de carga, metadatos SEO, formularios de reserva y compra validados, y cabeceras HTTP de seguridad para que el sitio funcione bien en producción.",
+          roles_head: "Trabajo real y disciplinas detrás de este portafolio.",
+          roles_hint: "Pasa el cursor sobre una tarjeta",
+          r1_date: "2026 · Producción comercial",
+          r1_sub: "Sitio oficial en vivo · React 19, TypeScript & Vercel",
+          r2_date: "2026 · 8 casos de estudio",
+          r2_name: "Serie Wellness & Salud",
+          r2_sub: "Clínicas, e-commerce D2C, B2B & estudios boutique",
+          r3_date: "UI/UX & Maquetación",
+          r3_name: "Sistemas Visuales",
+          r3_sub: "Figma, tipografía editorial y diseño responsive real",
+          r4_date: "Front-End & Calidad",
+          r4_name: "Código & Conversión",
+          r4_sub: "HTML, CSS, JS, SEO on-page, formularios y seguridad HTTP",
+          about_label: "Sobre Alexis",
+          about_1: "Desde Puerto Vallarta,",
+          about_2: "diseño y desarrollo sitios web que unen estética editorial,",
+          about_3: "velocidad de carga y una experiencia cuidada en cada pantalla.",
+          contact_eyebrow: "Disponible · Puerto Vallarta, MX",
+          contact_h2: "¿Tienes un proyecto o vacante en mente? Platiquemos.",
+          contact_sub: "Escríbeme directamente por correo para entrevistas, diseño UI/UX o desarrollo de sitios web a medida. Respondo en menos de 24 horas hábiles.",
+          copy_label: "Copiar correo",
+          foot_h2: "Construyamos el siguiente sitio juntos.",
+          foot_c1: "Índice",
+          foot_c2: "Enlaces",
+          foot_c3: "Ubicación",
+          foot_lang: "Español / Inglés",
+          foot_copy: "© 2026 Alexis · Diseñador & Desarrollador Web · Puerto Vallarta, MX."
+        },
+        en: {
+          nav_talk: "Let's talk",
+          nav_menu: "Menu",
+          drawer_work: "Work",
+          drawer_services: "Services",
+          drawer_about: "About",
+          drawer_contact: "Contact",
+          drawer_avail: "Available · Puerto Vallarta, MX",
+          drawer_note: "Open to full-time Web Designer / Developer roles and select brand website projects.",
+          cta_email: "Send an email",
+          cta_work: "View work",
+          hero_eyebrow: "Alexis — Web Designer & Developer, Puerto Vallarta, MX",
+          hero_h1: 'Web design and front-end, quietly precise<span class="red-dot">.</span>',
+          hero_sub: "I design UI/UX interfaces and build fast, responsive websites for brands — from visual architecture to production-ready code.",
+          hero_cta: "Get in touch",
+          hero_cta_sec: "Explore 9 projects",
+          hero_card_meta: "Live site · 2026",
+          stmt_1: "Every brand deserves",
+          stmt_2: "a clear web presence.",
+          stmt_3: "I pair UI/UX design craft, responsive layouts,",
+          stmt_4: "and clean code to build fast websites people remember.",
+          work_title: "Selected work",
+          work_sub: "9 projects · 1 live client site + 8 case studies (2026)",
+          chip_live: "Open live site",
+          chip_case: "View project",
+          p_panipizza: "Live client website · React, TypeScript & Vercel · 2026",
+          p_kora: "Case study · Private longevity clinic · Webflow UI/UX",
+          p_vesper: "Case study · Sleep & sound sanctuary · WordPress UI/UX",
+          p_naturalab: "Case study · D2C adaptogen store · WordPress UI/UX",
+          p_soma: "Case study · Enterprise B2B platform · WordPress UI/UX",
+          p_forma: "Case study · Boutique Pilates studio · Webflow UI/UX",
+          p_aura: "Case study · Contrast therapy studio · Webflow UI/UX",
+          p_lumina: "Case study · Dermatology clinic · WordPress UI/UX",
+          p_verde: "Case study · Botanical skincare · Webflow UI/UX",
+          srv_title: "Services",
+          srv_sub: "Three areas I cover end to end",
+          proc_eyebrow: "How I work",
+          proc_h3: "From first Figma wireframe to live launch.",
+          proc_1_t: "Structure & UI/UX",
+          proc_1_s: "Architecture, hierarchy, and responsive design",
+          proc_2_t: "Development & CMS",
+          proc_2_s: "HTML, CSS, JS, Webflow, WordPress, and React",
+          proc_3_t: "Optimization & QA",
+          proc_3_s: "Speed, on-page SEO, forms, and mobile testing",
+          proc_foot: "Puerto Vallarta, MX",
+          s1_t: "UI/UX Design & Visual Systems",
+          s1_tags: "Figma · Wireframes · Editorial typography · Responsive",
+          s1_desc: "I craft clean interfaces focused on legibility, visual rhythm, and brand identity — tested from wide desktops down to 390px mobile screens.",
+          s2_t: "Web Builds & Brand Websites",
+          s2_tags: "Landing pages · Corporate sites · Webflow · WordPress · React",
+          s2_desc: "I build fast websites with semantic HTML, modern CSS, GSAP and Lenis motion, and scalable architectures ready for WordPress, Webflow, or React.",
+          s3_t: "Conversion, Performance & On-Page SEO",
+          s3_tags: "Validated forms · Speed · JSON-LD Schema · Security",
+          s3_desc: "I optimize imagery, load speed, SEO metadata, validated booking and checkout flows, and HTTP security headers so every site performs in production.",
+          roles_head: "Real builds and disciplines behind this portfolio.",
+          roles_hint: "Hover a card",
+          r1_date: "2026 · Commercial production",
+          r1_sub: "Official live website · React 19, TypeScript & Vercel",
+          r2_date: "2026 · 8 case studies",
+          r2_name: "Wellness & Health Series",
+          r2_sub: "Clinics, D2C e-commerce, B2B & boutique studios",
+          r3_date: "UI/UX & Layout",
+          r3_name: "Visual Systems",
+          r3_sub: "Figma, editorial typography, and true responsive design",
+          r4_date: "Front-End & Quality",
+          r4_name: "Code & Conversion",
+          r4_sub: "HTML, CSS, JS, on-page SEO, forms, and HTTP security",
+          about_label: "About Alexis",
+          about_1: "Based in Puerto Vallarta,",
+          about_2: "I design and build websites uniting editorial aesthetics,",
+          about_3: "fast load performance, and thoughtful craft on every screen.",
+          contact_eyebrow: "Available · Puerto Vallarta, MX",
+          contact_h2: "Have a project or role in mind? Let's talk.",
+          contact_sub: "Reach out directly by email for full-time roles, UI/UX design, or custom website builds. I reply within one working day.",
+          copy_label: "Copy email",
+          foot_h2: "Let's build the next one together.",
+          foot_c1: "Index",
+          foot_c2: "Links",
+          foot_c3: "Location",
+          foot_lang: "Spanish / English",
+          foot_copy: "© 2026 Alexis · Web Designer & Developer · Puerto Vallarta, MX."
+        }
+      };
+
+      function applyLang(lang) {
+        curLang = lang === "en" ? "en" : "es";
+        document.documentElement.lang = curLang;
+        document.title = curLang === "es"
+          ? "Alexis. — Diseñador & Desarrollador Web · Puerto Vallarta"
+          : "Alexis. — Web Designer & Developer · Puerto Vallarta";
+
+        var dict = I18N[curLang];
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          var k = el.getAttribute("data-i18n");
+          if (dict[k]) el.textContent = dict[k];
+        });
+        document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+          var k = el.getAttribute("data-i18n-html");
+          if (dict[k]) el.innerHTML = dict[k];
+        });
+        document.querySelectorAll(".lang-opt").forEach(function (b) {
+          b.setAttribute("aria-pressed", b.getAttribute("data-lang") === curLang ? "true" : "false");
+        });
+        if (header.classList.contains("is-open")) {
+          menuLbl.textContent = curLang === "es" ? "Cerrar" : "Close";
+        }
+        renderSlide(slideIdx);
+      }
+
+      document.querySelectorAll(".lang-opt").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyLang(btn.getAttribute("data-lang"));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

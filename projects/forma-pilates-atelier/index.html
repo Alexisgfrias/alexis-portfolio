@@ -1,0 +1,1910 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forma · Pilates Reformer en Roma Norte y Polanco</title>
+  <meta name="description" content="Clases de Pilates Reformer y suelo en Roma Norte y Polanco. Grupos de ocho camas en nogal con atención cercana." />
+  <meta property="og:title" content="Forma · Pilates Reformer &amp; Suelo" />
+  <meta property="og:description" content="Grupos reducidos de ocho camas en Roma Norte y Polanco, Ciudad de México." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./engine/scrollcraft.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ExerciseGym",
+    "name": "Forma Estudio de Pilates",
+    "description": "Estudio de Pilates Reformer y suelo con grupos reducidos de ocho camas en Ciudad de México.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Colima 214, Roma Norte",
+      "addressLocality": "Ciudad de México",
+      "addressCountry": "MX"
+    },
+    "openingHours": "Mo-Su 06:30-20:30",
+    "priceRange": "$$$"
+  }
+  </script>
+
+  <style>
+    :root {
+      --sc-canvas: #EEF0E7;
+      --sc-surface: #F8F9F4;
+      --sc-ink: #1B261E;
+      --sc-ink-soft: #566055;
+      --sc-accent: #1B261E;
+      --sc-accent-ink: #F8F9F4;
+      --sc-font-display: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --sc-font-text: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --sc-font-mono: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-sans: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --stone: #EEF0E7;
+      --ivory: #F8F9F4;
+      --forest: #1B261E;
+      --forest-hover: #2A392E;
+      --forest-soft: #B9C2B6;
+      --walnut: #7B5436;
+      --ink: #1B261E;
+      --ink-body: #535C52;
+      --ink-muted: #747D72;
+      --hairline: rgba(27, 38, 30, 0.12);
+      --hairline-dark: rgba(248, 249, 244, 0.15);
+      --danger: #B42318;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--stone);
+      color: var(--ink);
+      font-size: 15.5px;
+      line-height: 1.56;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    section[id] { scroll-margin-top: 88px; }
+
+    :focus-visible {
+      outline: 2px solid var(--forest);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* SQUIRCLE SYSTEM (CSS Level 4 native + Lamé superellipse JS fallback) */
+    .sq-sm { border-radius: 12px; }
+    .sq-md { border-radius: 16px; }
+    .sq-lg { border-radius: 20px; }
+
+    @supports (corner-shape: squircle) {
+      .sq-sm { border-radius: 18px; corner-shape: squircle; }
+      .sq-md { border-radius: 26px; corner-shape: squircle; }
+      .sq-lg { border-radius: 34px; corner-shape: squircle; }
+    }
+
+    /* FLOATING FROSTED HEADER */
+    .forma-nav-shell {
+      position: fixed;
+      top: 16px;
+      left: 0;
+      right: 0;
+      z-index: 220;
+      display: flex;
+      justify-content: center;
+      padding: 0 18px;
+      pointer-events: none;
+    }
+
+    .forma-nav {
+      pointer-events: auto;
+      width: fit-content;
+      max-width: min(720px, calc(100vw - 32px));
+      background: rgba(248, 249, 244, 0.78);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(27, 38, 30, 0.1);
+      box-shadow: 0 12px 30px -12px rgba(27, 38, 30, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.78);
+      border-radius: 999px;
+      padding: 6px 6px 6px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    @supports (corner-shape: squircle) {
+      .forma-nav { corner-shape: squircle; }
+    }
+
+    .forma-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--forest);
+      font-family: var(--font-serif);
+      font-size: 24px;
+      letter-spacing: 0.02em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .forma-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .forma-links a {
+      text-decoration: none;
+      color: var(--ink-body);
+      font-size: 13.5px;
+      font-weight: 400;
+      white-space: nowrap;
+      transition: color 180ms ease;
+    }
+    .forma-links a:hover { color: var(--forest); }
+
+    /* SQUIRCLE BUTTONS */
+    .btn-forest {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 22px;
+      border-radius: 13px;
+      background: var(--forest);
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 500;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 180ms ease;
+    }
+    .btn-forest:hover { background: var(--forest-hover); }
+
+    @supports (corner-shape: squircle) {
+      .btn-forest { border-radius: 18px; corner-shape: squircle; }
+    }
+
+    .forma-nav .btn-forest {
+      height: 36px;
+      padding: 0 17px;
+      border-radius: 999px;
+      font-size: 13px;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 11px;
+      background: transparent;
+      color: var(--forest);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid rgba(27, 38, 30, 0.24);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+    }
+    .btn-ghost:hover {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: var(--ivory);
+    }
+    @supports (corner-shape: squircle) {
+      .btn-ghost { border-radius: 16px; corner-shape: squircle; }
+    }
+
+    .quiet-link {
+      display: inline-flex;
+      align-items: center;
+      color: var(--forest);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      padding-bottom: 2px;
+      border-bottom: 1px solid rgba(27, 38, 30, 0.35);
+      transition: border-color 180ms ease;
+    }
+    .quiet-link:hover { border-bottom-color: var(--forest); }
+
+    /* TYPOGRAPHY: CLEAN UPRIGHT SANS, ITALIC SERIF RESERVED ONLY FOR HERO & CLOSING */
+    .hero-h1 {
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: clamp(2.7rem, 5.4vw, 4.9rem);
+      line-height: 1.03;
+      letter-spacing: -0.03em;
+      color: var(--forest);
+    }
+
+    .hero-h1 em,
+    .closing-h2 em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.13em;
+      letter-spacing: -0.01em;
+    }
+
+    .section-h2 {
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: clamp(2rem, 3.6vw, 3.15rem);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--forest);
+    }
+
+    /* ACT 1: CLEAN UNOBSTRUCTED TWO-TIER HERO */
+    .hero-act {
+      background: var(--stone);
+    }
+
+    .hero-stage {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 96px 32px 24px;
+      gap: clamp(20px, 3vh, 34px);
+      max-width: 1320px;
+      margin: 0 auto;
+      background: var(--stone);
+    }
+
+    .hero-top-split {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 40px;
+      align-items: end;
+      flex-shrink: 0;
+    }
+
+    .hero-intro-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 18px;
+      max-width: 360px;
+      justify-self: end;
+    }
+
+    .hero-intro-col p {
+      color: var(--ink-body);
+      font-size: 15px;
+      line-height: 1.56;
+    }
+
+    .hero-cta-pair {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .hero-wide-photo {
+      width: 100%;
+      flex: 1 1 0;
+      min-height: 220px;
+      overflow: hidden;
+      background: #DCE0D3;
+    }
+
+    .hero-wide-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 54%;
+      display: block;
+    }
+
+    /* SECTION 2: ASYMMETRIC OFFSET DUO */
+    .offset-section {
+      padding: 108px 0;
+      background: var(--stone);
+    }
+
+    .offset-grid {
+      display: grid;
+      grid-template-columns: 0.86fr 1.14fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .offset-tall-frame {
+      overflow: hidden;
+      aspect-ratio: 4 / 4.7;
+      background: #DCE0D3;
+    }
+
+    .offset-tall-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .offset-right-col {
+      padding-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .serif-statement {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2.15rem, 3.5vw, 3.2rem);
+      line-height: 1.12;
+      color: var(--forest);
+      max-width: 21ch;
+    }
+
+    .offset-inset-photo {
+      align-self: flex-end;
+      width: min(360px, 100%);
+      aspect-ratio: 16 / 10.5;
+      overflow: hidden;
+      margin-top: 16px;
+      background: #DCE0D3;
+    }
+
+    .offset-inset-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ACT 2: ENGINEERED PEAK — HORIZONTAL WIPE */
+    .peak-act { background: var(--forest); }
+
+    .peak-stage {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: clip;
+    }
+
+    .peak-layer {
+      position: absolute;
+      inset: 0;
+    }
+
+    .peak-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .peak-scrim-left {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(95deg, rgba(27, 38, 30, 0.82) 0%, rgba(27, 38, 30, 0.36) 50%, transparent 82%);
+    }
+
+    .peak-scrim-right {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(275deg, rgba(27, 38, 30, 0.86) 0%, rgba(27, 38, 30, 0.42) 52%, transparent 84%);
+    }
+
+    .peak-copy-before {
+      position: absolute;
+      left: clamp(28px, 5vw, 76px);
+      bottom: clamp(54px, 12vh, 114px);
+      max-width: 440px;
+      color: var(--ivory);
+      z-index: 6;
+    }
+
+    .peak-copy-after {
+      position: absolute;
+      right: clamp(28px, 5vw, 76px);
+      bottom: clamp(54px, 12vh, 114px);
+      max-width: 460px;
+      text-align: right;
+      color: var(--ivory);
+      z-index: 8;
+    }
+
+    .peak-serif-title {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2.35rem, 4.3vw, 3.8rem);
+      line-height: 1.05;
+      margin-bottom: 10px;
+    }
+
+    /* ACT 3: CLEAN BORDERLESS DISCIPLINES CAROUSEL */
+    .pan-act {
+      background: var(--ivory);
+      border-top: 1px solid var(--hairline);
+    }
+
+    .pan-stage {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 92px 0 48px;
+      gap: 34px;
+      overflow: clip;
+    }
+
+    .pan-header {
+      width: 100%;
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .pan-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pan-nav-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid rgba(27, 38, 30, 0.2);
+      background: transparent;
+      color: var(--forest);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, opacity 180ms ease;
+    }
+    @supports (corner-shape: squircle) {
+      .pan-nav-btn { border-radius: 16px; corner-shape: squircle; }
+    }
+    .pan-nav-btn:hover:not(:disabled) {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: var(--ivory);
+    }
+    .pan-nav-btn:disabled {
+      opacity: 0.32;
+      cursor: default;
+    }
+
+    .pan-rail {
+      display: flex;
+      gap: 26px;
+      padding: 0 max(32px, calc((100vw - 1260px) / 2 + 32px));
+      width: max-content;
+      will-change: transform;
+      cursor: grab;
+      user-select: none;
+    }
+    .pan-rail.is-dragging { cursor: grabbing; }
+
+    .practice-card {
+      width: min(360px, 78vw);
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      cursor: pointer;
+    }
+
+    .practice-photo {
+      height: 256px;
+      overflow: hidden;
+      background: #E2E5DA;
+    }
+
+    .practice-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 420ms ease;
+    }
+    .practice-card:hover .practice-photo img {
+      transform: scale(1.03);
+    }
+
+    .practice-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .practice-title-row h3 {
+      font-family: var(--font-serif);
+      font-size: 29px;
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--forest);
+    }
+
+    .practice-arrow {
+      font-size: 17px;
+      color: var(--forest);
+      transition: transform 180ms ease;
+    }
+    .practice-card:hover .practice-arrow {
+      transform: translate(3px, -3px);
+    }
+
+    .practice-desc {
+      color: var(--ink-body);
+      font-size: 14.5px;
+      line-height: 1.52;
+    }
+
+    /* ACT 4A: DEEP FOREST CONTRAST BAND */
+    .forest-band {
+      background: var(--forest);
+      color: var(--ivory);
+      padding: 108px 0;
+    }
+
+    .forest-split {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .forest-sticky-head {
+      position: sticky;
+      top: 112px;
+    }
+
+    .principles-list {
+      border-top: 1px solid var(--hairline-dark);
+    }
+
+    .principle-item {
+      padding: 26px 0;
+      border-bottom: 1px solid var(--hairline-dark);
+    }
+
+    .principle-item h3 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 30px;
+      line-height: 1.12;
+      color: var(--ivory);
+      margin-bottom: 6px;
+    }
+
+    .principle-item p {
+      color: var(--forest-soft);
+      font-size: 14.5px;
+      max-width: 46ch;
+    }
+
+    /* ACT 4B: DAILY SCHEDULE FILTER */
+    .schedule-section {
+      background: var(--stone);
+      padding: 104px 0;
+    }
+
+    .sched-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin: 28px 0 22px;
+    }
+
+    .pill-filter-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-chip {
+      height: 36px;
+      padding: 0 15px;
+      border-radius: 11px;
+      border: 1px solid rgba(27, 38, 30, 0.18);
+      background: transparent;
+      color: var(--ink-body);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+    @supports (corner-shape: squircle) {
+      .filter-chip { border-radius: 16px; corner-shape: squircle; }
+    }
+    .filter-chip[aria-pressed="true"] {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: var(--ivory);
+    }
+
+    .sched-table {
+      background: var(--ivory);
+      padding: 6px 24px;
+    }
+
+    .sched-row {
+      display: grid;
+      grid-template-columns: 88px 1.3fr 0.9fr 120px auto;
+      gap: 16px;
+      align-items: center;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .sched-row:last-child { border-bottom: none; }
+
+    .sched-time {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--forest);
+    }
+
+    .sched-name {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      line-height: 1.1;
+      color: var(--forest);
+    }
+
+    .sched-guide {
+      font-size: 13.5px;
+      color: var(--ink-body);
+    }
+
+    .sched-spots {
+      font-size: 12.5px;
+      color: var(--walnut);
+      font-weight: 500;
+    }
+
+    /* ACT 5A: MIRRORED 65/35 -> 35/65 STUDIO BENTO */
+    .bento-section {
+      background: var(--stone);
+      padding: 8px 0 108px;
+    }
+
+    .bento-row-top {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 18px;
+      margin-top: 32px;
+    }
+
+    .bento-row-bottom {
+      display: grid;
+      grid-template-columns: 1fr 1.65fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .bento-tile {
+      height: 324px;
+      overflow: hidden;
+      background: #DCE0D3;
+    }
+
+    .bento-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ACT 5B: QUIET MEMBER QUOTES */
+    .quotes-section {
+      background: var(--ivory);
+      padding: 96px 0;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .quotes-stack {
+      max-width: 740px;
+      margin: 40px auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+      text-align: center;
+    }
+
+    .quote-item blockquote {
+      font-family: var(--font-serif);
+      font-size: clamp(1.7rem, 2.8vw, 2.35rem);
+      line-height: 1.2;
+      color: var(--forest);
+      margin-bottom: 10px;
+    }
+
+    .quote-item cite {
+      font-style: normal;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* ACT 5C: STUDIO DIRECTORY & BOOKING */
+    .studio-section {
+      position: relative;
+      z-index: 1;
+      isolation: isolate;
+      background: var(--stone);
+      padding: 108px 0;
+    }
+
+    .studio-split {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    .studio-photo-card {
+      overflow: hidden;
+      aspect-ratio: 4 / 3.1;
+      margin-bottom: 26px;
+      background: #DCE0D3;
+    }
+
+    .studio-photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .spec-rows {
+      border-top: 1px solid var(--hairline);
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 16px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--hairline);
+      font-size: 14.5px;
+    }
+
+    .spec-key {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      padding-top: 3px;
+    }
+
+    .booking-box {
+      background: var(--ivory);
+      padding: 38px;
+    }
+
+    .closing-h2 {
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: clamp(1.9rem, 3vw, 2.6rem);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--forest);
+    }
+
+    .f-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-top: 22px;
+    }
+
+    .f-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .f-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .f-field label {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-body);
+    }
+
+    .f-input {
+      width: 100%;
+      height: 46px;
+      padding: 0 14px;
+      line-height: 1.3;
+      border-radius: 11px;
+      border: 1px solid rgba(27, 38, 30, 0.18);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+    }
+    .f-input:focus { outline: none; border-color: var(--forest); box-shadow: 0 0 0 3px rgba(35, 55, 42, 0.14); }
+
+    /* TOM SELECT — FORMA FOREST / IVORY SQUIRCLE THEME */
+    .ts-wrapper.f-ts {
+      width: 100%;
+      position: relative;
+      border: none !important;
+      padding: 0 !important;
+      height: auto !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+    }
+    .ts-wrapper.f-ts .ts-control {
+      min-height: 46px;
+      height: 46px;
+      padding: 0 40px 0 14px !important;
+      border: 1px solid rgba(27, 38, 30, 0.18) !important;
+      border-radius: 11px !important;
+      background: #FFFFFF !important;
+      box-shadow: none !important;
+      display: flex;
+      align-items: center;
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    @supports (corner-shape: squircle) {
+      .ts-wrapper.f-ts .ts-control { border-radius: 16px !important; corner-shape: squircle; }
+    }
+    .ts-wrapper.f-ts.focus .ts-control {
+      border-color: var(--forest) !important;
+      box-shadow: 0 0 0 3px rgba(35, 55, 42, 0.14) !important;
+    }
+    .ts-wrapper.f-ts .ts-control > .item {
+      margin: 0;
+      padding: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--ink);
+    }
+    .ts-wrapper.f-ts .ts-control::after {
+      content: "";
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      width: 16px;
+      height: 16px;
+      transform: translateY(-50%);
+      pointer-events: none;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231B261E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+      transition: transform 180ms ease;
+    }
+    .ts-wrapper.f-ts.dropdown-active .ts-control::after { transform: translateY(-50%) rotate(180deg); }
+    .ts-wrapper.f-ts .ts-dropdown {
+      margin-top: 6px;
+      border: 1px solid rgba(27, 38, 30, 0.16);
+      border-radius: 12px;
+      background: #FFFFFF;
+      box-shadow: 0 18px 36px rgba(27, 38, 30, 0.14);
+      overflow: hidden;
+      z-index: 60 !important;
+    }
+    .ts-wrapper.f-ts.ts-up .ts-dropdown {
+      top: auto !important;
+      bottom: calc(100% + 6px) !important;
+      margin-top: 0 !important;
+    }
+    .ts-wrapper.f-ts .ts-dropdown .option {
+      padding: 11px 14px;
+      font-size: 14px;
+      color: var(--ink);
+      line-height: 1.35;
+      cursor: pointer;
+    }
+    .ts-wrapper.f-ts .ts-dropdown .option.active,
+    .ts-wrapper.f-ts .ts-dropdown .option:hover {
+      background: #EFF1E8;
+      color: var(--ink);
+    }
+    .ts-wrapper.f-ts .ts-dropdown .option.selected {
+      background: var(--forest);
+      color: var(--ivory);
+      font-weight: 500;
+    }
+
+    .flatpickr-wrapper { width: 100%; display: block; }
+    .flatpickr-calendar.static,
+    .flatpickr-calendar.static.open {
+      top: calc(100% + 6px) !important;
+      bottom: auto !important;
+      left: 0;
+      right: auto;
+      z-index: 60 !important;
+      border-radius: 12px;
+      box-shadow: 0 18px 38px rgba(27, 38, 30, 0.16);
+    }
+    .flatpickr-calendar.static.fp-up {
+      top: auto !important;
+      bottom: calc(100% + 6px) !important;
+    }
+    .flatpickr-calendar.static::before,
+    .flatpickr-calendar.static::after { display: none !important; }
+    .flatpickr-day.selected, .flatpickr-day.selected:hover {
+      background: var(--forest) !important;
+      border-color: var(--forest) !important;
+    }
+    #dm-close { transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease; }
+    #dm-close:hover { background: #DC2626 !important; border-color: #DC2626 !important; color: #FFFFFF !important; }
+    @supports (corner-shape: squircle) {
+      .f-input { border-radius: 16px; corner-shape: squircle; }
+    }
+    .f-input[aria-invalid="true"] { border-color: var(--danger); }
+    .f-err { font-size: 12px; color: var(--danger); min-height: 1em; }
+
+    /* DEEP FOREST FOOTER */
+    .forma-footer {
+      background: var(--forest);
+      color: var(--ivory);
+      padding: 72px 0 34px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr 1fr;
+      gap: 36px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--hairline-dark);
+    }
+
+    .footer-col h4 {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--forest-soft);
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+      color: rgba(248, 249, 244, 0.82);
+    }
+
+    .footer-col a {
+      text-decoration: none;
+      color: inherit;
+      transition: color 160ms ease;
+    }
+    .footer-col a:hover { color: #FFFFFF; }
+
+    /* DISCIPLINE MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(27, 38, 30, 0.52);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop[hidden] { display: none !important; }
+
+    .modal-card {
+      width: min(490px, 100%);
+      background: var(--ivory);
+      padding: 30px;
+      box-shadow: 0 28px 60px rgba(27, 38, 30, 0.26);
+    }
+
+    @media (max-width: 1024px) {
+      .hero-top-split,
+      .offset-grid,
+      .forest-split,
+      .studio-split {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .hero-intro-col { justify-self: start; max-width: 500px; }
+      .forest-sticky-head { position: static; }
+      .bento-row-top, .bento-row-bottom { grid-template-columns: 1fr 1fr; }
+      .sched-row { grid-template-columns: 80px 1fr 116px auto; }
+      .sched-guide { display: none; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 820px) {
+      .forma-nav { width: fit-content; max-width: calc(100vw - 28px); gap: 18px; padding-left: 18px; }
+      .forma-links { display: none; }
+      .hero-stage { height: auto; min-height: 100vh; padding: 92px 20px 24px; }
+      .hero-wide-photo { min-height: 280px; }
+      .bento-row-top, .bento-row-bottom, .f-grid-2, .footer-grid { grid-template-columns: 1fr; }
+      .sched-row { grid-template-columns: 72px 1fr auto; }
+      .sched-spots { display: none; }
+      .booking-box { padding: 28px 20px; }
+      .flatpickr-calendar.static { left: 50% !important; right: auto !important; transform: translateX(-50%) !important; width: 308px !important; max-width: calc(100vw - 24px) !important; }
+    }
+  </style>
+</head>
+<body>
+  <div data-sc-progress aria-hidden="true"></div>
+
+  <div class="forma-nav-shell">
+    <header class="forma-nav">
+      <a href="#" class="forma-brand" aria-label="Forma Inicio">
+        <svg width="19" height="19" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+          <path d="M4 19V10.5A7 7 0 0 1 18 10.5V19" stroke="currentColor" stroke-width="1.45"/>
+          <line x1="2.5" y1="19" x2="19.5" y2="19" stroke="currentColor" stroke-width="1.45"/>
+          <line x1="7.5" y1="14" x2="14.5" y2="14" stroke="currentColor" stroke-width="1.45"/>
+        </svg>
+        <span>Forma</span>
+      </a>
+
+      <nav aria-label="Navegación principal">
+        <ul class="forma-links">
+          <li><a href="#filosofia">Estudio</a></li>
+          <li><a href="#clases">Clases</a></li>
+          <li><a href="#enfoque">Método</a></li>
+          <li><a href="#horario">Horarios</a></li>
+        </ul>
+      </nav>
+
+      <a href="#reservar" class="btn-forest">Reservar</a>
+    </header>
+  </div>
+
+  <main>
+    <!-- ACT 1: TWO-TIER EDITORIAL HERO -->
+    <section class="hero-act" data-sc-act="pin" data-sc-span="1.35">
+      <div data-sc-stage class="hero-stage">
+        <div class="hero-top-split" data-sc-cue="0 0.9 0">
+          <h1 class="hero-h1">
+            Una forma serena de<br/>construir <em>fuerza.</em>
+          </h1>
+
+          <div class="hero-intro-col">
+            <p>
+              Clases de Reformer y suelo en Roma Norte y Polanco. Grupos de ocho camas, guiados con atención cercana.
+            </p>
+            <div class="hero-cta-pair">
+              <a href="#reservar" class="btn-forest" data-squircle="13">Reservar clase</a>
+              <a href="#clases" class="quiet-link">Ver clases</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-wide-photo sq-lg" data-squircle="20">
+          <img src="../../assets/images/forma-hero-studio.jpg" alt="Salón de Forma con ventanales en arco y seis camas Reformer de madera de nogal" fetchpriority="high" decoding="async" />
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: OFFSET EDITORIAL DUO -->
+    <section id="filosofia" class="offset-section">
+      <div class="wrap">
+        <div class="offset-grid">
+          <div class="offset-tall-frame sq-md" data-squircle="16">
+            <img src="../../assets/images/forma-mindful-practice.jpg" alt="Práctica en Reformer de nogal frente a ventanal en arco" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="offset-right-col">
+            <h2 class="serif-statement">
+              El movimiento debería sentirse como volver a casa: preciso, silencioso y enteramente tuyo.
+            </h2>
+            <p style="color:var(--ink-body);max-width:44ch;">
+              Un espacio para desacelerar y prestar atención. Cada clase parte de la respiración, el control y la alineación para construir fuerza que permanece contigo.
+            </p>
+            <div>
+              <a href="#enfoque" class="quiet-link">Sobre el método</a>
+            </div>
+
+            <div class="offset-inset-photo sq-md" data-squircle="14">
+              <img src="../../assets/images/forma-reformer-detail.jpg" alt="Detalle de resortes de latón, correas de piel y madera de nogal" loading="lazy" decoding="async" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 2: HORIZONTAL WIPE -->
+    <section class="peak-act" data-sc-act="pin" data-sc-span="2.2">
+      <div data-sc-stage class="peak-stage">
+        <div class="peak-layer">
+          <img src="../../assets/images/forma-sanctuary-lounge.jpg" alt="Estancia con banca de travertino, té en cerámica y olivo interior" loading="lazy" decoding="async" />
+          <div class="peak-scrim-left" aria-hidden="true"></div>
+        </div>
+
+        <div class="peak-layer" data-sc-reveal="right" data-sc-reveal-at="0.14 0.74">
+          <img src="../../assets/images/forma-reformer-detail.jpg" alt="Carro de Reformer en nogal sólido con herrajes de latón y lino" loading="lazy" decoding="async" />
+          <div class="peak-scrim-right" aria-hidden="true"></div>
+        </div>
+
+        <div class="peak-copy-before" data-sc-cue="0 0.36 0 0.12">
+          <h2 class="peak-serif-title">Silencio y pausa antes de entrar a sala.</h2>
+          <p style="color:rgba(248,249,244,0.82);font-size:15px;">
+            Sin pantallas ni música estridente. Diez minutos de calma cambian cómo te mueves.
+          </p>
+        </div>
+
+        <div class="peak-copy-after" data-sc-cue="0.48 0.98 0.14 0.10">
+          <h2 class="peak-serif-title">Nogal sólido y resistencia a tu medida.</h2>
+          <p style="color:rgba(248,249,244,0.84);font-size:15px;">
+            Muelles calibrados para acompañar tu columna sin tensión articular.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 3: FIVE WAYS TO PRACTISE (CLEAN BORDERLESS CAROUSEL) -->
+    <section id="clases" class="pan-act" data-sc-act="pan" data-sc-span="2.1">
+      <div data-sc-stage class="pan-stage">
+        <div class="pan-header">
+          <h2 class="section-h2">Cinco formas de practicar.</h2>
+          <div class="pan-controls" aria-label="Navegación de clases">
+            <button type="button" class="pan-nav-btn" id="forma-prev" aria-label="Clase anterior">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+            </button>
+            <button type="button" class="pan-nav-btn" id="forma-next" aria-label="Siguiente clase">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="pan-rail" data-sc-pan="0.06">
+          <article class="practice-card" data-disc="fundamentos" tabindex="0" role="button" aria-label="Ver detalles de Reformer Fundamentos">
+            <div class="practice-photo sq-md" data-squircle="16">
+              <img src="../../assets/images/forma-hero-studio.jpg" alt="Clase de Reformer Fundamentos" loading="lazy" decoding="async" />
+            </div>
+            <div class="practice-title-row">
+              <h3>Reformer Fundamentos</h3>
+              <span class="practice-arrow" aria-hidden="true">&#8599;</span>
+            </div>
+            <p class="practice-desc">Alineación, respiración y control del carro a ritmo pausado. Ideal para empezar.</p>
+          </article>
+
+          <article class="practice-card" data-disc="escultura" tabindex="0" role="button" aria-label="Ver detalles de Escultura y Control">
+            <div class="practice-photo sq-md" data-squircle="16">
+              <img src="../../assets/images/forma-mindful-practice.jpg" alt="Sesión de Escultura y Control" loading="lazy" decoding="async" />
+            </div>
+            <div class="practice-title-row">
+              <h3>Escultura &amp; Control</h3>
+              <span class="practice-arrow" aria-hidden="true">&#8599;</span>
+            </div>
+            <p class="practice-desc">Secuencias fluidas y lentas para fortalecer centro profundo, glúteo y espalda.</p>
+          </article>
+
+          <article class="practice-card" data-disc="torre" tabindex="0" role="button" aria-label="Ver detalles de Torre y Columna">
+            <div class="practice-photo sq-md" data-squircle="16">
+              <img src="../../assets/images/forma-reformer-detail.jpg" alt="Muelles para Torre y Columna" loading="lazy" decoding="async" />
+            </div>
+            <div class="practice-title-row">
+              <h3>Torre &amp; Columna</h3>
+              <span class="practice-arrow" aria-hidden="true">&#8599;</span>
+            </div>
+            <p class="practice-desc">Movilidad vertebral y apertura de hombros con resortes verticales independientes.</p>
+          </article>
+
+          <article class="practice-card" data-disc="suelo" tabindex="0" role="button" aria-label="Ver detalles de Suelo y Movilidad">
+            <div class="practice-photo sq-md" data-squircle="16">
+              <img src="../../assets/images/forma-sanctuary-lounge.jpg" alt="Suelo y Movilidad" loading="lazy" decoding="async" />
+            </div>
+            <div class="practice-title-row">
+              <h3>Suelo &amp; Movilidad</h3>
+              <span class="practice-arrow" aria-hidden="true">&#8599;</span>
+            </div>
+            <p class="practice-desc">Repertorio clásico de piso sobre lana natural para soltar cadera y cuello.</p>
+          </article>
+
+          <article class="practice-card" data-disc="privada" tabindex="0" role="button" aria-label="Ver detalles de Sesión Privada">
+            <div class="practice-photo sq-md" data-squircle="16">
+              <img src="../../assets/images/forma-mindful-practice.jpg" alt="Sesión Privada 1 a 1" loading="lazy" decoding="async" />
+            </div>
+            <div class="practice-title-row">
+              <h3>Sesión Privada 1:1</h3>
+              <span class="practice-arrow" aria-hidden="true">&#8599;</span>
+            </div>
+            <p class="practice-desc">Trabajo individual en Reformer y Cadillac adaptado a tu cuerpo y objetivos.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 4A: DEEP FOREST TEACHING MANIFESTO -->
+    <section id="enfoque" class="forest-band">
+      <div class="wrap">
+        <div class="forest-split">
+          <div class="forest-sticky-head">
+            <h2 class="section-h2" style="color:var(--ivory);">
+              Enseñanza consciente,<br/>en un espacio sin prisa.
+            </h2>
+          </div>
+
+          <div class="principles-list">
+            <article class="principle-item">
+              <h3>Atención sobre volumen</h3>
+              <p>Ocho camas por sala para que cada ajuste sea visto y cuidado en tiempo real.</p>
+            </article>
+            <article class="principle-item">
+              <h3>Precisión antes que ritmo</h3>
+              <p>Nos movemos despacio para hacerlo bien. El control va primero; la intensidad llega sola.</p>
+            </article>
+            <article class="principle-item">
+              <h3>Clases que se adaptan</h3>
+              <p>Cada ejercicio ofrece variaciones claras para acompañar cómo te sientes hoy.</p>
+            </article>
+            <article class="principle-item">
+              <h3>Un lugar que restaura</h3>
+              <p>Luz natural, materiales nobles y calma acústica pensados para despejar la mente.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 4B: CLEAN DAILY SCHEDULE -->
+    <section id="horario" class="schedule-section">
+      <div class="wrap">
+        <h2 class="section-h2">Horarios del día.</h2>
+
+        <div class="sched-controls">
+          <div class="pill-filter-group" role="group" aria-label="Filtrar por enfoque">
+            <button type="button" class="filter-chip" data-goal="all" aria-pressed="true">Todas</button>
+            <button type="button" class="filter-chip" data-goal="fuerza" aria-pressed="false">Fuerza</button>
+            <button type="button" class="filter-chip" data-goal="postura" aria-pressed="false">Postura</button>
+            <button type="button" class="filter-chip" data-goal="movilidad" aria-pressed="false">Movilidad</button>
+          </div>
+
+          <div class="pill-filter-group" role="group" aria-label="Seleccionar sede">
+            <button type="button" class="filter-chip js-studio-tab" data-studio="Roma Norte" aria-pressed="true">Roma Norte</button>
+            <button type="button" class="filter-chip js-studio-tab" data-studio="Polanco" aria-pressed="false">Polanco</button>
+          </div>
+        </div>
+
+        <div class="sched-table sq-md" data-squircle="18" id="sched-list" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ACT 5A: ARCHITECTURAL STUDIO BENTO -->
+    <section class="bento-section">
+      <div class="wrap">
+        <h2 class="section-h2">Luz, nogal y espacio para respirar.</h2>
+
+        <div class="bento-row-top">
+          <div class="bento-tile sq-md" data-squircle="16">
+            <img src="../../assets/images/forma-hero-studio.jpg" alt="Salón principal con vigas de madera y ventanales" loading="lazy" decoding="async" />
+          </div>
+          <div class="bento-tile sq-md" data-squircle="16">
+            <img src="../../assets/images/forma-reformer-detail.jpg" alt="Detalle artesanal de Reformer en nogal" loading="lazy" decoding="async" />
+          </div>
+        </div>
+
+        <div class="bento-row-bottom">
+          <div class="bento-tile sq-md" data-squircle="16">
+            <img src="../../assets/images/forma-mindful-practice.jpg" alt="Práctica individual con luz matutina" loading="lazy" decoding="async" />
+          </div>
+          <div class="bento-tile sq-md" data-squircle="16">
+            <img src="../../assets/images/forma-sanctuary-lounge.jpg" alt="Estancia de té y banca de travertino" loading="lazy" decoding="async" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 5B: QUIET MEMBER QUOTES -->
+    <section class="quotes-section" aria-label="Testimonios">
+      <div class="wrap">
+        <h2 class="section-h2" style="text-align:center;">Voces del estudio.</h2>
+
+        <div class="quotes-stack">
+          <div class="quote-item">
+            <blockquote>&ldquo;Salgo más fuerte y, de algún modo, mucho más ligera.&rdquo;</blockquote>
+            <cite>Sofía Villalobos · Roma Norte</cite>
+          </div>
+          <div class="quote-item">
+            <blockquote>&ldquo;Las clases de Torre me quitaron meses de tensión de espalda en tres semanas.&rdquo;</blockquote>
+            <cite>Mariana Deschamps · Polanco</cite>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 5C: STUDIO LOCATION & BOOKING -->
+    <section id="reservar" class="studio-section">
+      <div class="wrap">
+        <div class="studio-split">
+          <div>
+            <div class="studio-photo-card sq-md" data-squircle="16">
+              <img src="../../assets/images/forma-sanctuary-lounge.jpg" alt="Recepción de Forma" loading="lazy" decoding="async" />
+            </div>
+
+            <h2 class="section-h2" style="margin-bottom:18px;">Encuéntranos.</h2>
+            <div class="spec-rows">
+              <div class="spec-row">
+                <span class="spec-key">Roma Norte</span>
+                <span>Colima 214, Piso 1</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">Polanco</span>
+                <span>Virgilio 42, frente al Parque Lincoln</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">Horario</span>
+                <span>Lun a vie 06:30 a 20:30 · Fin de semana 08:00 a 14:30</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">Primera vez</span>
+                <span>Clase introductoria $420 MXN</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="booking-box sq-lg" data-squircle="22">
+            <h2 class="closing-h2">Tu primera clase te <em>espera.</em></h2>
+            <p style="color:var(--ink-body);font-size:14.5px;margin-top:8px;">
+              Elige sede y clase; te enviamos confirmación inmediata.
+            </p>
+
+            <form class="f-stack" id="forma-form" novalidate>
+              <div class="f-grid-2">
+                <div class="f-field">
+                  <label for="f-name">Nombre</label>
+                  <input class="f-input" id="f-name" type="text" placeholder="Camila Navarro" required />
+                  <span class="f-err" id="err-fname"></span>
+                </div>
+                <div class="f-field">
+                  <label for="f-phone">WhatsApp</label>
+                  <input class="f-input" id="f-phone" type="tel" placeholder="55 4120 8890" required />
+                  <span class="f-err" id="err-fphone"></span>
+                </div>
+              </div>
+
+              <div class="f-field">
+                <label for="f-email">Correo</label>
+                <input class="f-input" id="f-email" type="email" placeholder="camila@correo.mx" required />
+                <span class="f-err" id="err-femail"></span>
+              </div>
+
+              <div class="f-grid-2">
+                <div class="f-field">
+                  <label for="f-studio">Sede</label>
+                  <select class="f-input" id="f-studio">
+                    <option value="Roma Norte">Roma Norte</option>
+                    <option value="Polanco">Polanco</option>
+                  </select>
+                </div>
+                <div class="f-field">
+                  <label for="f-class">Clase</label>
+                  <select class="f-input" id="f-class">
+                    <option value="Reformer Fundamentos">Fundamentos · $420</option>
+                    <option value="Escultura & Control">Escultura · $420</option>
+                    <option value="Torre & Columna">Torre · $420</option>
+                    <option value="Suelo & Movilidad">Suelo · $380</option>
+                    <option value="Sesión Privada 1:1">Privada 1:1 · $1,150</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="f-grid-2">
+                <div class="f-field">
+                  <label for="f-date">Fecha de clase</label>
+                  <input class="f-input" id="f-date" type="text" placeholder="Selecciona una fecha" readonly required />
+                  <span class="f-err" id="err-fdate"></span>
+                </div>
+                <div class="f-field">
+                  <label for="f-time">Horario</label>
+                  <select class="f-input" id="f-time">
+                    <option value="07:00">07:00 hrs</option>
+                    <option value="07:30">07:30 hrs</option>
+                    <option value="08:30">08:30 hrs</option>
+                    <option value="09:30">09:30 hrs</option>
+                    <option value="10:00">10:00 hrs</option>
+                    <option value="12:00">12:00 hrs</option>
+                    <option value="18:00" selected>18:00 hrs</option>
+                    <option value="18:30">18:30 hrs</option>
+                    <option value="19:15">19:15 hrs</option>
+                  </select>
+                </div>
+              </div>
+
+              <button type="submit" class="btn-forest" data-squircle="13" style="width:100%;height:46px;margin-top:4px;">Confirmar clase</button>
+              <p id="forma-msg" style="font-size:13.5px;color:var(--forest);font-weight:500;min-height:1.2em;" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="forma-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a href="#" class="forma-brand" style="color:var(--ivory);">
+            <svg width="19" height="19" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+              <path d="M4 19V10.5A7 7 0 0 1 18 10.5V19" stroke="currentColor" stroke-width="1.45"/>
+              <line x1="2.5" y1="19" x2="19.5" y2="19" stroke="currentColor" stroke-width="1.45"/>
+              <line x1="7.5" y1="14" x2="14.5" y2="14" stroke="currentColor" stroke-width="1.45"/>
+            </svg>
+            <span>Forma</span>
+          </a>
+          <p style="color:var(--forest-soft);font-size:14px;max-width:26ch;margin-top:12px;">
+            Pilates Reformer y suelo en Ciudad de México.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Clases</h4>
+          <ul>
+            <li><a href="#clases">Reformer Fundamentos</a></li>
+            <li><a href="#clases">Escultura &amp; Control</a></li>
+            <li><a href="#clases">Torre &amp; Columna</a></li>
+            <li><a href="#clases">Privada 1:1</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Estudio</h4>
+          <ul>
+            <li><a href="#filosofia">Sobre Forma</a></li>
+            <li><a href="#enfoque">Método</a></li>
+            <li><a href="#horario">Horarios</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contacto</h4>
+          <ul>
+            <li>Colima 214, Roma Norte</li>
+            <li>Virgilio 42, Polanco</li>
+            <li><a href="mailto:hola@formaestudio.mx">hola@formaestudio.mx</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:22px;font-size:12.5px;color:rgba(248,249,244,0.48);">
+        <span>&copy; 2026 Forma Estudio</span>
+        <span>Roma Norte &middot; Polanco</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- DISCIPLINE MODAL -->
+  <div class="modal-backdrop" id="disc-modal" hidden role="dialog" aria-modal="true" aria-labelledby="dm-title">
+    <div class="modal-card sq-lg" data-squircle="22">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:12px;border-bottom:1px solid var(--hairline);">
+        <h3 id="dm-title" style="font-family:var(--font-serif);font-size:30px;font-weight:400;color:var(--forest);">Reformer Fundamentos</h3>
+        <button type="button" id="dm-close" class="pan-nav-btn" style="width:34px;height:34px;" aria-label="Cerrar">&times;</button>
+      </div>
+      <p id="dm-desc" style="margin:16px 0;color:var(--ink-body);font-size:15px;"></p>
+      <p id="dm-meta" style="font-size:13px;color:var(--ink-muted);margin-bottom:20px;"></p>
+      <button type="button" id="dm-book" class="btn-forest" data-squircle="13" style="width:100%;">Elegir esta clase</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/es.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js"></script>
+  <script src="./engine/scrollcraft.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      if (window.ScrollCraft && typeof window.ScrollCraft.mount === "function") {
+        window.ScrollCraft.mount(document);
+      }
+
+      /* 0. TRUE MATHEMATICAL LAME SUPERELLIPSE (n=4) SQUIRCLE ENGINE */
+      (function () {
+        if (window.CSS && CSS.supports && CSS.supports("corner-shape", "squircle")) return;
+        var els = document.querySelectorAll("[data-squircle]");
+        if (!els.length || typeof ResizeObserver === "undefined") return;
+
+        function squirclePath(w, h, rad) {
+          var r = Math.min(rad, w / 2, h / 2);
+          if (r <= 1 || w <= 2 || h <= 2) return "";
+          var steps = 10, pts = [], i, th, c, s;
+          pts.push("M " + r.toFixed(1) + " 0 L " + (w - r).toFixed(1) + " 0");
+          for (i = 1; i <= steps; i++) {
+            th = (i / steps) * (Math.PI / 2);
+            s = Math.pow(Math.sin(th), 0.5); c = Math.pow(Math.cos(th), 0.5);
+            pts.push("L " + (w - r + r * s).toFixed(2) + " " + (r - r * c).toFixed(2));
+          }
+          pts.push("L " + w.toFixed(1) + " " + (h - r).toFixed(1));
+          for (i = 1; i <= steps; i++) {
+            th = (i / steps) * (Math.PI / 2);
+            s = Math.pow(Math.sin(th), 0.5); c = Math.pow(Math.cos(th), 0.5);
+            pts.push("L " + (w - r + r * c).toFixed(2) + " " + (h - r + r * s).toFixed(2));
+          }
+          pts.push("L " + r.toFixed(1) + " " + h.toFixed(1));
+          for (i = 1; i <= steps; i++) {
+            th = (i / steps) * (Math.PI / 2);
+            s = Math.pow(Math.sin(th), 0.5); c = Math.pow(Math.cos(th), 0.5);
+            pts.push("L " + (r - r * s).toFixed(2) + " " + (h - r + r * c).toFixed(2));
+          }
+          pts.push("L 0 " + r.toFixed(1));
+          for (i = 1; i <= steps; i++) {
+            th = (i / steps) * (Math.PI / 2);
+            s = Math.pow(Math.sin(th), 0.5); c = Math.pow(Math.cos(th), 0.5);
+            pts.push("L " + (r - r * c).toFixed(2) + " " + (r - r * s).toFixed(2));
+          }
+          pts.push("Z");
+          return "path('" + pts.join(" ") + "')";
+        }
+
+        function paint(el) {
+          var rad = parseFloat(el.getAttribute("data-squircle")) || 16;
+          var p = squirclePath(el.offsetWidth, el.offsetHeight, rad);
+          if (p) { el.style.clipPath = p; el.style.borderRadius = "0px"; }
+        }
+
+        var ro = new ResizeObserver(function (entries) {
+          entries.forEach(function (e) { paint(e.target); });
+        });
+        els.forEach(function (el) { ro.observe(el); paint(el); });
+      })();
+
+      /* 1. TRI-MODAL PAN CAROUSEL */
+      (function () {
+        var act = document.getElementById("clases");
+        if (!act) return;
+        var stage = act.querySelector("[data-sc-stage]");
+        var rail = act.querySelector("[data-sc-pan]");
+        var prev = document.getElementById("forma-prev");
+        var next = document.getElementById("forma-next");
+        if (!stage || !rail) return;
+
+        var reduceMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
+        var clampVal = function (v, a, b) { return v < a ? a : v > b ? b : v; };
+
+        function metrics() {
+          var rect = act.getBoundingClientRect();
+          var top = rect.top + window.scrollY;
+          var travel = Math.max(act.offsetHeight - window.innerHeight, 1);
+          var over = Math.max(rail.scrollWidth - window.innerWidth, 1);
+          var p = clampVal((window.scrollY - top) / travel, 0, 1);
+          return { top: top, travel: travel, over: over, p: p };
+        }
+
+        function syncBtns() {
+          if (!prev || !next) return;
+          if (reduceMQ.matches) {
+            prev.disabled = stage.scrollLeft <= 4;
+            next.disabled = stage.scrollLeft >= stage.scrollWidth - stage.clientWidth - 4;
+            return;
+          }
+          var m = metrics();
+          prev.disabled = window.scrollY < m.top + 4 || m.p <= 0.02;
+          next.disabled = m.p >= 0.98 && window.scrollY >= m.top;
+        }
+
+        function step(dir) {
+          if (reduceMQ.matches) {
+            stage.scrollBy({ left: dir * 360, behavior: "smooth" });
+            return;
+          }
+          var m = metrics();
+          var baseP = window.scrollY < m.top ? 0 : m.p;
+          var targetP = clampVal(baseP + dir * 0.28, 0, 1);
+          window.scrollTo({ top: Math.round(m.top + targetP * m.travel), behavior: "smooth" });
+        }
+
+        if (prev) prev.addEventListener("click", function () { step(-1); });
+        if (next) next.addEventListener("click", function () { step(1); });
+
+        var down = false, dragging = false, sx = 0, sy0 = 0, sl0 = 0;
+        rail.addEventListener("pointerdown", function (e) {
+          if (e.button !== 0) return;
+          down = true; dragging = false; sx = e.clientX; sy0 = window.scrollY; sl0 = stage.scrollLeft;
+        });
+        window.addEventListener("pointermove", function (e) {
+          if (!down) return;
+          var dx = e.clientX - sx;
+          if (!dragging && Math.abs(dx) > 6) { dragging = true; rail.classList.add("is-dragging"); }
+          if (!dragging) return;
+          if (reduceMQ.matches) {
+            stage.scrollLeft = sl0 - dx;
+          } else {
+            var m = metrics();
+            var base = sy0 < m.top ? m.top : sy0;
+            window.scrollTo(0, clampVal(base - dx * (m.travel / m.over), m.top, m.top + m.travel));
+          }
+        });
+        window.addEventListener("pointerup", function () {
+          if (!down) return;
+          var wasDrag = dragging;
+          down = false; dragging = false; rail.classList.remove("is-dragging");
+          if (wasDrag) rail.dataset.justDragged = "1";
+          setTimeout(function () { delete rail.dataset.justDragged; }, 60);
+        });
+
+        stage.addEventListener("wheel", function (e) {
+          if (reduceMQ.matches || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+          var m = metrics();
+          var cur = window.scrollY < m.top ? m.top : window.scrollY;
+          if ((cur <= m.top + 2 && e.deltaX < 0) || (cur >= m.top + m.travel - 2 && e.deltaX > 0)) return;
+          e.preventDefault();
+          window.scrollTo(0, clampVal(cur + e.deltaX * (m.travel / m.over), m.top, m.top + m.travel));
+        }, { passive: false });
+
+        window.addEventListener("scroll", syncBtns, { passive: true });
+        stage.addEventListener("scroll", syncBtns, { passive: true });
+        syncBtns();
+      })();
+
+      /* 2. DISCIPLINE DETAIL MODAL */
+      var DISCS = {
+        fundamentos: {
+          title: "Reformer Fundamentos",
+          desc: "Aprende a organizar pelvis, respiración y escápulas sobre el carro a un ritmo pausado.",
+          meta: "50 min · Máximo 8 camas · Todos los niveles"
+        },
+        escultura: {
+          title: "Escultura & Control",
+          desc: "Transiciones lentas bajo carga continua para despertar fuerza profunda sin impacto articular.",
+          meta: "50 min · Máximo 8 camas · Nivel intermedio"
+        },
+        torre: {
+          title: "Torre & Columna",
+          desc: "Resortes verticales independientes para articular la columna y liberar tensión de escritorio.",
+          meta: "50 min · Máximo 8 camas · Salud postural"
+        },
+        suelo: {
+          title: "Suelo & Movilidad",
+          desc: "Trabajo clásico de piso con implementos suaves para restaurar movilidad en cadera y hombros.",
+          meta: "50 min · Máximo 10 lugares · Ritmo restaurativo"
+        },
+        privada: {
+          title: "Sesión Privada 1:1",
+          desc: "Sesión individual en Reformer y Cadillac diseñada a medida para rehabilitación, embarazo o técnica.",
+          meta: "55 min · Individual · Roma Norte y Polanco"
+        }
+      };
+
+      var modal = document.getElementById("disc-modal");
+      var activeDiscTitle = "Reformer Fundamentos";
+      var railEl = document.querySelector("[data-sc-pan]");
+      document.querySelectorAll("[data-disc]").forEach(function (card) {
+        function openCard() {
+          if (railEl && railEl.dataset.justDragged) return;
+          var d = DISCS[card.getAttribute("data-disc")];
+          if (!d) return;
+          activeDiscTitle = d.title;
+          document.getElementById("dm-title").textContent = d.title;
+          document.getElementById("dm-desc").textContent = d.desc;
+          document.getElementById("dm-meta").textContent = d.meta;
+          modal.hidden = false;
+        }
+        card.addEventListener("click", openCard);
+        card.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openCard(); } });
+      });
+
+      document.getElementById("dm-close").addEventListener("click", function () { modal.hidden = true; document.body.style.overflow = ""; });
+      document.getElementById("dm-book").addEventListener("click", function () {
+        modal.hidden = true;
+        document.body.style.overflow = "";
+        if (classTS) classTS.setValue(activeDiscTitle, true);
+        else document.getElementById("f-class").value = activeDiscTitle;
+        document.getElementById("reservar").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("f-name").focus();
+      });
+      modal.addEventListener("click", function (e) { if (e.target === modal) { modal.hidden = true; document.body.style.overflow = ""; } });
+      window.addEventListener("keydown", function (e) { if (e.key === "Escape") { modal.hidden = true; document.body.style.overflow = ""; } });
+
+      /* 3. DAILY SCHEDULE FILTER */
+      var CLASSES = [
+        { time: "07:00", name: "Reformer Fundamentos", guide: "Clara M.", spots: "3 lugares", goal: "postura", studio: "Roma Norte" },
+        { time: "08:30", name: "Escultura & Control", guide: "Valeria S.", spots: "2 lugares", goal: "fuerza", studio: "Roma Norte" },
+        { time: "10:00", name: "Torre & Columna", guide: "Elena R.", spots: "4 lugares", goal: "postura", studio: "Roma Norte" },
+        { time: "18:00", name: "Escultura & Control", guide: "Clara M.", spots: "Última cama", goal: "fuerza", studio: "Roma Norte" },
+        { time: "19:15", name: "Suelo & Movilidad", guide: "Inés T.", spots: "5 lugares", goal: "movilidad", studio: "Roma Norte" },
+        { time: "07:30", name: "Escultura & Control", guide: "Andrea L.", spots: "2 lugares", goal: "fuerza", studio: "Polanco" },
+        { time: "09:30", name: "Reformer Fundamentos", guide: "Lucía G.", spots: "4 lugares", goal: "postura", studio: "Polanco" },
+        { time: "12:00", name: "Torre & Columna", guide: "Andrea L.", spots: "3 lugares", goal: "postura", studio: "Polanco" },
+        { time: "18:30", name: "Suelo & Movilidad", guide: "Inés T.", spots: "4 lugares", goal: "movilidad", studio: "Polanco" }
+      ];
+
+      var curGoal = "all";
+      var curStudio = "Roma Norte";
+      var schedEl = document.getElementById("sched-list");
+
+      function renderSchedule() {
+        var rows = CLASSES.filter(function (c) {
+          return c.studio === curStudio && (curGoal === "all" || c.goal === curGoal);
+        });
+        schedEl.innerHTML = "";
+        rows.forEach(function (r) {
+          var div = document.createElement("div");
+          div.className = "sched-row";
+          div.innerHTML =
+            '<span class="sched-time">' + r.time + '</span>' +
+            '<span class="sched-name">' + r.name + '</span>' +
+            '<span class="sched-guide">' + r.guide + '</span>' +
+            '<span class="sched-spots">' + r.spots + '</span>' +
+            '<button type="button" class="btn-ghost">Reservar</button>';
+          div.querySelector("button").addEventListener("click", function () {
+            if (studioTS) studioTS.setValue(curStudio, true);
+            else document.getElementById("f-studio").value = curStudio;
+            if (classTS) classTS.setValue(r.name, true);
+            else document.getElementById("f-class").value = r.name;
+            if (timeTS) {
+              if (!timeTS.options[r.time]) timeTS.addOption({ value: r.time, text: r.time + " hrs" });
+              timeTS.setValue(r.time, true);
+            } else {
+              var tSel = document.getElementById("f-time");
+              if (tSel && Array.from(tSel.options).some(function (o) { return o.value === r.time; })) tSel.value = r.time;
+            }
+            document.getElementById("reservar").scrollIntoView({ behavior: "smooth" });
+            document.getElementById("f-name").focus();
+          });
+          schedEl.appendChild(div);
+        });
+      }
+
+      document.querySelectorAll("[data-goal]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          curGoal = b.getAttribute("data-goal");
+          document.querySelectorAll("[data-goal]").forEach(function (x) {
+            x.setAttribute("aria-pressed", String(x === b));
+          });
+          renderSchedule();
+        });
+      });
+
+      document.querySelectorAll(".js-studio-tab").forEach(function (b) {
+        b.addEventListener("click", function () {
+          curStudio = b.getAttribute("data-studio");
+          document.querySelectorAll(".js-studio-tab").forEach(function (x) {
+            x.setAttribute("aria-pressed", String(x === b));
+          });
+          renderSchedule();
+        });
+      });
+      renderSchedule();
+
+      /* 4. TRIAL BOOKING FORM + TOM SELECT + FLATPICKR */
+      var studioSel = document.getElementById("f-studio");
+      var classSel = document.getElementById("f-class");
+      var timeSel = document.getElementById("f-time");
+      var studioTS = null;
+      var classTS = null;
+      var timeTS = null;
+
+      function placeFormaPopup(el, anchorEl, neededH, upClass) {
+        var rect = anchorEl.getBoundingClientRect();
+        var spaceBelow = window.innerHeight - rect.bottom - 16;
+        var spaceAbove = rect.top - 100;
+        var openUp = spaceBelow < neededH && spaceAbove >= neededH;
+        el.classList.toggle(upClass, openUp);
+        if (!openUp && spaceBelow < neededH) {
+          window.scrollBy({ top: Math.ceil(neededH - spaceBelow), behavior: "smooth" });
+        }
+      }
+
+      if (window.TomSelect) {
+        if (studioSel) {
+          studioTS = new window.TomSelect(studioSel, {
+            controlInput: null,
+            allowEmptyOption: false,
+            onDropdownOpen: function () { placeFormaPopup(this.wrapper, this.control, 220, "ts-up"); }
+          });
+          studioTS.wrapper.classList.add("f-ts");
+        }
+        if (classSel) {
+          classTS = new window.TomSelect(classSel, {
+            controlInput: null,
+            allowEmptyOption: false,
+            onDropdownOpen: function () { placeFormaPopup(this.wrapper, this.control, 220, "ts-up"); }
+          });
+          classTS.wrapper.classList.add("f-ts");
+        }
+        if (timeSel) {
+          timeTS = new window.TomSelect(timeSel, {
+            controlInput: null,
+            allowEmptyOption: false,
+            onDropdownOpen: function () { placeFormaPopup(this.wrapper, this.control, 220, "ts-up"); }
+          });
+          timeTS.wrapper.classList.add("f-ts");
+        }
+      }
+
+      var formaDatePicker = null;
+      if (window.flatpickr && document.getElementById("f-date")) {
+        formaDatePicker = window.flatpickr("#f-date", {
+          locale: "es",
+          minDate: "today",
+          dateFormat: "d/m/Y",
+          defaultDate: new Date(Date.now() + 86400000),
+          static: true,
+          disableMobile: true,
+          onOpen: function (_s, _d, fp) { placeFormaPopup(fp.calendarContainer, fp.input, 315, "fp-up"); }
+        });
+      }
+
+      var form = document.getElementById("forma-form");
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var n = document.getElementById("f-name");
+        var p = document.getElementById("f-phone");
+        var m = document.getElementById("f-email");
+        var d = document.getElementById("f-date");
+        var en = document.getElementById("err-fname");
+        var ep = document.getElementById("err-fphone");
+        var em = document.getElementById("err-femail");
+        var ed = document.getElementById("err-fdate");
+
+        en.textContent = ""; ep.textContent = ""; em.textContent = ""; ed.textContent = "";
+        n.setAttribute("aria-invalid", "false");
+        p.setAttribute("aria-invalid", "false");
+        m.setAttribute("aria-invalid", "false");
+        d.setAttribute("aria-invalid", "false");
+
+        var ok = true;
+        if (n.value.trim().length < 2) { en.textContent = "Ingresa tu nombre."; n.setAttribute("aria-invalid", "true"); ok = false; }
+        if (!/^\+?[\d\s-]{10,15}$/.test(p.value.trim())) { ep.textContent = "Teléfono de 10 dígitos."; p.setAttribute("aria-invalid", "true"); ok = false; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m.value.trim())) { em.textContent = "Correo válido."; m.setAttribute("aria-invalid", "true"); ok = false; }
+        if (d.value.trim().length < 6) { ed.textContent = "Elige una fecha."; d.setAttribute("aria-invalid", "true"); ok = false; }
+        if (!ok) return;
+
+        var st = studioTS ? studioTS.getValue() : studioSel.value;
+        var cl = classTS ? classTS.getValue() : classSel.value;
+        var tm = timeTS ? timeTS.getValue() : timeSel.value;
+        document.getElementById("forma-msg").textContent =
+          "Listo: reservamos tu lugar en " + st + " (" + cl + ") el " + d.value + " a las " + tm + " hrs.";
+        form.reset();
+        if (studioTS) studioTS.setValue("Roma Norte", true);
+        if (classTS) classTS.setValue("Reformer Fundamentos", true);
+        if (timeTS) timeTS.setValue("18:00", true);
+        if (formaDatePicker) formaDatePicker.setDate(new Date(Date.now() + 86400000), true);
+      });
+    })();
+  </script>
+</body>
+</html>

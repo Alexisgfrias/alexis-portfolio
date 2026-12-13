@@ -1,0 +1,2056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOMA · Enterprise Workforce Health Operating Layer</title>
+  <meta name="description" content="SOMA connects HRIS signals, clinical prevention, and board-ready ROI reporting into one privacy-first enterprise workforce health platform." />
+  <meta property="og:title" content="SOMA · Build resilient teams, layer by layer." />
+  <meta property="og:description" content="Enterprise workforce health, burnout prevention, and verified retention ROI for organizations of 250 to 50,000+ employees." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Brygada+1918:wght@400;500&family=DM+Mono:wght@400;500&family=Epilogue:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SOMA Workforce Health Platform",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "description": "Enterprise workforce health, preventive care orchestration, and privacy-first HR/CFO outcomes reporting."
+  }
+  </script>
+
+  <style>
+    :root {
+      --white: #FFFFFF;
+      --grid-bg: #F6F6F3;
+      --stone: #EEEEE9;
+      --ink: #0C0F0E;
+      --ink-body: #4A5250;
+      --ink-muted: #848C8A;
+      --emerald: #0D6E52;
+      --emerald-deep: #084C38;
+      --emerald-tint: rgba(13, 110, 82, 0.08);
+      --dark-bg: #0C0F0E;
+      --dark-card: #141817;
+      --rail: rgba(12, 15, 14, 0.11);
+      --rail-dark: rgba(255, 255, 255, 0.12);
+      --danger: #C2410C;
+
+      --font-serif: 'Brygada 1918', Georgia, serif;
+      --font-sans: 'Epilogue', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'DM Mono', ui-monospace, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html { scroll-behavior: auto; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--white);
+      color: var(--ink);
+      font-size: 15.5px;
+      line-height: 1.56;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; border-radius: 0; }
+
+    :focus-visible {
+      outline: 2px solid var(--emerald);
+      outline-offset: 2px;
+    }
+
+    /* EXACT TESSEL ARCHITECTURAL GEOMETRY:
+       Strict 0px sharp square everywhere (header, buttons, cards, tags, inputs, FAQ, pricing);
+       50% circles strictly reserved for human avatar medallions. */
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* OUTER 1312PX ARCHITECTURAL RAIL SHELL */
+    .rail-wrap {
+      width: 100%;
+      max-width: 1312px;
+      margin: 0 auto;
+      border-left: 1px solid var(--rail);
+      border-right: 1px solid var(--rail);
+      position: relative;
+    }
+
+    .rail-band {
+      border-bottom: 1px solid var(--rail);
+      position: relative;
+    }
+
+    .rail-band--dark {
+      background: var(--dark-bg);
+      color: #F4F5F2;
+      border-bottom: 1px solid var(--rail-dark);
+    }
+
+    .rail-band--dark .rail-wrap {
+      border-left-color: var(--rail-dark);
+      border-right-color: var(--rail-dark);
+    }
+
+    .rail-pad { padding: 116px 44px; }
+
+    /* SIGNATURE 0px 3D ISOMETRIC EXTRUDED BUTTONS (TESSEL EXACT) */
+    .iso-btn {
+      --d: 6px;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      height: 44px;
+      padding: 0 20px;
+      border: 1px solid var(--ink);
+      border-radius: 0;
+      background: var(--ink);
+      color: var(--white);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: var(--d) var(--d) 0 0 var(--emerald);
+      transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+    }
+    .iso-btn:hover {
+      --d: 2px;
+      transform: translate(3px, 3px);
+    }
+    .iso-btn:active {
+      --d: 0px;
+      transform: translate(5px, 5px);
+    }
+
+    .iso-btn--light {
+      background: var(--white);
+      color: var(--ink);
+      box-shadow: var(--d) var(--d) 0 0 #E1E2DC;
+    }
+
+    .iso-btn--dark-bg {
+      background: var(--white);
+      color: var(--ink);
+      border-color: var(--white);
+      box-shadow: var(--d) var(--d) 0 0 var(--emerald);
+    }
+
+    /* 1. FULL-WIDTH STICKY NON-PILL FROSTED NAVBAR (64px, 0px SHARP) */
+    .soma-header {
+      position: sticky;
+      top: 0;
+      z-index: 160;
+      width: 100%;
+      height: 64px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: saturate(1.4) blur(14px);
+      -webkit-backdrop-filter: saturate(1.4) blur(14px);
+      border-bottom: 1px solid var(--rail);
+    }
+
+    .soma-nav-inner {
+      max-width: 1312px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .soma-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+    .soma-brand span {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    .soma-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      list-style: none;
+    }
+    .soma-links a {
+      display: inline-flex;
+      align-items: center;
+      height: 36px;
+      padding: 0 14px;
+      text-decoration: none;
+      color: var(--ink-body);
+      font-size: 14px;
+      font-weight: 500;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+    .soma-links a:hover {
+      background: var(--emerald-tint);
+      color: var(--ink);
+    }
+
+    .soma-nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-text-link {
+      text-decoration: none;
+      color: var(--ink-body);
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .nav-text-link:hover { color: var(--ink); }
+
+    .mob-menu-btn {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--rail);
+      background: var(--white);
+      color: var(--ink);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .mob-drawer {
+      position: fixed;
+      top: 64px;
+      left: 0;
+      right: 0;
+      z-index: 155;
+      background: var(--white);
+      border-bottom: 1px solid var(--ink);
+      padding: 20px;
+      box-shadow: 0 20px 44px rgba(12, 15, 14, 0.14);
+    }
+    .mob-drawer[hidden] { display: none !important; }
+    .mob-drawer ul { list-style: none; display: flex; flex-direction: column; }
+    .mob-drawer a {
+      display: block;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--rail);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: 500;
+    }
+
+    /* 2. HERO (84VH INSIDE ARCHITECTURAL RAILS + BOTTOM TELEMETRY) */
+    .hero-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 56px;
+      align-items: center;
+      min-height: min(680px, 78vh);
+      padding: 64px 44px 56px;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 24px;
+    }
+
+    .h1-soma {
+      font-family: var(--font-serif);
+      font-size: clamp(2.85rem, 4.7vw, 4.1rem);
+      font-weight: 400;
+      line-height: 1.0;
+      letter-spacing: -0.032em;
+      color: var(--ink);
+    }
+    .h1-soma .muted { color: var(--ink-muted); display: block; }
+
+    .hero-lead {
+      font-size: 17.5px;
+      line-height: 1.54;
+      color: var(--ink-body);
+      max-width: 44ch;
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 18px;
+      margin-top: 4px;
+    }
+
+    .hero-visual-frame {
+      position: relative;
+      border: 1px solid var(--rail);
+      background: var(--grid-bg);
+      padding: 14px;
+    }
+
+    .hero-photo {
+      width: 100%;
+      aspect-ratio: 16 / 11;
+      object-fit: cover;
+    }
+
+    .hero-caption-strip {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink-muted);
+    }
+
+    .status-sq {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: var(--emerald);
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    .hero-telemetry {
+      border-top: 1px solid var(--rail);
+      padding: 18px 44px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 32px;
+      color: var(--ink-body);
+    }
+
+    /* 3. SINGLE-LINE ENTERPRISE LOGO MARQUEE (STRICT ONE-LINE LOOP) */
+    .logo-strip {
+      display: flex;
+      align-items: center;
+      height: 76px;
+      overflow: hidden;
+      padding: 0 44px;
+      gap: 40px;
+    }
+
+    .logo-label {
+      flex-shrink: 0;
+      color: var(--ink-muted);
+      line-height: 1.35;
+      border-right: 1px solid var(--rail);
+      padding-right: 32px;
+    }
+
+    .logo-viewport {
+      flex: 1;
+      overflow: hidden;
+      mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    }
+
+    .logo-track {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      width: max-content;
+      gap: 56px;
+      padding-right: 56px;
+      white-space: nowrap;
+      animation: somaLogos 34s linear infinite;
+    }
+    .logo-track span {
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--ink-body);
+      opacity: 0.78;
+    }
+    .logo-track .f-serif { font-family: var(--font-serif); font-size: 19px; letter-spacing: 0; }
+    .logo-track .f-mono { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.1em; }
+
+    @keyframes somaLogos {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    @media (prefers-reduced-motion: reduce) { .logo-track { animation: none; } }
+
+    /* SHARED SECTION HEADINGS */
+    .h2-soma {
+      font-family: var(--font-serif);
+      font-size: clamp(2.15rem, 3.6vw, 3.1rem);
+      font-weight: 400;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+    }
+    .h2-soma .muted { color: var(--ink-muted); }
+
+    /* 4. FOUR-LAYER HEALTH STACK (STICKY 2-COL + INTERACTIVE ISOMETRIC DIAGRAM) */
+    .stack-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .layer-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--rail);
+    }
+
+    .layer-item {
+      padding: 28px 0;
+      border-bottom: 1px solid var(--rail);
+      cursor: pointer;
+      transition: opacity 180ms ease;
+      opacity: 0.56;
+    }
+    .layer-item:hover,
+    .layer-item.is-active { opacity: 1; }
+
+    .layer-item .mono {
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+      display: block;
+    }
+    .layer-item.is-active .mono { color: var(--emerald); }
+
+    .layer-item h3 {
+      font-family: var(--font-serif);
+      font-size: 25px;
+      font-weight: 400;
+      margin-bottom: 10px;
+    }
+
+    .layer-item p {
+      font-size: 15px;
+      color: var(--ink-body);
+      max-width: 48ch;
+      margin-bottom: 16px;
+    }
+
+    .rect-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .rect-tag {
+      padding: 5px 10px;
+      border: 1px solid var(--rail);
+      background: var(--white);
+      color: var(--ink-body);
+    }
+    .layer-item.is-active .rect-tag {
+      border-color: rgba(13, 110, 82, 0.34);
+      color: var(--ink);
+    }
+
+    .stack-diagram-box {
+      position: sticky;
+      top: 96px;
+      border: 1px solid var(--rail);
+      background: var(--grid-bg);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .iso-layer-plate {
+      transition: fill 220ms ease, stroke 220ms ease, transform 260ms ease;
+    }
+
+    /* 5. BENTO 3-COLUMN CAPABILITIES GRID (0px FLUSH CELLS + ISOMETRIC GRID) */
+    .bento-intro {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 48px;
+      align-items: end;
+      margin-bottom: 48px;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--rail);
+      border-left: 1px solid var(--rail);
+    }
+
+    .bento-cell {
+      border-right: 1px solid var(--rail);
+      border-bottom: 1px solid var(--rail);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bento-canvas {
+      height: 210px;
+      background-color: var(--grid-bg);
+      background-image:
+        linear-gradient(30deg, rgba(12, 15, 14, 0.045) 1px, transparent 1px),
+        linear-gradient(150deg, rgba(12, 15, 14, 0.045) 1px, transparent 1px);
+      background-size: 28px 28px;
+      border-bottom: 1px solid var(--rail);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .bento-body {
+      padding: 26px 26px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .bento-body h3 { font-family: var(--font-serif); font-size: 23px; font-weight: 400; }
+    .bento-body p { font-size: 14.5px; color: var(--ink-body); flex: 1; }
+    .bento-foot { color: var(--ink-muted); margin-top: 8px; }
+
+    /* 6. DARK CONTRAST BAND (#0C0F0E) — METRICS + 12-MONTH BAR CHART */
+    .dark-metrics-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .kpi-stack { border-top: 1px solid var(--rail-dark); }
+    .kpi-row {
+      padding: 28px 0;
+      border-bottom: 1px solid var(--rail-dark);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .kpi-val {
+      font-family: var(--font-serif);
+      font-size: clamp(2.8rem, 4.8vw, 4.4rem);
+      font-weight: 400;
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+    }
+    .kpi-lbl { color: rgba(244, 245, 242, 0.56); text-align: right; max-width: 24ch; }
+
+    .chart-card {
+      border: 1px solid var(--rail-dark);
+      background: var(--dark-card);
+      padding: 28px;
+    }
+
+    .chart-bars {
+      height: 220px;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 8px;
+      align-items: end;
+      padding: 20px 0 12px;
+      border-bottom: 1px solid var(--rail-dark);
+    }
+
+    .c-bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      height: 100%;
+      justify-content: flex-end;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: rgba(244, 245, 242, 0.45);
+    }
+
+    .c-bar-fill {
+      width: 100%;
+      background: rgba(244, 245, 242, 0.16);
+      border: 1px solid rgba(244, 245, 242, 0.24);
+      transition: background-color 180ms ease, border-color 180ms ease;
+    }
+    .c-bar-col:hover .c-bar-fill,
+    .c-bar-col.is-active .c-bar-fill {
+      background: var(--emerald);
+      border-color: #25A982;
+    }
+    .c-bar-col.is-active { color: #FFFFFF; }
+
+    /* 7. 4-COLUMN ENTERPRISE PLAYBOOKS GRID */
+    .playbooks-grid {
+      margin-top: 44px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--rail);
+      border-left: 1px solid var(--rail);
+    }
+
+    .pb-card {
+      padding: 26px 24px;
+      border-right: 1px solid var(--rail);
+      border-bottom: 1px solid var(--rail);
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+      min-height: 220px;
+      transition: background-color 180ms ease;
+    }
+    .pb-card:hover { background: var(--grid-bg); }
+    .pb-top { display: flex; justify-content: space-between; align-items: center; color: var(--ink-muted); }
+    .pb-card h3 { font-family: var(--font-serif); font-size: 21px; font-weight: 400; margin-bottom: 8px; }
+    .pb-card p { font-size: 13.5px; color: var(--ink-body); }
+
+    /* 8. CUSTOMER CASE STUDY + 3-COL KPI STRIP */
+    .case-grid {
+      display: grid;
+      grid-template-columns: 0.42fr 0.58fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    .case-photo {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border: 1px solid var(--rail);
+      margin-top: 20px;
+    }
+
+    .case-quote {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+      line-height: 1.32;
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      margin-bottom: 24px;
+    }
+
+    .case-person {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+    .avatar-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--stone);
+      border: 1px solid var(--rail);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 16px;
+    }
+
+    .case-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--rail);
+      padding-top: 24px;
+    }
+    .case-kpi {
+      padding-right: 20px;
+    }
+    .case-kpi + .case-kpi {
+      border-left: 1px solid var(--rail);
+      padding-left: 20px;
+    }
+    .case-kpi-val {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    /* 9. 3-TIER PRICING GRID (0px SHARP + FEATURED 3D DROP EDGE — TESSEL EXACT) */
+    .pricing-grid {
+      margin-top: 52px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .tier-card {
+      background: var(--white);
+      border: 1px solid var(--rail);
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .tier-card--featured {
+      border: 1px solid var(--ink);
+      box-shadow: 7px 7px 0 0 var(--emerald);
+      transform: translateY(-6px);
+    }
+
+    .tier-price {
+      font-family: var(--font-serif);
+      font-size: 46px;
+      line-height: 1;
+      margin: 14px 0 10px;
+    }
+    .tier-price small {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-left: 6px;
+      letter-spacing: 0.05em;
+    }
+
+    .tier-feats {
+      list-style: none;
+      margin-top: 22px;
+      border-top: 1px solid var(--rail);
+    }
+    .tier-feats li {
+      padding: 11px 0;
+      border-bottom: 1px solid var(--rail);
+      font-size: 14px;
+      color: var(--ink-body);
+    }
+
+    /* 10. FAQ ACCORDION (0px SHARP ROWS — TESSEL EXACT) */
+    .faq-split {
+      display: grid;
+      grid-template-columns: 0.4fr 0.6fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .faq-rows { border-top: 1px solid var(--rail); }
+    .faq-row { border-bottom: 1px solid var(--rail); }
+    .faq-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 22px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      text-align: left;
+      font-family: var(--font-sans);
+      font-size: 16.5px;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .faq-panel {
+      padding: 0 32px 22px 0;
+      font-size: 14.5px;
+      color: var(--ink-body);
+      max-width: 60ch;
+    }
+
+    /* 11. INTERACTIVE ROI CALCULATOR CTA (TESSEL PRE-FOOTER BUILDER SLOT) */
+    .roi-split {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .roi-box {
+      border: 1px solid var(--ink);
+      background: var(--grid-bg);
+      padding: 32px;
+      box-shadow: 6px 6px 0 0 #E1E2DC;
+    }
+
+    .roi-slider-row {
+      margin-bottom: 22px;
+    }
+    .roi-slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+    .roi-range {
+      width: 100%;
+      accent-color: var(--emerald);
+      cursor: pointer;
+    }
+
+    .roi-output-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      border-top: 1px solid var(--rail);
+      padding-top: 20px;
+      margin-top: 12px;
+    }
+    .roi-out-val {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      line-height: 1.05;
+      color: var(--emerald);
+      margin-top: 4px;
+    }
+
+    /* 12. ARCHITECTURAL ENTERPRISE FOOTER (0px CELL GRID — TESSEL EXACT) */
+    .footer-top-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      border-bottom: 1px solid var(--rail);
+    }
+
+    .f-cell {
+      padding: 48px 36px;
+      border-right: 1px solid var(--rail);
+    }
+    .f-cell:last-child { border-right: none; }
+
+    .f-news-row {
+      display: flex;
+      margin-top: 18px;
+      max-width: 380px;
+    }
+    .f-news-input {
+      flex: 1;
+      height: 48px;
+      padding: 0 14px;
+      border: 1px solid var(--rail);
+      border-right: none;
+      border-radius: 0;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--ink);
+      background: var(--white);
+    }
+    .f-news-input:focus { outline: none; border-color: var(--emerald); }
+
+    .f-news-submit {
+      height: 48px;
+      padding: 0 20px;
+      border: 1px solid var(--ink);
+      border-radius: 0;
+      background: var(--ink);
+      color: var(--white);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .f-col-list {
+      list-style: none;
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .f-col-list a {
+      text-decoration: none;
+      color: var(--ink-body);
+      font-size: 14px;
+    }
+    .f-col-list a:hover { color: var(--ink); }
+
+    .footer-telemetry-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 36px;
+      border-bottom: 1px solid var(--rail);
+      background: var(--grid-bg);
+    }
+
+    .footer-wordmark-row {
+      padding: 28px 36px 20px;
+      border-bottom: 1px solid var(--rail);
+      text-align: center;
+      overflow: hidden;
+    }
+    .footer-wordmark {
+      font-family: var(--font-serif);
+      font-size: clamp(4.2rem, 18vw, 15.5rem);
+      line-height: 0.84;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      user-select: none;
+    }
+
+    .footer-legal-bar {
+      padding: 18px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* DEMO BOOKING MODAL (0px ARCHITECTURAL) */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(12, 15, 14, 0.64);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-bg[hidden] { display: none !important; }
+
+    .modal-box {
+      width: min(490px, 100%);
+      max-height: calc(100dvh - 32px);
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+      background: var(--white);
+      border: 1px solid var(--ink);
+      box-shadow: 8px 8px 0 0 var(--emerald);
+      padding: 32px;
+    }
+
+    .s-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .s-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .s-field label { font-size: 12.5px; font-weight: 500; color: var(--ink-body); }
+    .s-input {
+      width: 100%;
+      height: 46px;
+      padding: 0 12px;
+      line-height: 1.3;
+      border: 1px solid var(--rail);
+      border-radius: 0;
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      color: var(--ink);
+      background: var(--white);
+    }
+    .s-input:focus { outline: none; border-color: var(--emerald); box-shadow: 0 0 0 2px rgba(13, 110, 82, 0.14); }
+
+    /* TOM SELECT — 0px ARCHITECTURAL TESSEL THEME */
+    .ts-wrapper.s-ts {
+      width: 100%;
+      position: relative;
+      border: none !important;
+      padding: 0 !important;
+      height: auto !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+    }
+    .ts-wrapper.s-ts .ts-control {
+      min-height: 46px;
+      height: 46px;
+      padding: 0 38px 0 12px !important;
+      border: 1px solid var(--rail) !important;
+      border-radius: 0 !important;
+      background: var(--white) !important;
+      box-shadow: none !important;
+      display: flex;
+      align-items: center;
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .ts-wrapper.s-ts.focus .ts-control {
+      border-color: var(--emerald) !important;
+      box-shadow: 0 0 0 2px rgba(13, 110, 82, 0.14) !important;
+    }
+    .ts-wrapper.s-ts .ts-control > .item {
+      margin: 0;
+      padding: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--ink);
+    }
+    .ts-wrapper.s-ts .ts-control::after {
+      content: "";
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      width: 16px;
+      height: 16px;
+      transform: translateY(-50%);
+      pointer-events: none;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230C0F0E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+      transition: transform 180ms ease;
+    }
+    .ts-wrapper.s-ts.dropdown-active .ts-control::after { transform: translateY(-50%) rotate(180deg); }
+    .ts-wrapper.s-ts .ts-dropdown {
+      margin-top: 4px;
+      border: 1px solid var(--ink);
+      border-radius: 0;
+      background: var(--white);
+      box-shadow: 4px 4px 0 0 rgba(12, 15, 14, 0.12);
+      z-index: 600;
+    }
+    .ts-wrapper.s-ts.ts-up .ts-dropdown {
+      top: auto !important;
+      bottom: calc(100% + 6px) !important;
+      margin-top: 0 !important;
+    }
+    .ts-wrapper.s-ts .ts-dropdown .option {
+      padding: 11px 14px;
+      font-size: 14px;
+      color: var(--ink);
+      line-height: 1.35;
+      cursor: pointer;
+    }
+    .ts-wrapper.s-ts .ts-dropdown .option.active,
+    .ts-wrapper.s-ts .ts-dropdown .option:hover {
+      background: var(--grid-bg);
+      color: var(--ink);
+    }
+    .ts-wrapper.s-ts .ts-dropdown .option.selected {
+      background: var(--emerald);
+      color: var(--white);
+      font-weight: 500;
+    }
+
+    .flatpickr-wrapper { width: 100%; display: block; }
+    .flatpickr-calendar.static {
+      top: auto !important;
+      bottom: calc(100% + 6px) !important;
+      right: 0;
+      left: auto;
+      z-index: 600;
+      border-radius: 0;
+      border: 1px solid var(--ink);
+      box-shadow: 6px 6px 0 0 rgba(12, 15, 14, 0.14);
+    }
+    .flatpickr-calendar.static::before,
+    .flatpickr-calendar.static::after { display: none !important; }
+    .s-close-btn {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--rail);
+      background: var(--white);
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+    }
+    .s-close-btn:hover { background: #DC2626; border-color: #DC2626; color: #FFFFFF; }
+    .flatpickr-day.selected, .flatpickr-day.selected:hover {
+      background: var(--emerald) !important;
+      border-color: var(--emerald) !important;
+    }
+    .s-input[aria-invalid="true"] { border-color: var(--danger); }
+    .s-err { font-size: 12px; color: var(--danger); min-height: 1em; }
+
+    /* TABLET & SPLIT-PANE RESPONSIVE */
+    @media (max-width: 1100px) {
+      .soma-nav-inner, .hero-wrap, .hero-telemetry, .logo-strip, .rail-pad {
+        padding-left: 28px;
+        padding-right: 28px;
+      }
+      .hero-wrap, .stack-grid, .bento-intro, .dark-metrics-grid, .case-grid, .faq-split, .roi-split {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+      .stack-diagram-box { position: static; }
+      .bento-grid, .pricing-grid { grid-template-columns: 1fr; }
+      .playbooks-grid, .footer-top-grid { grid-template-columns: repeat(2, 1fr); }
+      .tier-card--featured { transform: none; }
+      .f-cell { border-bottom: 1px solid var(--rail); }
+    }
+
+    @media (max-width: 820px) {
+      .soma-links, .soma-nav-right .nav-text-link, .soma-nav-right .iso-btn { display: none; }
+      .mob-menu-btn { display: inline-flex; }
+    }
+
+    /* TRUE MOBILE POLISH (390x844) */
+    @media (max-width: 640px) {
+      .rail-wrap { border-left: none; border-right: none; }
+      .soma-nav-inner { padding: 0 20px; }
+      .hero-wrap { padding: 40px 20px 36px; min-height: auto; gap: 32px; }
+      .hero-telemetry { padding: 16px 20px; gap: 10px 20px; }
+      .hero-btns { width: 100%; }
+      .hero-btns .iso-btn { width: 100%; }
+
+      .logo-strip { padding: 0 20px; height: 64px; gap: 20px; }
+      .logo-label { padding-right: 16px; font-size: 10px; }
+
+      .rail-pad { padding: 68px 20px; }
+      .playbooks-grid, .footer-top-grid, .case-kpis, .roi-output-grid { grid-template-columns: 1fr; }
+      .case-kpi + .case-kpi { border-left: none; border-top: 1px solid var(--rail); padding-left: 0; padding-top: 16px; margin-top: 16px; }
+      .f-cell { padding: 32px 20px; border-right: none; }
+      .f-news-row { flex-direction: column; gap: 10px; }
+      .f-news-input { border-right: 1px solid var(--rail); }
+      .footer-telemetry-strip, .footer-wordmark-row, .footer-legal-bar { padding-left: 20px; padding-right: 20px; }
+      .roi-box, .modal-box { padding: 24px 20px; }
+      .modal-bg { padding: 14px; align-items: flex-start; }
+      .modal-box { margin: auto 0; max-height: calc(100dvh - 28px); }
+      .s-field-row { grid-template-columns: 1fr; gap: 0; }
+      .flatpickr-calendar.static { left: 0 !important; right: auto !important; top: auto !important; bottom: calc(100% + 6px) !important; transform: none !important; max-width: 100% !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 1. FULL-WIDTH STICKY NON-PILL FROSTED NAVBAR (TESSEL EXACT) -->
+  <header class="soma-header">
+    <div class="soma-nav-inner">
+      <a href="#" class="soma-brand" aria-label="SOMA Home">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2" y="3" width="20" height="3.5" fill="#0C0F0E"/>
+          <rect x="2" y="10" width="14" height="3.5" fill="#0C0F0E"/>
+          <rect x="2" y="17" width="9" height="3.5" fill="#0D6E52"/>
+        </svg>
+        <span>SOMA</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="soma-links">
+          <li><a href="#platform">Platform</a></li>
+          <li><a href="#capabilities">Capabilities</a></li>
+          <li><a href="#impact">Impact</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+        </ul>
+      </nav>
+
+      <div class="soma-nav-right">
+        <a href="#faq" class="nav-text-link">FAQ</a>
+        <button type="button" class="iso-btn js-open-demo">
+          <span>Book a demo</span>
+          <i data-lucide="arrow-up-right" width="15" height="15"></i>
+        </button>
+        <button type="button" class="mob-menu-btn" id="soma-mob-btn" aria-label="Open menu" aria-expanded="false">
+          <i data-lucide="menu" width="20" height="20"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mob-drawer" id="soma-mob-drawer" hidden>
+    <ul>
+      <li><a href="#platform" class="js-soma-mlink">Platform</a></li>
+      <li><a href="#capabilities" class="js-soma-mlink">Capabilities</a></li>
+      <li><a href="#impact" class="js-soma-mlink">Outcomes</a></li>
+      <li><a href="#pricing" class="js-soma-mlink">Pricing</a></li>
+      <li><a href="#faq" class="js-soma-mlink">FAQ</a></li>
+    </ul>
+    <button type="button" class="iso-btn js-open-demo js-soma-mlink" style="width:100%;margin-top:16px;">
+      <span>Book a demo</span>
+      <i data-lucide="arrow-up-right" width="15" height="15"></i>
+    </button>
+  </div>
+
+  <main>
+    <!-- 2. ARCHITECTURAL HERO + TELEMETRY STRIP -->
+    <section class="rail-band">
+      <div class="rail-wrap">
+        <div class="hero-wrap">
+          <div class="hero-copy">
+            <h1 class="h1-soma">
+              Build resilient teams
+              <span class="muted">layer by layer.</span>
+            </h1>
+            <p class="hero-lead">
+              SOMA turns fragmented benefits, burnout signals, and clinical care into one measurable operating layer for modern enterprises.
+            </p>
+            <div class="hero-btns">
+              <button type="button" class="iso-btn js-open-demo">
+                <span>Book a demo</span>
+                <i data-lucide="arrow-up-right" width="15" height="15"></i>
+              </button>
+              <a href="#platform" class="iso-btn iso-btn--light">
+                <span>See how it stacks</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-visual-frame">
+            <img class="hero-photo" src="../../assets/images/soma-hero-architecture.jpg" alt="Sunlit architectural enterprise headquarters designed for sustainable team performance" fetchpriority="high" decoding="async" />
+            <div class="hero-caption-strip mono">
+              <span><span class="status-sq"></span>ENTERPRISE HEALTH OS</span>
+              <span>420,000+ COVERED SEATS</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-telemetry mono">
+          <span><span class="status-sq"></span>89.4% ACTIVE ENGAGEMENT</span>
+          <span>SOC 2 TYPE II &middot; HIPAA &middot; GDPR</span>
+          <span>DEPLOYED IN 14 DAYS</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SINGLE-LINE ENTERPRISE LOGO MARQUEE -->
+    <section class="rail-band" aria-label="Enterprise customers">
+      <div class="rail-wrap">
+        <div class="logo-strip">
+          <div class="logo-label mono">Trusted by<br/>240+ teams</div>
+          <div class="logo-viewport">
+            <div class="logo-track">
+              <span class="f-serif">Halden Bio</span>
+              <span>northwind</span>
+              <span class="f-mono">KESTREL / BANK</span>
+              <span class="f-mono">LUMEN FREIGHT</span>
+              <span class="f-serif">Vela Health</span>
+              <span>parcel&amp;co</span>
+              <span class="f-mono">ATLAS MUTUAL</span>
+              <span class="f-serif">Orchard Labs</span>
+              <span class="f-serif">Halden Bio</span>
+              <span>northwind</span>
+              <span class="f-mono">KESTREL / BANK</span>
+              <span class="f-mono">LUMEN FREIGHT</span>
+              <span class="f-serif">Vela Health</span>
+              <span>parcel&amp;co</span>
+              <span class="f-mono">ATLAS MUTUAL</span>
+              <span class="f-serif">Orchard Labs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FOUR-LAYER WORKFORCE HEALTH STACK (STICKY 2-COL + ISOMETRIC SVG) -->
+    <section id="platform" class="rail-band">
+      <div class="rail-wrap rail-pad">
+        <div style="max-width:660px;margin-bottom:52px;">
+          <h2 class="h2-soma">One health layer.<br/><span class="muted">Four connected parts.</span></h2>
+        </div>
+
+        <div class="stack-grid">
+          <div class="layer-list" id="layer-list">
+            <article class="layer-item is-active" data-layer="0">
+              <span class="mono">Layer 01 &middot; Signals</span>
+              <h3>Connect HRIS and anonymized load signals.</h3>
+              <p>Sync Workday, Rippling, or BambooHR in minutes. SOMA spots sustained overwork patterns at the department level without exposing individual records.</p>
+              <div class="rect-tags mono">
+                <span class="rect-tag">Workday + Rippling</span>
+                <span class="rect-tag">Zero PII to HR</span>
+                <span class="rect-tag">SSO / SCIM</span>
+              </div>
+            </article>
+
+            <article class="layer-item" data-layer="1">
+              <span class="mono">Layer 02 &middot; Prevention</span>
+              <h3>Route each employee to the right clinical track.</h3>
+              <p>Instead of generic app libraries nobody opens, members match directly to sleep recovery, metabolic labs, or nervous-system coaching.</p>
+              <div class="rect-tags mono">
+                <span class="rect-tag">Sleep Recovery</span>
+                <span class="rect-tag">Burnout Triage</span>
+                <span class="rect-tag">Biomarker Panels</span>
+              </div>
+            </article>
+
+            <article class="layer-item" data-layer="2">
+              <span class="mono">Layer 03 &middot; Care Delivery</span>
+              <h3>Licensed clinicians with strict guardrails.</h3>
+              <p>Board-certified coaches, therapists, and preventive physicians deliver care inside encrypted channels with clear outcome milestones.</p>
+              <div class="rect-tags mono">
+                <span class="rect-tag">24h Intake</span>
+                <span class="rect-tag">HIPAA Encrypted</span>
+                <span class="rect-tag">Global Coverage</span>
+              </div>
+            </article>
+
+            <article class="layer-item" data-layer="3">
+              <span class="mono">Layer 04 &middot; Governance</span>
+              <h3>Board-ready retention and claims reporting.</h3>
+              <p>Quarterly CFO dashboards tie participation directly to reduced absenteeism, lower voluntary attrition, and verified benefit spend ROI.</p>
+              <div class="rect-tags mono">
+                <span class="rect-tag">CFO Reports</span>
+                <span class="rect-tag">Attrition Delta</span>
+                <span class="rect-tag">Audit Ready</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="stack-diagram-box">
+            <svg viewBox="0 0 460 380" width="100%" style="max-width:420px;" aria-label="Four-layer isometric SOMA platform stack">
+              <!-- Layer 01 Bottom -->
+              <g id="iso-l0" class="iso-layer-plate">
+                <polygon points="254,350 114,290 254,230 394,290" fill="#0D6E52" stroke="#0C0F0E" stroke-width="1.3"/>
+                <text x="12" y="294" font-family="DM Mono" font-size="10" fill="#0C0F0E">01 SIGNALS</text>
+              </g>
+              <!-- Layer 02 -->
+              <g id="iso-l1" class="iso-layer-plate">
+                <polygon points="254,278 114,218 254,158 394,218" fill="#FFFFFF" stroke="#0C0F0E" stroke-width="1.2"/>
+                <text x="12" y="222" font-family="DM Mono" font-size="10" fill="#848C8A">02 TRIAGE</text>
+              </g>
+              <!-- Layer 03 -->
+              <g id="iso-l2" class="iso-layer-plate">
+                <polygon points="254,206 114,146 254,86 394,146" fill="#FFFFFF" stroke="#0C0F0E" stroke-width="1.2"/>
+                <text x="12" y="150" font-family="DM Mono" font-size="10" fill="#848C8A">03 CARE</text>
+              </g>
+              <!-- Layer 04 Top -->
+              <g id="iso-l3" class="iso-layer-plate">
+                <polygon points="254,134 114,74 254,14 394,74" fill="#FFFFFF" stroke="#0C0F0E" stroke-width="1.2"/>
+                <text x="12" y="78" font-family="DM Mono" font-size="10" fill="#848C8A">04 CFO DATA</text>
+              </g>
+            </svg>
+            <span class="mono" id="iso-active-readout" style="color:var(--emerald);">ACTIVE: LAYER 01 · HRIS &amp; WORKLOAD SIGNALS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. BENTO 3-COL CAPABILITIES GRID (0px FLUSH CELLS) -->
+    <section id="capabilities" class="rail-band">
+      <div class="rail-wrap rail-pad">
+        <div class="bento-intro">
+          <h2 class="h2-soma">Built for the quarter<br/>workload spikes.</h2>
+          <p style="color:var(--ink-body);max-width:44ch;">
+            Wellness perks are easy to launch and hard to trust. These are the controls that make SOMA safe for security, HR, and finance teams alike.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-cell">
+            <div class="bento-canvas">
+              <svg width="160" height="110" viewBox="0 0 160 110" fill="none" aria-hidden="true">
+                <polygon points="80,12 140,42 80,72 20,42" fill="#0D6E52" stroke="#0C0F0E" stroke-width="1.3"/>
+                <polygon points="80,32 140,62 80,92 20,62" fill="#FFFFFF" stroke="#0C0F0E" stroke-width="1" opacity="0.88"/>
+              </svg>
+            </div>
+            <div class="bento-body">
+              <h3>Zero-knowledge privacy</h3>
+              <p>Employers only see cohort aggregates of 15+ people. Individual health records remain encrypted and walled off from HR.</p>
+              <span class="bento-foot mono">HIPAA &middot; SOC 2 TYPE II</span>
+            </div>
+          </article>
+
+          <article class="bento-cell">
+            <div class="bento-canvas">
+              <svg width="160" height="110" viewBox="0 0 160 110" fill="none" aria-hidden="true">
+                <rect x="26" y="48" width="22" height="22" fill="#FFFFFF" stroke="#0C0F0E" stroke-width="1.2"/>
+                <rect x="54" y="34" width="22" height="22" fill="#FFFFFF" stroke="#0C0F0E" stroke-width="1.2"/>
+                <rect x="82" y="48" width="22" height="22" fill="#0D6E52" stroke="#0C0F0E" stroke-width="1.2"/>
+                <rect x="110" y="34" width="22" height="22" fill="#FFFFFF" stroke="#0C0F0E" stroke-width="1.2"/>
+              </svg>
+            </div>
+            <div class="bento-body">
+              <h3>Every outcome traced</h3>
+              <p>Track quarterly sleep quality, burnout indices, and sick-day reductions with clear methodology audited for finance teams.</p>
+              <span class="bento-foot mono">QUARTERLY COHORT AUDITS</span>
+            </div>
+          </article>
+
+          <article class="bento-cell">
+            <div class="bento-canvas">
+              <svg width="160" height="110" viewBox="0 0 160 110" fill="none" aria-hidden="true">
+                <rect x="44" y="20" width="72" height="72" stroke="#0C0F0E" stroke-dasharray="3 4" stroke-width="1.1"/>
+                <rect x="64" y="40" width="32" height="32" fill="#0D6E52" stroke="#0C0F0E" stroke-width="1.3"/>
+              </svg>
+            </div>
+            <div class="bento-body">
+              <h3>Clinical guardrails</h3>
+              <p>Automated triage stays strictly within evidence-based clinical pathways; high-stress flags escalate directly to licensed specialists.</p>
+              <span class="bento-foot mono">24H CLINICAL SLA</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. DARK CONTRAST METRICS BAND (#0C0F0E) + INTERACTIVE 12-MONTH CHART -->
+    <section id="impact" class="rail-band rail-band--dark">
+      <div class="rail-wrap rail-pad">
+        <div style="max-width:620px;margin-bottom:52px;">
+          <h2 class="h2-soma">Verified across<br/>420,000+ seats.</h2>
+        </div>
+
+        <div class="dark-metrics-grid">
+          <div class="kpi-stack">
+            <div class="kpi-row">
+              <div class="kpi-val">&minus;34%</div>
+              <div class="kpi-lbl mono">Burnout-driven voluntary turnover</div>
+            </div>
+            <div class="kpi-row">
+              <div class="kpi-val">89.4%</div>
+              <div class="kpi-lbl mono">Sustained 12-month participation</div>
+            </div>
+            <div class="kpi-row">
+              <div class="kpi-val">4.1&times;</div>
+              <div class="kpi-lbl mono">Audited annual benefit ROI</div>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+              <span class="mono" style="color:rgba(244,245,242,0.62);">MONTHLY CLINICAL SESSIONS (THOUSANDS)</span>
+              <strong id="chart-readout" class="mono" style="color:#45C99E;">SEP 2026 &middot; 148K</strong>
+            </div>
+
+            <div class="chart-bars" id="soma-chart" role="tablist" aria-label="Monthly sessions"></div>
+
+            <div style="display:flex;justify-content:space-between;margin-top:14px;color:rgba(244,245,242,0.45);" class="mono">
+              <span>OCT 2025 – SEP 2026</span>
+              <span>SELECT A MONTH</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FOUR-COLUMN ENTERPRISE PLAYBOOKS GRID -->
+    <section class="rail-band">
+      <div class="rail-wrap rail-pad">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px;">
+          <h2 class="h2-soma">Ready-to-deploy<br/><span class="muted">clinical playbooks.</span></h2>
+          <p style="color:var(--ink-body);max-width:40ch;">Launch targeted workforce tracks in days, tailored to department schedules and regional languages.</p>
+        </div>
+
+        <div class="playbooks-grid">
+          <a href="#roi" class="pb-card">
+            <div class="pb-top mono"><span>01</span><i data-lucide="arrow-up-right" width="15" height="15"></i></div>
+            <div>
+              <h3>Executive burnout reset</h3>
+              <p>Preventive blood work, sleep staging, and 1:1 stress physiology for senior leadership cohorts.</p>
+            </div>
+          </a>
+
+          <a href="#roi" class="pb-card">
+            <div class="pb-top mono"><span>02</span><i data-lucide="arrow-up-right" width="15" height="15"></i></div>
+            <div>
+              <h3>Shift-work circadian care</h3>
+              <p>Light exposure, meal timing, and sleep protocols engineered for operations and logistics teams.</p>
+            </div>
+          </a>
+
+          <a href="#roi" class="pb-card">
+            <div class="pb-top mono"><span>03</span><i data-lucide="arrow-up-right" width="15" height="15"></i></div>
+            <div>
+              <h3>Post-M&amp;A retention track</h3>
+              <p>High-touch nervous-system and coaching support during organizational restructurings.</p>
+            </div>
+          </a>
+
+          <a href="#roi" class="pb-card">
+            <div class="pb-top mono"><span>04</span><i data-lucide="arrow-up-right" width="15" height="15"></i></div>
+            <div>
+              <h3>Metabolic &amp; ergonomic care</h3>
+              <p>Preventive musculoskeletal, posture, and glucose resilience programs for distributed engineering orgs.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CUSTOMER CASE STUDY + 3-COL KPI STRIP -->
+    <section class="rail-band">
+      <div class="rail-wrap rail-pad">
+        <div class="case-grid">
+          <div>
+            <span class="mono" style="color:var(--emerald);">Halden Bio &middot; 4,800 Employees</span>
+            <img class="case-photo" src="../../assets/images/soma-thriving-after.jpg" alt="Halden Bio architectural workspace after rolling out SOMA preventive care" loading="lazy" decoding="async" />
+          </div>
+
+          <div>
+            <blockquote class="case-quote">
+              &ldquo;We retired six overlapping wellness stipends nobody used. Within two quarters on SOMA, sick-leave claims dropped measurably and engineering attrition cut nearly in half.&rdquo;
+            </blockquote>
+
+            <div class="case-person">
+              <div class="avatar-circle" aria-hidden="true">IL</div>
+              <div>
+                <strong style="display:block;font-size:15px;">Ingrid Lindholm</strong>
+                <span class="mono" style="color:var(--ink-muted);">Chief People Officer, Halden Bio</span>
+              </div>
+            </div>
+
+            <div class="case-kpis">
+              <div class="case-kpi">
+                <div class="case-kpi-val">18% &rarr; 9%</div>
+                <span class="mono" style="color:var(--ink-muted);">Annual attrition</span>
+              </div>
+              <div class="case-kpi">
+                <div class="case-kpi-val">4.3&times;</div>
+                <span class="mono" style="color:var(--ink-muted);">Verified net ROI</span>
+              </div>
+              <div class="case-kpi">
+                <div class="case-kpi-val">0</div>
+                <span class="mono" style="color:var(--ink-muted);">PII rows shared with HR</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. THREE-TIER PRICING GRID (0px SHARP + FEATURED 3D DROP EDGE) -->
+    <section id="pricing" class="rail-band">
+      <div class="rail-wrap rail-pad">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px;">
+          <h2 class="h2-soma">Transparent per-seat<br/><span class="muted">enterprise pricing.</span></h2>
+          <p style="color:var(--ink-body);max-width:40ch;">Flat monthly per-employee licensing with zero surprise clinical surcharges or per-claim markups.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="tier-card">
+            <div>
+              <span class="mono" style="color:var(--ink-muted);">Core</span>
+              <div class="tier-price">$14<small>PER SEAT / MO</small></div>
+              <p style="font-size:14px;color:var(--ink-body);">For growing organizations of 100 to 500 employees building preventive care.</p>
+              <ul class="tier-feats">
+                <li>HRIS sync + SSO provisioning</li>
+                <li>Sleep, stress &amp; ergonomic playbooks</li>
+                <li>Quarterly anonymized HR dashboard</li>
+                <li>SOC 2 Type II &amp; GDPR compliance</li>
+              </ul>
+            </div>
+            <button type="button" class="iso-btn iso-btn--light js-open-demo" data-tier="Core ($14/seat)" style="width:100%;">
+              <span>Request Core quote</span>
+            </button>
+          </article>
+
+          <article class="tier-card tier-card--featured">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="mono" style="color:var(--ink);">Enterprise</span>
+                <span class="mono" style="color:var(--emerald);font-weight:500;">Most teams</span>
+              </div>
+              <div class="tier-price">$26<small>PER SEAT / MO</small></div>
+              <p style="font-size:14px;color:var(--ink-body);">Full clinical operating layer for 500 to 5,000+ distributed employees.</p>
+              <ul class="tier-feats">
+                <li>Everything in Core</li>
+                <li>1:1 licensed clinicians &amp; 24h intake</li>
+                <li>Annual preventive biomarker panels</li>
+                <li>CFO retention &amp; absenteeism ROI audit</li>
+                <li>Dedicated rollout strategist</li>
+              </ul>
+            </div>
+            <button type="button" class="iso-btn js-open-demo" data-tier="Enterprise ($26/seat)" style="width:100%;">
+              <span>Book Enterprise demo</span>
+              <i data-lucide="arrow-up-right" width="15" height="15"></i>
+            </button>
+          </article>
+
+          <article class="tier-card">
+            <div>
+              <span class="mono" style="color:var(--ink-muted);">Global</span>
+              <div class="tier-price">Custom</div>
+              <p style="font-size:14px;color:var(--ink-body);">For multi-country enterprises with regulated security and bespoke SLAs.</p>
+              <ul class="tier-feats">
+                <li>Everything in Enterprise</li>
+                <li>Multi-region EU / US / LATAM residency</li>
+                <li>Custom insurer &amp; claims integration</li>
+                <li>Executive onsite health clinics</li>
+              </ul>
+            </div>
+            <button type="button" class="iso-btn iso-btn--light js-open-demo" data-tier="Global Custom" style="width:100%;">
+              <span>Talk to enterprise sales</span>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. FAQ ACCORDION (0px SHARP FLAT ROWS) -->
+    <section id="faq" class="rail-band">
+      <div class="rail-wrap rail-pad">
+        <div class="faq-split">
+          <div>
+            <h2 class="h2-soma">Asked before<br/>procurement.</h2>
+            <p style="margin-top:14px;color:var(--ink-body);max-width:34ch;">Straight answers for InfoSec, Legal, HR, and CFO stakeholders.</p>
+          </div>
+
+          <div class="faq-rows" id="soma-faq">
+            <div class="faq-row is-open">
+              <button type="button" class="faq-btn" aria-expanded="true">
+                <span>Can HR or managers ever see individual employee health data?</span>
+                <span aria-hidden="true">&minus;</span>
+              </button>
+              <div class="faq-panel">
+                Never. SOMA enforces cryptographic separation between clinical records and employer analytics. Dashboards only unlock for cohorts of 15 or more employees.
+              </div>
+            </div>
+
+            <div class="faq-row">
+              <button type="button" class="faq-btn" aria-expanded="false">
+                <span>How fast can we roll out across a global workforce?</span>
+                <span aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel" hidden>
+                Standard HRIS and SSO provisioning completes in 14 days, including security review packet, manager toolkit, and multilingual launch communications.
+              </div>
+            </div>
+
+            <div class="faq-row">
+              <button type="button" class="faq-btn" aria-expanded="false">
+                <span>How is financial ROI verified for finance leadership?</span>
+                <span aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel" hidden>
+                We establish a 12-month baseline of sick days, voluntary attrition, and benefit utilization before launch, then report audited deltas every quarter.
+              </div>
+            </div>
+
+            <div class="faq-row">
+              <button type="button" class="faq-btn" aria-expanded="false">
+                <span>Is SOMA SOC 2 Type II, HIPAA, and GDPR certified?</span>
+                <span aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel" hidden>
+                Yes. We maintain continuous SOC 2 Type II attestation, BAA execution for US HIPAA entities, and EU/UK regional data residency options.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. INTERACTIVE ROI CALCULATOR CTA -->
+    <section id="roi" class="rail-band">
+      <div class="rail-wrap rail-pad">
+        <div class="roi-split">
+          <div style="display:flex;flex-direction:column;align-items:flex-start;gap:20px;">
+            <h2 class="h2-soma">Model your team's<br/>12-month return.</h2>
+            <p style="color:var(--ink-body);max-width:42ch;">
+              Adjust headcount and average compensation to estimate annual retention and productivity savings based on our enterprise median benchmarks.
+            </p>
+            <div class="hero-btns">
+              <button type="button" class="iso-btn js-open-demo">
+                <span>Get custom CFO model</span>
+                <i data-lucide="arrow-up-right" width="15" height="15"></i>
+              </button>
+              <a href="#pricing" class="iso-btn iso-btn--light">
+                <span>Compare plans</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="roi-box">
+            <div class="roi-slider-row">
+              <div class="roi-slider-head">
+                <label for="roi-seats" class="mono">Total Employees</label>
+                <strong id="roi-seats-val" style="font-size:18px;">1,200</strong>
+              </div>
+              <input id="roi-seats" class="roi-range" type="range" min="250" max="10000" step="50" value="1200" />
+            </div>
+
+            <div class="roi-slider-row">
+              <div class="roi-slider-head">
+                <label for="roi-sal" class="mono">Avg. Annual Salary (USD)</label>
+                <strong id="roi-sal-val" style="font-size:18px;">$85,000</strong>
+              </div>
+              <input id="roi-sal" class="roi-range" type="range" min="45000" max="180000" step="5000" value="85000" />
+            </div>
+
+            <div class="roi-output-grid">
+              <div>
+                <span class="mono" style="color:var(--ink-muted);">Est. Annual Savings</span>
+                <div class="roi-out-val" id="roi-savings">$1.58M</div>
+              </div>
+              <div>
+                <span class="mono" style="color:var(--ink-muted);">Projected Net ROI</span>
+                <div class="roi-out-val" id="roi-mult">4.2&times;</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 12. ARCHITECTURAL ENTERPRISE FOOTER (0px CELL GRID) -->
+  <footer class="rail-band" style="border-bottom:none;">
+    <div class="rail-wrap">
+      <div class="footer-top-grid">
+        <div class="f-cell">
+          <strong style="font-family:var(--font-serif);font-size:21px;font-weight:500;">Quarterly Workforce Brief</strong>
+          <p style="font-size:13.5px;color:var(--ink-body);margin-top:8px;max-width:34ch;">
+            Benchmarks on burnout, retention, and enterprise health ROI — four issues a year.
+          </p>
+          <form class="f-news-row" id="soma-news-form" novalidate>
+            <label for="sn-email" style="position:absolute;width:1px;height:1px;overflow:hidden;">Work email</label>
+            <input id="sn-email" class="f-news-input" type="email" placeholder="name@company.com" required />
+            <button type="submit" class="f-news-submit">Subscribe</button>
+          </form>
+          <p id="sn-msg" style="font-size:12.5px;color:var(--emerald);margin-top:8px;min-height:1.1em;" aria-live="polite"></p>
+        </div>
+
+        <div class="f-cell">
+          <span class="mono" style="color:var(--ink-muted);">Platform</span>
+          <ul class="f-col-list">
+            <li><a href="#platform">Four-Layer Stack</a></li>
+            <li><a href="#capabilities">Privacy Architecture</a></li>
+            <li><a href="#impact">Verified Outcomes</a></li>
+            <li><a href="#roi">ROI Calculator</a></li>
+          </ul>
+        </div>
+
+        <div class="f-cell">
+          <span class="mono" style="color:var(--ink-muted);">Company</span>
+          <ul class="f-col-list">
+            <li><a href="#pricing">Enterprise Pricing</a></li>
+            <li><a href="#faq">Security &amp; HIPAA</a></li>
+            <li><a href="mailto:enterprise@somahealth.io">enterprise@somahealth.io</a></li>
+          </ul>
+        </div>
+
+        <div class="f-cell">
+          <span class="mono" style="color:var(--ink-muted);">Offices</span>
+          <ul class="f-col-list">
+            <li><span>New York · 548 Broadway</span></li>
+            <li><span>London · Clerkenwell Rd</span></li>
+            <li><span>Mexico City · Reforma</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-telemetry-strip mono">
+        <span><span class="status-sq"></span>ALL CLINICAL REGIONS OPERATIONAL</span>
+        <span>US-EAST 99.99% &middot; EU-WEST 99.99% &middot; LATAM 99.98%</span>
+      </div>
+
+      <div class="footer-wordmark-row">
+        <div class="footer-wordmark" aria-hidden="true">SOMA</div>
+      </div>
+
+      <div class="footer-legal-bar mono">
+        <span>&copy; 2026 SOMA Workforce Health Inc.</span>
+        <a href="#" style="color:var(--ink);text-decoration:none;">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ENTERPRISE DEMO MODAL (0px ARCHITECTURAL) -->
+  <div class="modal-bg" id="soma-modal" hidden role="dialog" aria-modal="true" aria-labelledby="sm-title">
+    <div class="modal-box" data-lenis-prevent>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+        <h3 id="sm-title" style="font-family:var(--font-serif);font-size:26px;font-weight:400;">Book an enterprise demo</h3>
+        <button type="button" id="soma-close-modal" class="s-close-btn" aria-label="Close">
+          <i data-lucide="x" width="16" height="16"></i>
+        </button>
+      </div>
+
+      <form id="soma-demo-form" novalidate>
+        <div class="s-field-row">
+          <div class="s-field">
+            <label for="sd-name">Full name *</label>
+            <input id="sd-name" class="s-input" type="text" placeholder="Jordan Brooks" required />
+            <span class="s-err" id="sd-err-name"></span>
+          </div>
+          <div class="s-field">
+            <label for="sd-company">Company *</label>
+            <input id="sd-company" class="s-input" type="text" placeholder="Halden Bio" required />
+            <span class="s-err" id="sd-err-comp"></span>
+          </div>
+        </div>
+        <div class="s-field">
+          <label for="sd-email">Work email *</label>
+          <input id="sd-email" class="s-input" type="email" placeholder="jordan@company.com" required />
+          <span class="s-err" id="sd-err-email"></span>
+        </div>
+        <div class="s-field">
+          <label for="sd-tier">Plan</label>
+          <select id="sd-tier" class="s-input">
+            <option value="Core ($14/seat)">Core ($14 / seat / month)</option>
+            <option value="Enterprise ($26/seat)" selected>Enterprise ($26 / seat / month)</option>
+            <option value="Global Custom">Global Custom</option>
+          </select>
+        </div>
+        <div class="s-field-row">
+          <div class="s-field">
+            <label for="sd-size">Team size</label>
+            <select id="sd-size" class="s-input">
+              <option value="100–500">100–500 seats</option>
+              <option value="500–2,000" selected>500–2,000 seats</option>
+              <option value="2,000+">2,000+ seats</option>
+            </select>
+          </div>
+          <div class="s-field">
+            <label for="sd-date">Preferred date *</label>
+            <input id="sd-date" class="s-input" type="text" placeholder="Select weekday" readonly required />
+            <span class="s-err" id="sd-err-date"></span>
+          </div>
+        </div>
+        <button type="submit" class="iso-btn" style="width:100%;margin-top:8px;">
+          <span>Schedule 25-minute walkthrough</span>
+          <i data-lucide="arrow-up-right" width="15" height="15"></i>
+        </button>
+        <p id="sd-ok" style="font-size:13px;color:var(--emerald);margin-top:12px;min-height:1.2em;" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- EXTERNAL CDN LIBRARIES: GSAP + ScrollTrigger, Lenis, Lucide -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (window.lucide) window.lucide.createIcons();
+
+      var lenis = null;
+      if (!reducedMotion && window.Lenis) {
+        lenis = new window.Lenis({ duration: 1.0, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); } });
+        if (window.ScrollTrigger) lenis.on("scroll", window.ScrollTrigger.update);
+        function raf(t) { lenis.raf(t); requestAnimationFrame(raf); }
+        requestAnimationFrame(raf);
+      }
+
+      function lockScroll(locked) {
+        document.body.style.overflow = locked ? "hidden" : "";
+        if (lenis) { locked ? lenis.stop() : lenis.start(); }
+      }
+
+      /* INTERACTIVE 4-LAYER ISOMETRIC STACK */
+      var layerReadouts = [
+        "ACTIVE: LAYER 01 · HRIS & WORKLOAD SIGNALS",
+        "ACTIVE: LAYER 02 · PREVENTIVE CARE TRIAGE",
+        "ACTIVE: LAYER 03 · LICENSED CLINICAL DELIVERY",
+        "ACTIVE: LAYER 04 · BOARD & CFO ROI REPORTING"
+      ];
+      var layerItems = document.querySelectorAll("#layer-list .layer-item");
+      function setLayer(idx) {
+        layerItems.forEach(function (el, i) { el.classList.toggle("is-active", i === idx); });
+        for (var i = 0; i < 4; i++) {
+          var g = document.getElementById("iso-l" + i);
+          if (!g) continue;
+          var poly = g.querySelector("polygon");
+          var txt = g.querySelector("text");
+          poly.setAttribute("fill", i === idx ? "#0D6E52" : "#FFFFFF");
+          txt.setAttribute("fill", i === idx ? "#0C0F0E" : "#848C8A");
+        }
+        document.getElementById("iso-active-readout").textContent = layerReadouts[idx];
+      }
+      layerItems.forEach(function (el) {
+        var idx = parseInt(el.getAttribute("data-layer"), 10);
+        el.addEventListener("click", function () { setLayer(idx); });
+        el.addEventListener("mouseenter", function () { setLayer(idx); });
+      });
+
+      /* INTERACTIVE 12-MONTH DARK OUTCOMES BAR CHART */
+      var months = [
+        { m: "O", lbl: "OCT 2025", val: "72K", h: 44 },
+        { m: "N", lbl: "NOV 2025", val: "79K", h: 49 },
+        { m: "D", lbl: "DEC 2025", val: "84K", h: 52 },
+        { m: "J", lbl: "JAN 2026", val: "96K", h: 61 },
+        { m: "F", lbl: "FEB 2026", val: "102K", h: 65 },
+        { m: "M", lbl: "MAR 2026", val: "110K", h: 70 },
+        { m: "A", lbl: "APR 2026", val: "116K", h: 74 },
+        { m: "M", lbl: "MAY 2026", val: "123K", h: 79 },
+        { m: "J", lbl: "JUN 2026", val: "129K", h: 83 },
+        { m: "J", lbl: "JUL 2026", val: "136K", h: 88 },
+        { m: "A", lbl: "AUG 2026", val: "141K", h: 92 },
+        { m: "S", lbl: "SEP 2026", val: "148K", h: 100 }
+      ];
+      var chartEl = document.getElementById("soma-chart");
+      chartEl.innerHTML = months.map(function (d, i) {
+        return '<button type="button" class="c-bar-col' + (i === 11 ? ' is-active' : '') + '" data-mi="' + i + '" aria-label="' + d.lbl + ' ' + d.val + '">' +
+          '<span class="c-bar-fill" style="height:' + d.h + '%;"></span>' +
+          '<span class="mono" style="font-size:10px;">' + d.m + '</span></button>';
+      }).join("");
+      var barBtns = chartEl.querySelectorAll(".c-bar-col");
+      function setBar(i) {
+        barBtns.forEach(function (b, idx) { b.classList.toggle("is-active", idx === i); });
+        document.getElementById("chart-readout").textContent = months[i].lbl + " · " + months[i].val;
+      }
+      barBtns.forEach(function (b) {
+        var i = parseInt(b.getAttribute("data-mi"), 10);
+        b.addEventListener("click", function () { setBar(i); });
+        b.addEventListener("mouseenter", function () { setBar(i); });
+      });
+
+      /* INTERACTIVE ROI CALCULATOR */
+      var seatsInp = document.getElementById("roi-seats");
+      var salInp = document.getElementById("roi-sal");
+      function updateRoi() {
+        var seats = parseInt(seatsInp.value, 10);
+        var sal = parseInt(salInp.value, 10);
+        document.getElementById("roi-seats-val").textContent = seats.toLocaleString("en-US");
+        document.getElementById("roi-sal-val").textContent = "$" + sal.toLocaleString("en-US");
+
+        var annualCost = seats * 26 * 12;
+        var retentionSave = seats * 0.0155 * sal;
+        var totalSavings = retentionSave;
+        var roi = totalSavings / annualCost;
+
+        document.getElementById("roi-savings").textContent =
+          totalSavings >= 1000000 ? "$" + (totalSavings / 1000000).toFixed(2) + "M" : "$" + Math.round(totalSavings / 1000) + "K";
+        document.getElementById("roi-mult").textContent = roi.toFixed(1) + "×";
+      }
+      seatsInp.addEventListener("input", updateRoi);
+      salInp.addEventListener("input", updateRoi);
+      updateRoi();
+
+      /* FAQ ACCORDION */
+      var faqRows = document.querySelectorAll("#soma-faq .faq-row");
+      faqRows.forEach(function (row) {
+        var btn = row.querySelector(".faq-btn");
+        var panel = row.querySelector(".faq-panel");
+        btn.addEventListener("click", function () {
+          var open = row.classList.contains("is-open");
+          faqRows.forEach(function (r) {
+            r.classList.remove("is-open");
+            r.querySelector(".faq-btn").setAttribute("aria-expanded", "false");
+            r.querySelector(".faq-btn span:last-child").textContent = "+";
+            r.querySelector(".faq-panel").hidden = true;
+          });
+          if (!open) {
+            row.classList.add("is-open");
+            btn.setAttribute("aria-expanded", "true");
+            btn.querySelector("span:last-child").textContent = "−";
+            panel.hidden = false;
+          }
+        });
+      });
+
+      /* MOBILE DRAWER, MODAL & FORMS */
+      var mobBtn = document.getElementById("soma-mob-btn");
+      var mobDrawer = document.getElementById("soma-mob-drawer");
+      mobBtn.addEventListener("click", function () {
+        var open = !mobDrawer.hidden;
+        mobDrawer.hidden = open;
+        mobBtn.setAttribute("aria-expanded", open ? "false" : "true");
+      });
+      document.querySelectorAll(".js-soma-mlink").forEach(function (el) {
+        el.addEventListener("click", function () {
+          mobDrawer.hidden = true;
+          mobBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      var modal = document.getElementById("soma-modal");
+      var tierSel = document.getElementById("sd-tier");
+      var sizeSel = document.getElementById("sd-size");
+      var tierTS = null;
+      var sizeTS = null;
+
+      if (window.TomSelect) {
+        if (tierSel) {
+          tierTS = new window.TomSelect(tierSel, { controlInput: null, allowEmptyOption: false });
+          tierTS.wrapper.classList.add("s-ts");
+        }
+        if (sizeSel) {
+          sizeTS = new window.TomSelect(sizeSel, { controlInput: null, allowEmptyOption: false });
+          sizeTS.wrapper.classList.add("s-ts", "ts-up");
+        }
+      }
+
+      var somaDatePicker = null;
+      if (window.flatpickr && document.getElementById("sd-date")) {
+        somaDatePicker = window.flatpickr("#sd-date", {
+          minDate: new Date(Date.now() + 86400000),
+          dateFormat: "M j, Y",
+          static: true,
+          disableMobile: true,
+          disable: [function (d) { return d.getDay() === 0 || d.getDay() === 6; }]
+        });
+      }
+
+      function openSomaModal(tierVal) {
+        if (tierVal) {
+          if (tierTS) tierTS.setValue(tierVal, true);
+          else if (tierSel) tierSel.value = tierVal;
+        }
+        modal.hidden = false;
+        lockScroll(true);
+      }
+
+      function closeSomaModal() {
+        modal.hidden = true;
+        if (somaDatePicker) somaDatePicker.close();
+        if (tierTS) tierTS.close();
+        if (sizeTS) sizeTS.close();
+        lockScroll(false);
+      }
+
+      document.querySelectorAll(".js-open-demo").forEach(function (b) {
+        b.addEventListener("click", function () {
+          openSomaModal(b.getAttribute("data-tier"));
+        });
+      });
+      document.getElementById("soma-close-modal").addEventListener("click", closeSomaModal);
+      modal.addEventListener("click", function (e) { if (e.target === modal) closeSomaModal(); });
+      window.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          if (!modal.hidden) closeSomaModal();
+          mobDrawer.hidden = true;
+        }
+      });
+
+      document.getElementById("soma-demo-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var n = document.getElementById("sd-name");
+        var cp = document.getElementById("sd-company");
+        var em = document.getElementById("sd-email");
+        var dt = document.getElementById("sd-date");
+        var en = document.getElementById("sd-err-name");
+        var ecp = document.getElementById("sd-err-comp");
+        var eem = document.getElementById("sd-err-email");
+        var edt = document.getElementById("sd-err-date");
+        en.textContent = ""; ecp.textContent = ""; eem.textContent = ""; edt.textContent = "";
+        [n, cp, em, dt].forEach(function (el) { el.setAttribute("aria-invalid", "false"); });
+        var ok = true;
+        if (n.value.trim().length < 2) { en.textContent = "Enter your name."; n.setAttribute("aria-invalid", "true"); ok = false; }
+        if (cp.value.trim().length < 2) { ecp.textContent = "Enter company name."; cp.setAttribute("aria-invalid", "true"); ok = false; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())) { eem.textContent = "Enter a valid work email."; em.setAttribute("aria-invalid", "true"); ok = false; }
+        if (dt.value.trim().length < 4) { edt.textContent = "Select a date."; dt.setAttribute("aria-invalid", "true"); ok = false; }
+        if (!ok) return;
+        var chosenTier = tierTS ? tierTS.getValue() : tierSel.value;
+        document.getElementById("sd-ok").textContent = "Confirmed for " + cp.value.trim() + " on " + dt.value + " (" + chosenTier + "). Calendar invite sent to " + em.value.trim() + ".";
+        e.target.reset();
+        if (tierTS) tierTS.setValue("Enterprise ($26/seat)", true);
+        if (sizeTS) sizeTS.setValue("500–2,000", true);
+        if (somaDatePicker) somaDatePicker.clear();
+      });
+
+      document.getElementById("soma-news-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var inp = document.getElementById("sn-email");
+        var msg = document.getElementById("sn-msg");
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inp.value.trim())) {
+          msg.textContent = "Please enter a valid work email.";
+          return;
+        }
+        msg.textContent = "Subscribed to the quarterly enterprise brief.";
+        inp.value = "";
+      });
+    })();
+  </script>
+</body>
+</html>
