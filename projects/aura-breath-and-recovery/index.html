@@ -984,10 +984,15 @@
       .hero-next-card p { font-size: 11px !important; margin-bottom: 12px !important; }
       .hero-next-card .btn-emerald { height: 38px !important; font-size: 13px !important; }
 
-      /* Mobile Iris Contrast Reveal: crisp inside 100svh */
-      .iris-stage { height: 100svh; }
-      .iris-copy-warm { left: 18px; right: 18px; bottom: 34px; max-width: none; }
-      .iris-copy-cold { bottom: 34px; width: calc(100% - 36px); }
+      /* Mobile Iris Contrast Reveal: 100lvh full-bleed cover so hiding the URL bar on fast scroll never leaves a bottom gap */
+      .iris-stage.sc-stage,
+      .iris-stage {
+        height: 100vh !important;
+        height: 100lvh !important;
+        min-height: 100dvh;
+      }
+      .iris-copy-warm { left: 18px; right: 18px; bottom: clamp(92px, 15vh, 132px); max-width: none; }
+      .iris-copy-cold { bottom: clamp(92px, 15vh, 132px); width: calc(100% - 36px); }
       .iris-copy-warm h2,
       .iris-copy-cold h2 { font-size: clamp(1.7rem, 7.6vw, 2.35rem) !important; line-height: 1.1 !important; }
 
