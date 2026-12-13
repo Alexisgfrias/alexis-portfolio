@@ -33,7 +33,7 @@
       --sc-surface: #FAF8F4;
       --sc-ink: #1C1917;
       --sc-ink-soft: #57524C;
-      --sc-accent: #2F5D62;
+      --sc-accent: #A84824;
       --sc-accent-ink: #FAF8F4;
       --sc-font-display: 'Spectral', Georgia, serif;
       --sc-font-text: 'Commissioner', system-ui, sans-serif;
@@ -45,8 +45,8 @@
       --dusk-surface: #1E1A17;
       --violet: #B85028;
       --violet-soft: #D9A78B;
-      --emerald: #2F5D62;
-      --emerald-hover: #214549;
+      --emerald: #A84824;
+      --emerald-hover: #8D3A1B;
       --heat-amber: #D98A4E;
       --cold-ice: #A5C9CE;
       --border-mist: #DDD5C9;
@@ -247,17 +247,21 @@
       height: 48px;
       padding: 0 26px;
       border-radius: 10px;
-      background: var(--emerald);
-      color: #FFFFFF;
+      background: linear-gradient(180deg, #B8522A 0%, #9C401E 100%);
+      color: #FAF7F2;
       font-weight: 600;
       font-size: 14.5px;
       text-decoration: none;
-      border: 1px solid transparent;
+      border: 1px solid rgba(255, 224, 200, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255, 240, 226, 0.22), 0 8px 20px -6px rgba(156, 64, 30, 0.44);
       cursor: pointer;
       white-space: nowrap;
-      transition: background-color 200ms ease, transform 200ms ease;
+      transition: background 200ms ease, box-shadow 200ms ease, transform 200ms ease;
     }
-    .btn-emerald:hover { background: var(--emerald-hover); }
+    .btn-emerald:hover {
+      background: linear-gradient(180deg, #A34622 0%, #873517 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 240, 226, 0.18), 0 10px 24px -6px rgba(135, 53, 23, 0.52);
+    }
 
     .btn-ghost-light {
       display: inline-flex;
@@ -756,7 +760,7 @@
       background: #FFFFFF;
       color: var(--sc-ink);
     }
-    .a-input:focus { outline: none; border-color: var(--emerald); box-shadow: 0 0 0 3px rgba(47, 93, 98, 0.14); }
+    .a-input:focus { outline: none; border-color: var(--emerald); box-shadow: 0 0 0 3px rgba(168, 72, 36, 0.16); }
     .a-input[aria-invalid="true"] { border-color: var(--danger); }
     .a-err { font-size: 12.5px; color: var(--danger); min-height: 1em; }
 
@@ -791,7 +795,7 @@
     }
     .ts-wrapper.a-ts.focus .ts-control {
       border-color: var(--emerald) !important;
-      box-shadow: 0 0 0 3px rgba(47, 93, 98, 0.14) !important;
+      box-shadow: 0 0 0 3px rgba(168, 72, 36, 0.16) !important;
     }
     .ts-wrapper.a-ts .ts-control > .item {
       margin: 0;
