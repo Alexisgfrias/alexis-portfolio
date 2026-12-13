@@ -960,9 +960,13 @@
       .hero-cta-row .btn-emerald,
       .hero-cta-row .btn-ghost-light {
         width: 100%;
-        height: 40px;
-        padding: 0 8px;
+        min-height: 40px;
+        height: auto;
+        padding: 8px 8px;
         font-size: 12px;
+        line-height: 1.18;
+        white-space: normal;
+        text-align: center;
         gap: 4px;
       }
       .hero-next-card {
@@ -985,10 +989,13 @@
         padding: 4px;
       }
       .mem-tab {
-        height: 36px;
-        padding: 0 6px;
-        font-size: 12px;
-        white-space: nowrap;
+        min-height: 36px;
+        height: auto;
+        padding: 6px 5px;
+        font-size: 11.5px;
+        line-height: 1.15;
+        white-space: normal;
+        text-align: center;
         display: inline-flex;
         align-items: center;
         justify-content: center;
