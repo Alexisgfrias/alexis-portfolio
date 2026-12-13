@@ -78,7 +78,7 @@
       -webkit-backdrop-filter: blur(22px) saturate(150%);
       border: 1px solid rgba(243, 239, 233, 0.16);
       box-shadow: 0 14px 36px -10px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(243, 239, 233, 0.12);
-      border-radius: 999px;
+      border-radius: 16px;
       padding: 6px 6px 6px 22px;
       display: flex;
       align-items: center;
@@ -131,8 +131,8 @@
       justify-content: center;
       gap: 8px;
       height: 36px;
-      padding: 0 18px;
-      border-radius: 999px;
+      padding: 0 16px;
+      border-radius: 10px;
       background: #F3EFE9;
       color: var(--dusk-dark);
       font-weight: 600;
@@ -792,7 +792,8 @@
     .aura-giant-word span { color: rgba(217, 167, 139, 0.36); }
 
     @supports (corner-shape: squircle) {
-      .aura-nav-inner { corner-shape: squircle; }
+      .aura-nav-inner { border-radius: 22px; corner-shape: squircle; }
+      .btn-mist { border-radius: 16px; corner-shape: squircle; }
       .btn-emerald, .btn-ghost-light, .day-btn, .tt-book-btn, .mem-tablist, .mem-tab, .a-input {
         border-radius: 16px;
         corner-shape: squircle;
@@ -1277,7 +1278,7 @@
       (function () {
         if (window.CSS && CSS.supports && CSS.supports("corner-shape", "squircle")) return;
         if (typeof ResizeObserver === "undefined") return;
-        const groups = [[".tier-card--featured, .hero-next-card", 18], [".room-photo", 12], [".btn-emerald", 11]];
+        const groups = [[".tier-card--featured, .hero-next-card", 18], [".aura-nav-inner", 16], [".room-photo", 12], [".btn-emerald, .btn-mist", 11]];
         function sqPath(w, h, rad) {
           const r = Math.min(rad, w / 2, h / 2);
           if (r <= 1 || w <= 2 || h <= 2) return "";
